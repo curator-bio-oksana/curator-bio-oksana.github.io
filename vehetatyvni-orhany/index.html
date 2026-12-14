@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вегетативні органи рослин</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--or:#ff5a00;--ink:#1d1d2b;--br:#6B4226;--soft:#fff1e6;--grey:#f2f2f6;--ok:#2e9a4b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#ff5500,#ff6a0d 55%,#ff8a2a);color:var(--ink);font:17px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header img{height:30px}
+.done{color:#fff;font-weight:700;font-size:15px}
+h1{font:700 clamp(46px,12vw,72px)/1 Oswald,sans-serif;color:#fff;text-align:center;margin:14px 0 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+.chips button{border:2px solid #fff;background:transparent;color:#fff;font:700 15px Montserrat,sans-serif;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:var(--or)}
+.scene{perspective:1600px}
+.card{position:relative;width:100%;min-height:500px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;display:block}
+.card.f{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;background:#fff;border-radius:32px;padding:26px 24px 24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.back{transform:rotateY(180deg)}
+.tag{align-self:flex-start;background:var(--soft);color:#c94300;font-weight:800;font-size:14px;border-radius:999px;padding:5px 14px}
+.pic{flex:1;display:grid;place-items:center;padding:10px 0;min-height:170px}
+.small{min-height:0;opacity:.9}.small svg{width:min(60%,190px)!important}.pic svg{width:min(100%,300px);height:auto}
+.q{font-weight:800;font-size:clamp(23px,5.6vw,29px);line-height:1.3;margin:0}
+.tap{margin-top:14px;color:#8a8a99;font-size:14px;font-weight:600}
+.ans{font:700 clamp(36px,9vw,50px)/1.05 Oswald,sans-serif;color:var(--or);margin:14px 0 14px}
+.ex{font-size:18px;line-height:1.55;margin:0}
+.tip{margin-top:auto;background:var(--soft);border-left:10px solid var(--or);padding:14px 18px;font-size:16px;font-weight:500}
+.tip b{color:#c94300}
+.nav{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) 56px;gap:10px;margin-top:16px}
+.nav button{min-height:56px;border:0;border-radius:999px;font:800 17px Montserrat,sans-serif;cursor:pointer}
+.arr{background:#fff;color:var(--or);font-size:24px!important}
+.again{background:rgba(255,255,255,.25);color:#fff}
+.know{background:#fff;color:var(--ok)}
+button:focus-visible{outline:3px solid #1d1d2b;outline-offset:3px}
+.mix{display:block;margin:16px auto 0;background:none;border:0;color:#fff;font:700 15px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><img id="logo" alt="znohub"><span class="done" id="done"></span></header>
+<h1 id="t">Картка №1</h1>
+<div class="chips" id="chips"></div>
+<div class="scene"><button class="card" id="card" aria-label="Перевернути картку">
+<div class="side front"><span class="tag" id="tg"></span><div class="pic" id="pic"></div><p class="q" id="q"></p><div class="tap">Натисни, щоб перевернути</div></div>
+<div class="side back"><span class="tag" id="tg2"></span><div class="ans" id="a"></div><p class="ex" id="ex"></p><div class="pic small" id="pic2"></div><div class="tip" id="tip"></div></div>
+</button></div>
+<div class="nav">
+<button class="arr" id="prev" aria-label="Попередня картка">‹</button>
+<button class="again" id="again">Ще раз</button>
+<button class="know" id="know">Знаю ✓</button>
+<button class="arr" id="next" aria-label="Наступна картка">›</button>
+</div>
+<button class="mix" id="mix">Перемішати картки</button>
+</main>
+<script>
+{
+const S='';
+const soil='<rect x="0" y="40" width="240" height="140" fill="#f3e3d0"/><line x1="0" y1="40" x2="240" y2="40" '+S+'/>';
+const P={
+tap:soil+'<path d="M120 10 L120 40" '+S+' /><path d="M108 16 Q120 4 132 16" fill="#7cc24a" '+S+'/><path d="M120 40 L120 165" '+S+' stroke-width="7"/><path d="M120 70 Q95 85 75 82M120 70 Q145 85 168 80M120 100 Q100 115 85 118M120 100 Q142 112 160 118M120 130 Q106 140 98 146M120 130 Q134 140 142 146" fill="none" '+S+'/>',
+fib:soil+'<path d="M105 40 L110 5M120 40 L120 0M135 40 L130 5" '+S+' stroke="#4f9a2a"/><path d="M120 42 Q90 90 70 150M120 42 Q105 100 98 160M120 42 Q120 100 120 165M120 42 Q135 100 142 160M120 42 Q150 90 172 150M120 42 Q80 70 55 110M120 42 Q160 70 185 110" fill="none" '+S+'/>',
+zones:'<rect x="100" y="8" width="40" height="44" fill="#c9a27e" '+S+'/><rect x="100" y="52" width="40" height="40" fill="#fff" '+S+'/><path d="M100 60 L70 52M100 70 L68 70M100 82 L70 90M140 60 L170 52M140 70 L172 70M140 82 L170 90" '+S+'/><rect x="100" y="92" width="40" height="30" fill="#ffd9b8" '+S+'/><rect x="100" y="122" width="40" height="18" fill="#ff8a3d" '+S+'/><path d="M100 140 Q120 175 140 140 Z" fill="#6B4226" '+S+'/>',
+hair:soil+'<path d="M120 20 L120 170" '+S+' stroke-width="9"/><g '+S+'><path d="M116 70 L90 62M116 80 L86 80M116 90 L88 98M116 100 L92 112M124 70 L150 62M124 80 L154 80M124 90 L152 98M124 100 L148 112"/></g>',
+carrot:'<path d="M95 30 Q120 20 145 30 L122 165 Q120 170 118 165 Z" fill="#ff8a1e" '+S+'/><path d="M105 60 L118 62M135 85 L124 87M108 110 L119 112" '+S+'/><path d="M120 28 L105 2M120 28 L120 0M120 28 L137 3" '+S+' stroke="#4f9a2a"/>',
+dahlia:soil+'<path d="M120 10 L120 45" '+S+' stroke="#4f9a2a"/><circle cx="120" cy="12" r="10" fill="#e5487a" '+S+'/><ellipse cx="85" cy="100" rx="22" ry="45" transform="rotate(25 85 100)" fill="#c98a5a" '+S+'/><ellipse cx="120" cy="110" rx="22" ry="50" fill="#c98a5a" '+S+'/><ellipse cx="155" cy="100" rx="22" ry="45" transform="rotate(-25 155 100)" fill="#c98a5a" '+S+'/>',
+potato:'<ellipse cx="120" cy="92" rx="85" ry="58" fill="#e2b86e" '+S+'/><g fill="#6B4226"><circle cx="80" cy="70" r="5"/><circle cx="140" cy="60" r="5"/><circle cx="160" cy="105" r="5"/><circle cx="100" cy="118" r="5"/></g><path d="M140 60 Q150 40 162 32" fill="none" '+S+' stroke="#4f9a2a"/>',
+onion:'<path d="M120 20 Q190 80 160 140 L80 140 Q50 80 120 20 Z" fill="#f6d3e0" '+S+'/><path d="M120 34 Q172 84 148 136M120 34 Q68 84 92 136M120 50 Q150 90 136 136M120 50 Q90 90 104 136" fill="none" '+S+'/><rect x="85" y="136" width="70" height="12" rx="4" fill="#c9a27e" '+S+'/><path d="M95 148 L90 168M110 148 L108 170M130 148 L132 170M145 148 L150 168" '+S+'/>',
+bud:'<path d="M120 170 L120 60" '+S+' stroke-width="9" stroke="#8a5a36"/><path d="M120 62 Q100 40 120 8 Q140 40 120 62 Z" fill="#9ccc65" '+S+'/><path d="M120 58 Q110 40 120 18" fill="none" '+S+'/><path d="M122 120 Q150 110 152 94 Q140 102 124 112" fill="#9ccc65" '+S+'/><circle cx="134" cy="104" r="1"/>',
+rings:'<circle cx="120" cy="88" r="78" fill="#8a5a36" '+S+'/><circle cx="120" cy="88" r="68" fill="#e8c69a" '+S+'/><circle cx="120" cy="88" r="52" fill="none" '+S+'/><circle cx="120" cy="88" r="38" fill="none" '+S+'/><circle cx="120" cy="88" r="24" fill="none" '+S+'/><circle cx="120" cy="88" r="9" fill="#c9a27e" '+S+'/>',
+layers:'<rect x="20" y="20" width="200" height="16" fill="#e7f6d8" '+S+'/><g fill="#7cc24a" '+S+'><rect x="26" y="40" width="22" height="50" rx="10"/><rect x="54" y="40" width="22" height="50" rx="10"/><rect x="82" y="40" width="22" height="50" rx="10"/><rect x="110" y="40" width="22" height="50" rx="10"/><rect x="138" y="40" width="22" height="50" rx="10"/><rect x="166" y="40" width="22" height="50" rx="10"/><rect x="194" y="40" width="22" height="50" rx="10"/></g><g fill="#b6de8f" '+S+'><circle cx="40" cy="110" r="12"/><circle cx="80" cy="118" r="12"/><circle cx="125" cy="108" r="12"/><circle cx="170" cy="118" r="12"/><circle cx="205" cy="108" r="12"/></g><rect x="20" y="136" width="200" height="16" fill="#e7f6d8" '+S+'/>',
+palm:'<path d="M120 170 L120 100" '+S+' stroke-width="5"/>'+[-70,-35,0,35,70].map(a=>'<ellipse cx="120" cy="55" rx="17" ry="45" transform="rotate('+a+' 120 100)" fill="#7cc24a" '+S+'/>').join(''),
+pea:'<path d="M120 170 L120 80" '+S+' stroke="#4f9a2a" stroke-width="5"/><ellipse cx="90" cy="110" rx="22" ry="13" fill="#7cc24a" '+S+'/><ellipse cx="150" cy="110" rx="22" ry="13" fill="#7cc24a" '+S+'/><path d="M120 80 Q120 40 145 36 Q165 34 160 52 Q155 64 142 56M120 80 Q100 50 80 52 Q64 56 72 70 Q80 76 88 68" fill="none" '+S+' stroke="#4f9a2a"/>',
+thorn:'<path d="M20 120 Q120 100 220 70" fill="none" '+S+' stroke-width="9" stroke="#8a5a36"/><path d="M120 106 L150 40" '+S+' stroke-width="5" stroke="#8a5a36"/><path d="M70 115 Q60 80 85 70 Q92 95 72 114" fill="#7cc24a" '+S+'/><path d="M180 82 Q195 50 215 52 Q205 80 182 84" fill="#7cc24a" '+S+'/>',
+kohl:'<circle cx="120" cy="110" r="52" fill="#b6de8f" '+S+'/><path d="M120 58 L120 20M100 66 L78 26M140 66 L162 26" '+S+' stroke="#4f9a2a"/><ellipse cx="120" cy="16" rx="12" ry="9" fill="#7cc24a" '+S+'/><ellipse cx="74" cy="20" rx="12" ry="9" fill="#7cc24a" '+S+'/><ellipse cx="166" cy="20" rx="12" ry="9" fill="#7cc24a" '+S+'/><path d="M120 162 L120 175" '+S+'/>',
+arc:'<path d="M120 170 L120 150" '+S+' stroke="#4f9a2a" stroke-width="5"/><path d="M120 150 Q50 90 120 6 Q190 90 120 150 Z" fill="#7cc24a" '+S+'/><path d="M120 150 L120 8M120 150 Q85 90 118 10M120 150 Q155 90 122 10M120 150 Q100 95 119 9M120 150 Q140 95 121 9" fill="none" '+S+' stroke="#3f7a1e"/>',
+mosaic:[[120,85,0],[70,60,-40],[170,60,40],[75,120,-110],[165,120,110],[120,140,180]].map(([x,y,a])=>'<path d="M0 0 Q-26 -30 0 -62 Q26 -30 0 0Z" transform="translate('+x+' '+y+') rotate('+a+')" fill="#7cc24a" '+S+'/>').join(''),
+fall:'<path d="M120 172 L120 90" '+S+' stroke-width="10" stroke="#8a5a36"/><path d="M120 120 L88 92M120 108 L152 80" '+S+' stroke-width="6" stroke="#8a5a36"/><g '+S+'><path d="M60 60 q10 -14 20 0 q-10 14 -20 0Z" fill="#ff9d2e"/><path d="M165 40 q10 -14 20 0 q-10 14 -20 0Z" fill="#e5482a"/><path d="M180 120 q10 -14 20 0 q-10 14 -20 0Z" fill="#ffc533"/><path d="M40 130 q10 -14 20 0 q-10 14 -20 0Z" fill="#e5482a"/><path d="M110 30 q10 -14 20 0 q-10 14 -20 0Z" fill="#ffc533"/></g>',
+mangrove:'<rect x="0" y="110" width="240" height="70" fill="#bfe4f2"/><path d="M0 110 Q60 104 120 110 T240 110" fill="none" '+S+'/><path d="M120 10 L120 110" '+S+' stroke-width="10" stroke="#8a5a36"/><path d="M120 110 Q80 130 60 175M120 110 Q160 130 180 175" fill="none" '+S+' stroke-width="5"/><g '+S+'><path d="M70 160 L70 80M95 155 L95 90M150 155 L150 88M175 160 L175 80"/></g><ellipse cx="120" cy="20" rx="50" ry="22" fill="#7cc24a" '+S+'/>',
+dodder:'<path d="M120 172 L120 20" '+S+' stroke-width="9" stroke="#4f9a2a"/><path d="M120 160 Q80 150 120 140 Q160 130 120 120 Q80 110 120 100 Q160 90 120 80 Q80 70 120 60 Q160 50 120 40" fill="none" '+S+' stroke="#ff9d2e" stroke-width="5"/><g fill="#fff" '+S+'><circle cx="150" cy="96" r="6"/><circle cx="90" cy="66" r="6"/></g>',
+cactus:'<path d="M100 170 L100 40 Q100 15 120 15 Q140 15 140 40 L140 170 Z" fill="#5fae3a" '+S+'/><path d="M100 100 L72 100 Q60 100 60 85 L60 60" fill="none" '+S+' stroke-width="14" stroke="#6B4226"/><path d="M100 100 L72 100 Q60 100 60 85 L60 60" fill="none" stroke="#5fae3a" stroke-width="8"/><g '+S+' stroke-width="2"><path d="M100 50 l-12 -6M140 50 l12 -6M100 80 l-12 -4M140 80 l12 -4M100 130 l-12 -4M140 130 l12 -4M120 30 l0 -12"/></g>',
+lent:'<rect x="40" y="10" width="160" height="160" rx="18" fill="#a46d44" '+S+'/><g fill="#f3e3d0" '+S+' stroke-width="2"><ellipse cx="80" cy="45" rx="14" ry="4"/><ellipse cx="150" cy="60" rx="14" ry="4"/><ellipse cx="105" cy="100" rx="14" ry="4"/><ellipse cx="160" cy="130" rx="14" ry="4"/><ellipse cx="75" cy="145" rx="14" ry="4"/></g>',
+rhiz:soil+'<path d="M20 90 Q120 70 220 95" fill="none" '+S+' stroke-width="12" stroke="#6B4226"/><path d="M20 90 Q120 70 220 95" fill="none" stroke="#e2b86e" stroke-width="7"/><path d="M80 82 L80 6M160 84 L160 10" '+S+' stroke="#4f9a2a"/><path d="M60 92 L50 130M110 86 L105 135M140 88 L148 130M200 94 L206 135" '+S+'/>'
+};
+const C=[
+['Корінь','Як називається корінь, що розвивається із зародкового корінця?','tap','Головний','Він завжди один. Бічні корені відходять від інших коренів, а додаткові — від стебла чи листків.','головний = перший з насінини.'],
+['Корінь','Яка коренева система в пшениці, цибулі, кукурудзи?','fib','Мичкувата','Головний корінь непомітний, переважають додаткові. Типово для однодольних.','мичка = пучок однакових коренів.'],
+['Корінь','Яка коренева система в квасолі, моркви, кульбаби?','tap','Стрижнева','Головний корінь чітко виділяється, як стрижень. Типово для дводольних.','стрижень = один головний корінь.'],
+['Корінь','Що захищає верхівку кореня й сприймає силу тяжіння?','zones','Кореневий чохлик','Вкриває кінчик кореня, як ковпачок. Виділяє слиз, що полегшує просування в ґрунті.','чохлик = ковпачок на кінчику.'],
+['Корінь','У якій зоні кореня є кореневі волоски?','hair','Всисна зона','Кореневі волоски — вирости клітин шкірки. Вони вбирають (всисають) воду з мінеральними речовинами.','волоски всисають — зона всисна.'],
+['Корінь','Які зони разом утворюють зону росту кореня?','zones','Поділу й розтягування','У зоні поділу клітини розмножуються, а в зоні розтягування видовжуються. Так корінь росте в довжину.','спершу поділитися, потім витягнутися.'],
+['Корінь','Яка зона кореня найдовша?','tap','Провідна','Тягнеться до самого стебла. Тут є ксилема й флоема, а з перициклу утворюються бічні корені.','провідна проводить усе до стебла.'],
+['Корінь','Що таке пікірування?','tap','Прищипування кінчика головного кореня','Після цього посилено ростуть бічні корені, і коренева система краще галузиться. Так роблять із розсадою.','пікірую розсаду — корінь галузиться.'],
+['Видозміни кореня','Видозміною чого є морква й буряк?','carrot','Коренеплоди (видозміна кореня)','Запас поживних речовин накопичує потовщений головний корінь разом із нижньою частиною стебла.','коренеплід = головний корінь.'],
+['Видозміни кореня','Що в жоржини й батату?','dahlia','Бульбокорені','Запас накопичують бічні й додаткові корені. Не плутай із коренеплодами, де потовщується головний корінь.','кілька «бульб» із коренів.'],
+['Видозміни кореня','Як називаються корені мангрових дерев, що ростуть угору з води?','mangrove','Дихальні корені (пневматофори)','Постачають повітря рослинам на перезволожених, бідних на кисень ґрунтах.','пневмо = повітря.'],
+['Видозміни кореня','Як живиться повитиця?','dodder','Коренями-присосками (гаусторіями)','Повитиця — паразит: гаусторії проникають у рослину-хазяїна й забирають воду та поживні речовини.','присоски = паразит.'],
+['Пагін','Що таке брунька?','bud','Зачатковий пагін','Має дуже вкорочені міжвузля й зачатки листків. Буває верхівкова, бічна (пазушна) і спляча.','з бруньки виростає пагін.'],
+['Пагін','Через що дихає стебло, вкрите корком?','lent','Сочевички','Отвори в корку, через які йде газообмін. Продихи ж розташовані в шкірці листка.','сочевички — на стеблі, продихи — на листку.'],
+['Пагін','Яка тканина утворює річні кільця?','rings','Камбій','Твірна тканина між лубом і деревиною. Щороку відкладає новий шар деревини, тож за кільцями рахують вік.','камбій = потовщення.'],
+['Пагін','Що проводить деревина, а що луб?','rings','Деревина — воду вгору, луб — органіку вниз','Деревина (ксилема) — висхідна течія води з мінеральними речовинами. Луб (флоема) — низхідна течія органічних речовин.','деревина — вода вгору, луб — їжа вниз.'],
+['Видозміни пагона','Видозміною чого є бульба картоплі?','potato','Пагона (підземна бульба)','«Вічка» на бульбі — це бруньки. Запас крохмалю накопичується в потовщеному стеблі.','є бруньки — значить пагін.'],
+['Видозміни пагона','Що таке кореневище пирію чи конвалії?','rhiz','Видозмінений підземний пагін','Росте горизонтально, має вузли, бруньки й лусочки. Від нього відходять додаткові корені.','схоже на корінь, але з бруньками.'],
+['Видозміни пагона','Де запасаються речовини в цибулині?','onion','У м’ясистих листках','Цибулина — видозмінений пагін: стебло вкорочене до денця, а запас у соковитих внутрішніх листках.','шари цибулі — це листки.'],
+['Видозміни пагона','Що таке кольрабі?','kohl','Надземна стеблова бульба','Потовщене стебло над землею, на ньому сидять листки. Це видозміна пагона.','кольрабі = товсте стебло.'],
+['Видозміни пагона','Колючки глоду — це видозміна чого?','thorn','Пагона','Колючка росте з пазухи листка, де мав бути бічний пагін. Так само в терену й дикої груші.','в пазусі — значить пагін.'],
+['Видозміни листка','Колючки кактуса й барбарису — це видозміна чого?','cactus','Листка','У кактуса листки стали колючками, щоб менше випаровувати воду, а фотосинтез іде в стеблі.','кактус ховає листки в колючки.'],
+['Видозміни листка','Вусики гороху — це видозміна чого?','pea','Листка','У гороху й чини вусики — листки. А у винограду, огірка й гарбуза вусики — пагони.','горох — листок, огірок — пагін.'],
+['Листок','Яка тканина листка найактивніше фотосинтезує?','layers','Стовпчаста паренхіма','Лежить одразу під верхньою шкіркою й має найбільше хлоропластів. Нижче — губчаста з міжклітинниками.','стовпчики стоять до світла.'],
+['Листок','Який тип складного листка в каштана?','palm','Пальчастоскладний','Листочки відходять з однієї точки, як пальці. Конюшина — трійчасто-, біла акація — непарноперистоскладний.','каштан — долоня з пальцями.'],
+['Листок','Яке жилкування в подорожника й тюльпана?','arc','Дугове','Жилки йдуть дугами вздовж листка. У злаків — паралельне, у дуба — сітчасте пірчасте, у гінкго — вильчасте.','подорожник — дуги.'],
+['Листок','Як називається розташування листків без взаємного затінення?','mosaic','Листкова мозаїка','Листки розміщені так, щоб кожен отримав якомога більше світла. Добре видно в плюща.','мозаїка = листки як пазл.'],
+['Листок','Навіщо деревам листопад?','fall','Щоб зменшити випаровування води взимку','З холодного ґрунту вода майже не надходить. Сигнал до листопаду — коротшання дня.','немає листя — немає втрат води.']
+];
+const KEY='veg-cards-known';let known=new Set();try{known=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}};
+const cats=['Усі','Корінь','Видозміни кореня','Пагін','Видозміни пагона','Листок','Видозміни листка'];
+let filt='Усі',order=C.map((_,i)=>i),pos=0;
+const $=id=>document.getElementById(id);
+const list=()=>order.filter(i=>filt==='Усі'||C[i][0]===filt);
+function show(){
+  const L=list();if(pos>=L.length)pos=0;if(pos<0)pos=L.length-1;
+  const i=L[pos],c=C[i];
+  $('card').classList.remove('f');
+  $('t').textContent='Картка №'+(i+1);
+  $('tg').textContent=$('tg2').textContent=c[0]+(known.has(i)?' · знаю':'');
+  $('pic').innerHTML='<svg viewBox="0 0 240 180" role="img" aria-label="Малюнок до картки"><g stroke="#6B4226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+P[c[2]]+'</g></svg>';
+  $('pic2').innerHTML=$('pic').innerHTML;$('q').textContent=c[1];$('a').textContent=c[3];$('ex').textContent=c[4];
+  $('tip').innerHTML='<b>Запамʼятай:</b> ';$('tip').append(c[5]);
+  $('done').textContent='Знаю: '+known.size+' з '+C.length;
+}
+$('chips').innerHTML=cats.map(c=>'<button aria-pressed="'+(c===filt)+'">'+c+'</button>').join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.textContent;pos=0;
+  for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);show()});
+$('card').addEventListener('click',()=>$('card').classList.toggle('f'));
+$('prev').onclick=()=>{pos--;show()};$('next').onclick=()=>{pos++;show()};
+$('know').onclick=()=>{known.add(list()[pos]);save();pos++;show()};
+$('again').onclick=()=>{known.delete(list()[pos]);save();pos++;show()};
+$('mix').onclick=()=>{for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}pos=0;show()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){pos--;show()}if(e.key==='ArrowRight'){pos++;show()}});
+$('logo').src='data:image/png;base64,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';
+show();
+}
+</script>
+</body>
+</html>
