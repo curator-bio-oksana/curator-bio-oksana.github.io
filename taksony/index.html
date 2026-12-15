@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тренажер з таксонів</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Golos+Text:wght@400;500;700&family=Onest:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--o1:#ff5a0f;--o2:#ff7a1a;--ink:#111;--muted:#555;--card:#fff;--soft:#f4f2f7;--peach:#fff3e8;--ok:#2E9E4F;--okbg:#E3F6E5;--bad:#D9462B;--badbg:#FDE7E2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--card:#231D1A;--soft:#2E2622;--peach:#3A2A20;--ink:#F6EEE8;--muted:#C9BBB2;--okbg:#183D24;--badbg:#4A1E16;color-scheme:dark}}
+:root[data-theme=dark]{--card:#231D1A;--soft:#2E2622;--peach:#3A2A20;--ink:#F6EEE8;--muted:#C9BBB2;--okbg:#183D24;--badbg:#4A1E16;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:#ff7a1a}
+body{margin:0;min-height:100vh;font:17px/1.5 'Golos Text',Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--o1),var(--o2)) fixed;background-color:var(--o1);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #5B2A92;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 34px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{color:#fff;font:800 26px Onest,sans-serif;line-height:1}.logo svg{height:30px;width:auto;display:block}
+.pill{background:#fff;color:var(--o1);border-radius:40px;padding:6px 16px;font:700 16px Onest,sans-serif;white-space:nowrap}
+h1{font:700 clamp(38px,10vw,66px)/1 Oswald,sans-serif;color:#fff;text-transform:uppercase;text-align:center;margin:6px 0 0;letter-spacing:1px}
+.sub{color:#fff;text-align:center;margin:0;font-size:16px;font-weight:500}
+.bar{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}.bar::-webkit-scrollbar{display:none}
+.bar button{flex:none;border:2px solid #fff;background:transparent;color:#fff;font:800 15px Onest,sans-serif;border-radius:999px;padding:8px 16px;min-height:44px}
+.bar button[aria-pressed=true]{background:#fff;color:var(--o1)}
+.bar.k button{font-size:14px;min-height:40px;padding:6px 14px;border-color:rgba(255,255,255,.6)}
+.bar.k button[aria-pressed=true]{background:#5B2A92;border-color:#5B2A92;color:#fff}
+.card{background:var(--card);border-radius:28px;padding:22px 20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 30px rgba(80,20,0,.18)}
+.tag{align-self:flex-start;background:#5B2A92;color:#fff;font:800 14px Onest,sans-serif;border-radius:99px;padding:5px 14px}
+.q{font:800 clamp(21px,4.8vw,27px)/1.25 Onest,sans-serif;margin:0}
+.q span{color:var(--o1)}
+.lat{color:var(--muted);font-style:italic;margin:-8px 0 0}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--soft);border:3px solid transparent;border-radius:16px;padding:8px 12px;font-size:17px;min-height:56px}
+.opt .n{flex:0 0 36px;height:36px;border-radius:11px;background:linear-gradient(180deg,var(--o1),var(--o2));color:#fff;display:flex;align-items:center;justify-content:center;font:900 18px Onest,sans-serif;box-shadow:0 3px 0 #b8330a}
+.opt .r{color:var(--muted);font-size:14px;font-weight:700;margin-left:auto;padding-left:8px;white-space:nowrap}
+.opt:hover:not(:disabled){border-color:var(--o1)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .n{background:var(--ok);box-shadow:0 3px 0 #1d6b35}
+.opt.no{background:var(--badbg);border-color:var(--bad)}.opt.no .n{background:var(--bad);box-shadow:0 3px 0 #8f2a17}
+.opt:disabled{cursor:default}
+.opt small{display:block;color:var(--muted);font-style:italic;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .opt{width:auto;min-height:48px;padding:8px 14px;font-weight:700}
+.seq{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:8px;border:2px dashed var(--o1);border-radius:16px;background:var(--peach)}
+.seq span{background:linear-gradient(180deg,var(--o1),var(--o2));color:#fff;border-radius:12px;padding:5px 12px;font:800 15px Onest,sans-serif}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{display:none;flex-direction:column;gap:10px}.fb.show{display:flex}
+.fb h3{margin:0;font:800 20px Onest,sans-serif}.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:0}
+.chain{margin:0;padding:12px 14px;list-style:none;background:var(--soft);border-radius:16px;font-size:16px}
+.chain li{display:flex;gap:10px;padding:2px 0}
+.chain .l{color:var(--muted);flex:0 0 6.2em}
+.chain b{font-weight:700}
+.hint{font-size:16px;line-height:1.4;color:var(--muted);background:var(--peach);border-left:6px solid var(--o1);border-radius:0 12px 12px 0;padding:10px 14px;margin:0}
+.hint b{color:var(--ink)}
+.btn{font:800 18px Onest,sans-serif;border:0;color:#fff;border-radius:16px;padding:13px 20px;background:linear-gradient(180deg,var(--o1),var(--o2));box-shadow:0 4px 0 #b8330a;min-height:52px;width:100%;display:none}
+.btn.show{display:block}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b8330a}
+.hbtn{align-self:flex-start;border:2px solid var(--o1);background:var(--card);color:var(--o1);font:800 15px Onest,sans-serif;border-radius:999px;padding:8px 16px;min-height:44px}
+.hbtn[aria-expanded=true]{background:var(--peach)}
+.hint[hidden]{display:none}
+.note{color:#fff;font-size:14px;text-align:center;margin:4px 0 0;opacity:.95}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span id="logo" class="logo">znohub.</span><span class="pill" id="pill">0 з 0</span></div>
+<h1>Тренажер з таксонів</h1>
+<p class="sub">Водорості, вищі спорові, насінні рослини й типи тварин</p>
+<div class="bar" id="modes">
+<button data-m="mix" aria-pressed="true">Мікс</button>
+<button data-m="pick">Куди належить</button>
+<button data-m="err">Знайди хибу</button>
+<button data-m="odd">Хто зайвий</button>
+<button data-m="ord">Від більшого до меншого</button>
+</div>
+<div class="bar k" id="kgs">
+<button data-k="all" aria-pressed="true">Усі</button>
+<button data-k="Водорості">Водорості</button>
+<button data-k="Вищі спорові">Вищі спорові</button>
+<button data-k="Насінні">Насінні</button>
+<button data-k="Тварини">Типи тварин</button>
+</div>
+<section class="card" id="q" aria-live="polite"></section>
+<p class="note">Водорості й вищі спорові — за конспектами курсу. Тварин перевіряємо лише до рівня типу.</p>
+</div>
+
+<script>
+{
+const D=[
+{n:'Хламідомонада',l:'Chlamydomonas',k:'Рослини',p:'Зелені водорості',t:'червоний сніг у горах дає хламідомонада, але це зелена водорість.'},
+{n:'Хлорела',l:'Chlorella',k:'Рослини',p:'Зелені водорості',t:'«хло-» = хлорофіл = зелена. Одноклітинна, без джгутиків.'},
+{n:'Вольвокс',l:'Volvox',k:'Рослини',p:'Зелені водорості',t:'колонія з клітин, схожих на хламідомонаду.'},
+{n:'Улотрикс',l:'Ulothrix',k:'Рослини',p:'Зелені водорості',t:'нитчаста зелена водорість прісних водойм.'},
+{n:'Спірогіра',l:'Spirogyra',k:'Рослини',p:'Зелені водорості',t:'хлоропласт закручений спіраллю, статевий процес — кон’югація.'},
+{n:'Ульва',l:'Ulva',k:'Рослини',p:'Зелені водорості',t:'«морський салат» — ульва (зелена), а «морська капуста» — ламінарія (бура).'},
+{n:'Кладофора',l:'Cladophora',k:'Рослини',p:'Зелені водорості',t:'зелена «тина» з розгалужених ниток.'},
+{n:'Ламінарія',l:'Laminaria',k:'Рослини',p:'Бурі водорості',t:'«морська капуста» — бура водорість, багата на йод.'},
+{n:'Фукус',l:'Fucus',k:'Рослини',p:'Бурі водорості',t:'повітряні пухирці тримають його у воді, як поплавці.'},
+{n:'Саргасум',l:'Sargassum',k:'Рослини',p:'Бурі водорості',t:'Саргасове море назване саме на честь саргасуму.'},
+{n:'Порфіра',l:'Porphyra',k:'Рослини',p:'Червоні водорості',t:'норі для суші роблять з порфіри — червоної водорості.'},
+{n:'Філофора',l:'Phyllophora',k:'Рослини',p:'Червоні водорості',t:'філофорне поле Зернова в Чорному морі, з неї добувають агароїди.'},
+{n:'Кораліна',l:'Corallina',k:'Рослини',p:'Червоні водорості',t:'схожа на червоний корал. Червоні живуть найглибше.'},
+{n:'Анфельція',l:'Ahnfeltia',k:'Рослини',p:'Червоні водорості',t:'з анфельції добувають агар.'},
+{n:'Пінулярія',l:'Pinnularia',k:'Рослини',p:'Діатомові водорості',t:'у діатомових кремнеземний панцир із двох половинок, як коробочка з кришечкою.'},
+{n:'Зозулин льон',l:'Polytrichum commune',k:'Рослини',p:'Мохоподібні',t:'зозулин льон = політрих, дводомний листостебловий мох.'},
+{n:'Сфагнум',l:'Sphagnum',k:'Рослини',p:'Мохоподібні',t:'сфагнум — болото — торф.'},
+{n:'Маршанція мінлива',l:'Marchantia polymorpha',k:'Рослини',p:'Мохоподібні',t:'тіло — плоска слань без стебла й листків.'},
+{n:'Плаун булавовидний',l:'Lycopodium clavatum',k:'Рослини',p:'Плауноподібні',t:'спороносні колоски — як жовті булави.'},
+{n:'Баранець звичайний',l:'Huperzia selago',k:'Рослини',p:'Плауноподібні',t:'червонокнижний, колосків не має.'},
+{n:'Плаунок плауноподібний',l:'Selaginella selaginoides',k:'Рослини',p:'Плауноподібні',t:'занесений до Червоної книги України.'},
+{n:'Хвощ польовий',l:'Equisetum arvense',k:'Рослини',p:'Хвощеподібні',t:'навесні бурі спороносні пагони, влітку — зелені.'},
+{n:'Щитник чоловічий',l:'Dryopteris filix-mas',k:'Рослини',p:'Папоротеподібні',t:'листки папороті — вайї, на споді соруси.'},
+{n:'Орляк звичайний',l:'Pteridium aquilinum',k:'Рослини',p:'Папоротеподібні',t:'поширена лісова папороть.'},
+{n:'Сальвінія плаваюча',l:'Salvinia natans',k:'Рослини',p:'Папоротеподібні',t:'папороть, яка плаває на воді.'},
+{n:'Страусове перо',l:'Matteuccia struthiopteris',k:'Рослини',p:'Папоротеподібні',t:'назва — через вайї, схожі на пір’я.'},
+{n:'Листовик сколопендровий',l:'Asplenium scolopendrium',k:'Рослини',p:'Папоротеподібні',t:'папороть із цілісними, не розсіченими вайями.'},
+{n:'Капуста городня',l:'Brassica oleracea',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Капустяні'},
+{n:'Редька дика',l:'Raphanus raphanistrum',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Капустяні'},
+{n:'Картопля',l:'Solanum tuberosum',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Пасльонові'},
+{n:'Соняшник однорічний',l:'Helianthus annuus',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Айстрові'},
+{n:'Горох посівний',l:'Pisum sativum',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Бобові'},
+{n:'Яблуня домашня',l:'Malus domestica',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Розові'},
+{n:'Пшениця м’яка',l:'Triticum aestivum',k:'Рослини',p:'Покритонасінні',c:'Однодольні',f:'Злакові'},
+{n:'Тюльпан Шренка',l:'Tulipa suaveolens',k:'Рослини',p:'Покритонасінні',c:'Однодольні',f:'Лілійні'},
+{n:'Цибуля городня',l:'Allium cepa',k:'Рослини',p:'Покритонасінні',c:'Однодольні',f:'Цибулеві'},
+{n:'Сосна звичайна',l:'Pinus sylvestris',k:'Рослини',p:'Голонасінні',c:'Хвойні',f:'Соснові'},
+{n:'Ялина європейська',l:'Picea abies',k:'Рослини',p:'Голонасінні',c:'Хвойні',f:'Соснові'},
+{n:'Ялівець звичайний',l:'Juniperus communis',k:'Рослини',p:'Голонасінні',c:'Хвойні',f:'Кипарисові'},
+{n:'Гінкго дволопатеве',l:'Ginkgo biloba',k:'Рослини',p:'Голонасінні',c:'Гінкгові',f:'Гінкгові'},
+{n:'Грицики звичайні',l:'Capsella bursa-pastoris',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Капустяні'},
+{n:'Гірчиця біла',l:'Sinapis alba',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Капустяні'},
+{n:'Томат їстівний',l:'Solanum lycopersicum',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Пасльонові'},
+{n:'Дурман звичайний',l:'Datura stramonium',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Пасльонові'},
+{n:'Кульбаба лікарська',l:'Taraxacum officinale',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Айстрові'},
+{n:'Ромашка лікарська',l:'Matricaria chamomilla',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Айстрові'},
+{n:'Квасоля звичайна',l:'Phaseolus vulgaris',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Бобові'},
+{n:'Конюшина лучна',l:'Trifolium pratense',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Бобові'},
+{n:'Шипшина собача',l:'Rosa canina',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Розові'},
+{n:'Суниця лісова',l:'Fragaria vesca',k:'Рослини',p:'Покритонасінні',c:'Дводольні',f:'Розові'},
+{n:'Кукурудза звичайна',l:'Zea mays',k:'Рослини',p:'Покритонасінні',c:'Однодольні',f:'Злакові'},
+{n:'Жито посівне',l:'Secale cereale',k:'Рослини',p:'Покритонасінні',c:'Однодольні',f:'Злакові'},
+{n:'Лілія біла',l:'Lilium candidum',k:'Рослини',p:'Покритонасінні',c:'Однодольні',f:'Лілійні'},
+{n:'Часник посівний',l:'Allium sativum',k:'Рослини',p:'Покритонасінні',c:'Однодольні',f:'Цибулеві'},
+{n:'Жовтопуз безногий',l:'Pseudopus apodus',k:'Тварини',p:'Хордові'},
+{n:'Веретільниця ламка',l:'Anguis fragilis',k:'Тварини',p:'Хордові'},
+{n:'Ящірка прудка',l:'Lacerta agilis',k:'Тварини',p:'Хордові'},
+{n:'Вуж звичайний',l:'Natrix natrix',k:'Тварини',p:'Хордові'},
+{n:'Гадюка степова',l:'Vipera renardi',k:'Тварини',p:'Хордові'},
+{n:'Черепаха болотяна',l:'Emys orbicularis',k:'Тварини',p:'Хордові'},
+{n:'Крокодил нільський',l:'Crocodylus niloticus',k:'Тварини',p:'Хордові'},
+{n:'Гатерія',l:'Sphenodon punctatus',k:'Тварини',p:'Хордові'},
+{n:'Жаба озерна',l:'Pelophylax ridibundus',k:'Тварини',p:'Хордові'},
+{n:'Ропуха зелена',l:'Bufotes viridis',k:'Тварини',p:'Хордові'},
+{n:'Тритон звичайний',l:'Lissotriton vulgaris',k:'Тварини',p:'Хордові'},
+{n:'Окунь річковий',l:'Perca fluviatilis',k:'Тварини',p:'Хордові'},
+{n:'Осетер російський',l:'Acipenser gueldenstaedtii',k:'Тварини',p:'Хордові'},
+{n:'Катран',l:'Squalus acanthias',k:'Тварини',p:'Хордові'},
+{n:'Латимерія',l:'Latimeria chalumnae',k:'Тварини',p:'Хордові'},
+{n:'Горобець хатній',l:'Passer domesticus',k:'Тварини',p:'Хордові'},
+{n:'Лелека білий',l:'Ciconia ciconia',k:'Тварини',p:'Хордові'},
+{n:'Пінгвін імператорський',l:'Aptenodytes forsteri',k:'Тварини',p:'Хордові'},
+{n:'Страус африканський',l:'Struthio camelus',k:'Тварини',p:'Хордові'},
+{n:'Сова вухата',l:'Asio otus',k:'Тварини',p:'Хордові'},
+{n:'Качкодзьоб',l:'Ornithorhynchus anatinus',k:'Тварини',p:'Хордові'},
+{n:'Синій кит',l:'Balaenoptera musculus',k:'Тварини',p:'Хордові'},
+{n:'Афаліна',l:'Tursiops truncatus',k:'Тварини',p:'Хордові'},
+{n:'Вечірниця руда',l:'Nyctalus noctula',k:'Тварини',p:'Хордові'},
+{n:'Їжак білочеревий',l:'Erinaceus roumanicus',k:'Тварини',p:'Хордові'},
+{n:'Кріт європейський',l:'Talpa europaea',k:'Тварини',p:'Хордові'},
+{n:'Заєць-русак',l:'Lepus europaeus',k:'Тварини',p:'Хордові'},
+{n:'Бобер європейський',l:'Castor fiber',k:'Тварини',p:'Хордові'},
+{n:'Вовк сірий',l:'Canis lupus',k:'Тварини',p:'Хордові'},
+{n:'Рись євразійська',l:'Lynx lynx',k:'Тварини',p:'Хордові'},
+{n:'Кінь свійський',l:'Equus caballus',k:'Тварини',p:'Хордові'},
+{n:'Зубр',l:'Bison bonasus',k:'Тварини',p:'Хордові'},
+{n:'Шимпанзе звичайний',l:'Pan troglodytes',k:'Тварини',p:'Хордові'},
+{n:'Ланцетник європейський',l:'Branchiostoma lanceolatum',k:'Тварини',p:'Хордові'},
+{n:'Бджола медоносна',l:'Apis mellifera',k:'Тварини',p:'Членистоногі'},
+{n:'Сонечко семикрапкове',l:'Coccinella septempunctata',k:'Тварини',p:'Членистоногі'},
+{n:'Білан капустяний',l:'Pieris brassicae',k:'Тварини',p:'Членистоногі'},
+{n:'Комар звичайний',l:'Culex pipiens',k:'Тварини',p:'Членистоногі'},
+{n:'Павук-хрестовик',l:'Araneus diadematus',k:'Тварини',p:'Членистоногі'},
+{n:'Кліщ собачий',l:'Ixodes ricinus',k:'Тварини',p:'Членистоногі'},
+{n:'Рак річковий',l:'Astacus astacus',k:'Тварини',p:'Членистоногі'},
+{n:'Виноградний слимак',l:'Helix pomatia',k:'Тварини',p:'Молюски'},
+{n:'Беззубка звичайна',l:'Anodonta cygnea',k:'Тварини',p:'Молюски'},
+{n:'Восьминіг звичайний',l:'Octopus vulgaris',k:'Тварини',p:'Молюски'},
+{n:'Дощовий черв’як',l:'Lumbricus terrestris',k:'Тварини',p:'Кільчасті черви'},
+{n:'П’явка медична',l:'Hirudo medicinalis',k:'Тварини',p:'Кільчасті черви'},
+{n:'Нереїда',l:'Nereis',k:'Тварини',p:'Кільчасті черви'},
+{n:'Аскарида людська',l:'Ascaris lumbricoides',k:'Тварини',p:'Круглі черви'},
+{n:'Гострик дитячий',l:'Enterobius vermicularis',k:'Тварини',p:'Круглі черви'},
+{n:'Сисун печінковий',l:'Fasciola hepatica',k:'Тварини',p:'Плоскі черви'},
+{n:'Сисун котячий',l:'Opisthorchis felineus',k:'Тварини',p:'Плоскі черви'},
+{n:'Ціп’як бичачий',l:'Taenia saginata',k:'Тварини',p:'Плоскі черви'},
+{n:'Стьожак широкий',l:'Diphyllobothrium latum',k:'Тварини',p:'Плоскі черви'},
+{n:'Ехінокок',l:'Echinococcus granulosus',k:'Тварини',p:'Плоскі черви'},
+{n:'Планарія молочна',l:'Dendrocoelum lacteum',k:'Тварини',p:'Плоскі черви'},
+{n:'Гідра прісноводна',l:'Hydra',k:'Тварини',p:'Кишковопорожнинні'},
+{n:'Аурелія вухата',l:'Aurelia aurita',k:'Тварини',p:'Кишковопорожнинні'},
+{n:'Актинія',l:'Actinia equina',k:'Тварини',p:'Кишковопорожнинні'}
+];
+const R=['k','p','sp','c','o','so','f'];
+const an=x=>x.k==='Тварини';
+const grp=x=>an(x)?'Тварини':/водорості/.test(x.p)?'Водорості':(x.p==='Голонасінні'||x.p==='Покритонасінні')?'Насінні':'Вищі спорові';
+const L={k:()=>'Царство',p:x=>an(x)?'Тип':'Відділ',sp:()=>'Підтип',c:()=>'Клас',o:x=>an(x)?'Ряд':'Порядок',so:()=>'Підряд',f:()=>'Родина'};
+const G={'Царство':'якого царства','Тип':'якого типу','Відділ':'якого відділу','Клас':'якого класу','Родина':'якої родини'};
+const Gz={'Тип':'за типом','Відділ':'за відділом','Клас':'за класом','Родина':'за родиною'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>[...new Set(a)];
+const ranks=x=>R.filter(r=>x[r]);
+const parent=(x,r)=>{for(let j=R.indexOf(r)-1;j>=0;j--)if(x[R[j]])return R[j];return null};
+const HV={
+'Рослини':'автотрофи з хлоропластами й целюлозною клітинною стінкою.',
+'Тварини':'гетеротрофи без клітинної стінки, більшість активно рухаються.',
+'Зелені водорості':'мають лише хлорофіли, як і вищі рослини; живуть у прісних водоймах, морях і навіть на снігу.',
+'Бурі водорості':'великі багатоклітинні, з пігментом фукоксантином; ростуть у холодних морях і бувають завдовжки десятки метрів.',
+'Червоні водорості':'мають пігмент фікоеритрин, тому живуть найглибше; з них добувають агар.',
+'Діатомові водорості':'одноклітинні, з кремнеземним панциром із двох половинок.',
+'Мохоподібні':'немає коренів і провідних тканин, лише ризоїди; переважає гаметофіт.',
+'Плауноподібні':'дрібні листки-мікрофіли густо вкривають стебло, спорангії часто зібрані в колоски.',
+'Хвощеподібні':'членисте стебло з кремнеземом, листки кільцями у вузлах.',
+'Папоротеподібні':'великі листки-вайї, на споді соруси зі спорангіями.',
+'Голонасінні':'утворюють насіння, але воно лежить відкрито на лусках шишок; квіток і плодів немає.',
+'Покритонасінні':'мають квітку й плід, насіння сховане всередині плоду.',
+'Хордові':'мають хорду, нервову трубку на спинному боці й зяброві щілини в глотці, хоча б у зародка.',
+'Членистоногі':'тіло й кінцівки членисті, вкриті хітиновим покривом.',
+'Молюски':'м’яке несегментоване тіло, мантія, часто черепашка.',
+'Кільчасті черви':'тіло складається з багатьох однакових кілець-сегментів.',
+'Круглі черви':'тіло в перерізі кругле, несегментоване, з первинною порожниною.',
+'Плоскі черви':'тіло сплощене; багато паразитів зі складним циклом розвитку.',
+'Кишковопорожнинні':'двошарові тварини з променевою симетрією і жалкими клітинами.',
+'Дводольні':'дві сім’ядолі, сітчасте жилкування, переважно стрижнева коренева система.',
+'Однодольні':'одна сім’ядоля, дугове або паралельне жилкування, мичкувата коренева система.',
+'Хвойні':'листки-хвоїнки або лусочки, насіння в шишках.',
+'Гінкгові':'один живий вид — реліктове дерево з віялоподібними листками.',
+'Капустяні':'квітка з 4 пелюсток хрестом, плід — стручок або стручечок.',
+'Пасльонові':'квітка з 5 зрослих пелюсток, плід — ягода або коробочка; багато отруйних і овочевих видів.',
+'Айстрові':'суцвіття кошик із дрібних квіток.',
+'Бобові':'квітка-«метелик», плід — біб, на коренях бульбочкові бактерії.',
+'Розові':'квітка з 5 вільних пелюсток і багатьма тичинками; плоди — яблуко, кістянка, багатогорішок.',
+'Злакові':'стебло-соломина, суцвіття колос або волоть, плід — зернівка.',
+'Лілійні':'оцвітина з 6 яскравих листочків, часто є цибулина.',
+'Цибулеві':'цибулина зі специфічним запахом, суцвіття зонтик.',
+'Соснові':'хвоя пучками або поодинці, деревні шишки.',
+'Кипарисові':'листки лускоподібні або короткі голочки, у ялівцю — шишкоягоди.'
+};
+const hv=v=>HV[v]||'';
+const N=['А','Б','В','Г','Д','Е'];
+let mode='mix',king='all',st={ok:0,all:0,str:0},qn=0;
+const Q=document.getElementById('q'),pill=document.getElementById('pill');
+const pool=()=>king==='all'?D:D.filter(x=>grp(x)===king);
+
+function distract(x,r,correct,n){
+  const p=parent(x,r),g=grp(x);
+  const ok=y=>y[r]&&y[r]!==correct;
+  const a=uniq(D.filter(y=>ok(y)&&grp(y)===g&&(!p||y[p]===x[p])).map(y=>y[r]));
+  const b=uniq(D.filter(y=>ok(y)&&(!p||y[p]===x[p])).map(y=>y[r])).filter(v=>!a.includes(v));
+  const c=uniq(D.filter(ok).map(y=>y[r])).filter(v=>!a.includes(v)&&!b.includes(v));
+  return [...shuf(a),...shuf(b),...shuf(c)].slice(0,n);
+}
+const chain=x=>'<ul class="chain">'+ranks(x).map(r=>`<li><span class="l">${L[r](x)}</span><b>${esc(x[r])}</b></li>`).join('')+'</ul>';
+const tip=x=>x&&x.t?`<p class="hint"><b>Запамʼятай:</b> ${esc(x.t)}</p>`:'';
+function score(ok){st.all++;if(ok){st.ok++;st.str++}else st.str=0;pill.textContent=`${st.ok} з ${st.all}`+(st.str>=3?` · серія ${st.str}`:'')}
+function finish(ok,text,body){
+  score(ok);
+  const fb=Q.querySelector('.fb');fb.className='fb show '+(ok?'ok':'no');
+  fb.innerHTML=`<h3>${ok?rnd(['Так!','Правильно!','Супер!','Точно!']):rnd(['Не зовсім','Майже','Ой, ні'])}</h3>${text?`<p>${text}</p>`:''}${body}`;
+  const b=Q.querySelector('.btn');b.classList.add('show');b.focus({preventScroll:true});
+}
+const shell=(tag,q,lat,inner,h)=>{qn++;return `<span class="tag">Питання №${qn} · ${tag}</span><h2 class="q">${q}</h2>${lat?`<p class="lat">${lat}</p>`:''}${h?`<button class="hbtn" aria-expanded="false">Підказка</button><p class="hint" id="hh" hidden><b>Підказка:</b> ${esc(h)}</p>`:''}${inner}<div class="fb"></div><button class="btn">Далі ›</button>`};
+const optBtn=(i,html,extra='')=>`<button class="opt"${extra}><span class="n">${N[i]}</span><span>${html}</span></button>`;
+
+function qPick(){
+  const x=rnd(pool());
+  const rs=ranks(x).filter(r=>r!=='k');
+  const r=Math.random()<.07?'k':rnd(rs);
+  const ok=x[r];
+  const opts=shuf([ok,...(r==='k'?['Тварини','Рослини','Гриби','Бактерії'].filter(v=>v!==ok).slice(0,3):distract(x,r,ok,3))]);
+  Q.innerHTML=shell('Куди належить',`До ${G[L[r](x)]} належить <span>${esc(x.n)}</span>?`,esc(x.l),`<div class="opts">${opts.map((v,i)=>optBtn(i,esc(v))).join('')}</div>`,hv(ok)?`шукай таксон, у якого ${hv(ok)}`:'');
+  Q.querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>{
+    Q.querySelectorAll('.opt').forEach((c,j)=>{c.disabled=true;if(opts[j]===ok)c.classList.add('ok')});
+    if(opts[i]!==ok)b.classList.add('no');
+    finish(opts[i]===ok,'',chain(x)+tip(x));
+  });
+}
+function qErr(){
+  const P3=pool().filter(y=>ranks(y).length>=3);let x,r,bad,t=0;
+  do{x=rnd(P3);r=rnd(ranks(x).filter(q=>q!=='k'));bad=distract(x,r,x[r],1)[0];t++}while(!bad&&t<50);
+  const rs=ranks(x);
+  Q.innerHTML=shell('Знайди хибу',`Позначте хибу в класифікації: <span>${esc(x.n)}</span>`,esc(x.l),`<div class="opts" style="grid-template-columns:1fr">${rs.map((q,i)=>optBtn(i,esc(q===r?bad:x[q])+`</span><span class="r">${L[q](x)}`,` data-r="${q}"`)).join('')}</div>`,hv(x[r])?`перевір кожен рядок. Ось що насправді характерне для цього організму: ${hv(x[r])}`:'перевір кожен рядок: чи справді цей організм має ознаки кожного з таксонів?');
+  Q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    Q.querySelectorAll('.opt').forEach(c=>{c.disabled=true;if(c.dataset.r===r)c.classList.add('ok')});
+    if(b.dataset.r!==r)b.classList.add('no');
+    finish(b.dataset.r===r,`Хиба: ${L[r](x).toLowerCase()} <b>${esc(bad)}</b>. Правильно — <b>${esc(x[r])}</b>.`,chain(x)+tip(x));
+  });
+}
+function qOdd(){
+  const P=pool();let t=0,r,v,three,odd;
+  while(t++<100){
+    r=rnd(['p','p','c','f']);
+    const groups={};P.forEach(x=>{if(x[r])(groups[x[r]]=groups[x[r]]||[]).push(x)});
+    const ks=Object.keys(groups).filter(k=>groups[k].length>=3);if(!ks.length)continue;
+    v=rnd(ks);three=shuf(groups[v]).slice(0,3);
+    const pr=parent(three[0],r),g=grp(three[0]);
+    let cand=D.filter(y=>y[r]&&y[r]!==v&&grp(y)===g&&(!pr||y[pr]===three[0][pr]));
+    if(!cand.length)cand=D.filter(y=>y[r]&&y[r]!==v&&y.k===three[0].k);
+    if(!cand.length)continue;odd=rnd(cand);break;
+  }
+  const lab=L[r](three[0]),items=shuf([...three,odd]);
+  Q.innerHTML=shell('Хто зайвий',`Хто зайвий <span>${Gz[lab]}</span>?`,'Троє з чотирьох належать до одного таксону',`<div class="opts">${items.map((x,i)=>optBtn(i,`${esc(x.n)}<small>${esc(x.l)}</small>`)).join('')}</div>`,hv(v)?`трьох об’єднує ось що: ${hv(v)} Кому це не підходить?`:'');
+  Q.querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>{
+    Q.querySelectorAll('.opt').forEach((c,j)=>{c.disabled=true;if(items[j]===odd)c.classList.add('ok')});
+    if(items[i]!==odd)b.classList.add('no');
+    finish(items[i]===odd,`${esc(three.map(x=>x.n).join(', '))} — <b>${esc(v)}</b>, а ${esc(odd.n)} — <b>${esc(odd[r])}</b>.`,tip(odd));
+  });
+}
+function qOrd(){
+  const P3=pool().filter(y=>ranks(y).length>=3&&uniq(ranks(y).map(r=>y[r])).length===ranks(y).length);
+  const x=rnd(P3);
+  const vals=ranks(x).map(r=>x[r]),sh=shuf(vals);let pos=0,miss=0;
+  Q.innerHTML=shell('Від більшого до меншого',`Розставте таксони: <span>${esc(x.n)}</span>`,esc(x.l)+' · від царства до найменшого',`<div class="seq" id="seq"></div><div class="chips">${sh.map(v=>`<button class="opt">${esc(v)}</button>`).join('')}</div>`,'порядок рангів: царство → відділ → клас → родина. Назви родин часто закінчуються на -ові або -еві.');
+  const seq=Q.querySelector('#seq');
+  Q.querySelectorAll('.chips .opt').forEach((b,i)=>b.onclick=()=>{
+    if(sh[i]===vals[pos]){b.disabled=true;b.style.display='none';seq.insertAdjacentHTML('beforeend',`<span>${esc(sh[i])}</span>`);pos++;
+      if(pos===vals.length)finish(miss===0,miss?`Помилок під час розстановки: ${miss}`:'',chain(x)+tip(x));}
+    else{miss++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake','no');setTimeout(()=>b.classList.remove('no'),400)}
+  });
+}
+const F={pick:qPick,err:qErr,odd:qOdd,ord:qOrd};
+function next(){
+  const deep=pool().some(x=>ranks(x).length>=3);
+  let m=mode==='mix'?rnd(deep?['pick','pick','err','odd','ord']:['pick','pick','odd']):mode;
+  if(!deep&&(m==='err'||m==='ord'))m='pick';
+  F[m]();const hb=Q.querySelector('.hbtn');if(hb)hb.onclick=()=>{const h=Q.querySelector('#hh');h.hidden=!h.hidden;hb.setAttribute('aria-expanded',!h.hidden);hb.textContent=h.hidden?'Підказка':'Сховати підказку'};Q.querySelector('.btn').onclick=()=>{next();Q.scrollIntoView({block:'nearest'})};
+}
+const sel=(id,key,set)=>document.getElementById(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset[key]);document.querySelectorAll('#'+id+' button').forEach(c=>c.setAttribute('aria-pressed',c===b));next()};
+sel('modes','m',v=>mode=v);sel('kgs','k',v=>king=v);
+fetch('../kola-venna/').then(r=>r.text()).then(t=>{const m=t.match(/<div class="top">\s*(<svg[\s\S]*?<\/svg>)/);if(m)document.getElementById('logo').innerHTML=m[1]}).catch(()=>{});
+next();
+}
+</script>
+</body>
+</html>
