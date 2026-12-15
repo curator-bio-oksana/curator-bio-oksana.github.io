@@ -24,7 +24,7 @@ h1{font:700 clamp(46px,12vw,72px)/1 Oswald,sans-serif;color:#fff;text-align:cent
 .back{transform:rotateY(180deg)}
 .tag{align-self:flex-start;background:var(--soft);color:#c94300;font-weight:800;font-size:14px;border-radius:999px;padding:5px 14px}
 .pic{flex:1;display:grid;place-items:center;padding:10px 0;min-height:170px}
-.small{min-height:0;opacity:.9}.small svg{width:min(60%,190px)!important}.pic svg{width:min(100%,300px);height:auto}
+.small{min-height:0;opacity:.9}.small svg{width:min(60%,190px)!important}.pic svg{width:min(100%,300px);height:auto}.pic img{display:block;width:100%;max-height:270px;object-fit:contain;background:#fff;border-radius:22px;border:3px solid #6B4226}.small img{width:62%;max-height:130px;margin:0 auto}
 .q{font-weight:800;font-size:clamp(23px,5.6vw,29px);line-height:1.3;margin:0}
 .tap{margin-top:14px;color:#8a8a99;font-size:14px;font-weight:600}
 .ans{font:700 clamp(36px,9vw,50px)/1.05 Oswald,sans-serif;color:var(--or);margin:14px 0 14px}
@@ -115,10 +115,15 @@ const C=[
 ['Папороті','Що утворюється в антеридії, а що в архегонії?','gametang','Антеридій — сперматозоїди, архегоній — яйцеклітини','Це чоловічі й жіночі гаметангії. Гамети в них утворюються мітозом, бо гаметофіт гаплоїдний.','архегоній — пляшечка з яйцеклітиною.'],
 ['Папороті','Яка папороть плаває на поверхні води?','salv','Сальвінія плаваюча','Водна папороть з дрібними овальними листками, що лежать на воді.','сальвінія — папороть-човник.'],
 ['Папороті','Яка папороть має цілісні язикоподібні вайї?','scolo','Листовик сколопендровий','На відміну від інших папоротей, вайї не розсічені. Часто вирощують як кімнатну рослину.','листовик — цілий листок.'],
+['Хвощі','Який це хвощ: гілочки теж розгалужені, вигляд ажурний?','horse','Хвощ лісовий','Бічні гілочки в нього самі гілясті, тому рослина схожа на мереживо. Спороносний колосок на верхівці пагона.','лісовий — ажурний, гілочки на гілочках.'],
+['Папороті','Яка папороть росте лійкою з кореневища й має великі перисті вайї?','fiddle','Щитник чоловічий','Типова лісова папороть. Її кореневище використовують як лікарську сировину.','щитник — класична лісова папороть.'],
+['Папороті','Яка папороть утворює зарості, а її вайї ростуть поодинці з довгого кореневища?','fiddle','Орляк звичайний','Найпоширеніша папороть наших лісів і галявин. Вайї поодинокі, сильно розсічені.','орляк — вайя, як розкрите крило орла.'],
+['Папороті','Яку папороть називають за схожістю вай на пір’я великого птаха?','fiddle','Страусове перо','Вайї зібрані лійкою, як воланчик. Спороносні вайї окремі, бурі, з’являються ближче до осені.','страусове перо — лійка з пір’їн.'],
 ['Загальне','Що потрібно всім споровим рослинам для запліднення?','water','Вода','Сперматозоїди мають джгутики й пливуть до яйцеклітини в краплі води. Тому спорові — переважно у вологих місцях.','спорові без води — без потомства.'],
 ['Загальне','Рештки яких рослин утворили кам’яне вугілля?','coal','Давніх плаунів, хвощів і папоротей','Деревоподібні спорові рослини росли в кам’яновугільному періоді. Їхні рештки перетворилися на вугілля.','вугілля — давні папороті, торф — сфагнум.'],
 ['Загальне','Яка група вищих спорових не має провідних тканин?','moss','Мохоподібні','Плауни, хвощі й папороті мають провідні тканини та додаткові корені. Мохи — лише ризоїди.','мохи — без судин і коренів.']
 ];
+const PH={1:'zozulyn-lon',5:'sphagnum',6:'marshantsiia',7:'zozulyn-lon',9:'plaunok',10:'plaun-bulavovydnyi',13:'baranets',14:'khvoshch-polovyi',15:'khvoshch-pahony',19:'sorusy',22:'salviniia',23:'lystovyk',24:'khvoshch-lisovyi',25:'shchytnyk',26:'orliak',27:'strausove-pero'};
 
 const KEY='spor-cards-known';let known=new Set();try{known=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}};
@@ -132,8 +137,8 @@ function show(){
   $('card').classList.remove('f');
   $('t').textContent='Картка №'+(i+1);
   $('tg').textContent=$('tg2').textContent=c[0]+(known.has(i)?' · знаю':'');
-  $('pic').innerHTML='<svg viewBox="0 0 240 180" role="img" aria-label="Малюнок до картки"><g stroke="#6B4226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+P[c[2]]+'</g></svg>';
-  $('pic2').innerHTML=$('pic').innerHTML;$('q').textContent=c[1];$('a').textContent=c[3];$('ex').textContent=c[4];
+  const svg='<svg viewBox="0 0 240 180" role="img" aria-label="Малюнок до картки"><g stroke="#6B4226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+P[c[2]]+'</g></svg>';
+  for(const id of ['pic','pic2']){const el=$(id);if(PH[i]){el.innerHTML='<img alt="'+c[3]+'" src="img/'+PH[i]+'.jpg">';el.firstChild.onerror=()=>{el.innerHTML=svg}}else el.innerHTML=svg}$('q').textContent=c[1];$('a').textContent=c[3];$('ex').textContent=c[4];
   $('tip').innerHTML='<b>Запамʼятай:</b> ';$('tip').append(c[5]);
   $('done').textContent='Знаю: '+known.size+' з '+C.length;
 }
