@@ -167,7 +167,7 @@ function intro(){
   const tb=`<table class="tt"><tr><th>Ознака</th>${EX.groups.map(g=>`<th>${esc(g)}</th>`).join("")}<th class="w">Куди</th></tr>${EX.feats.map((f,i)=>`<tr><td><b>${i+1}.</b> ${esc(f[0])}</td>${[0,1,2].map(g=>`<td class="${f[1].includes(g)?"y":"n"}">${f[1].includes(g)?"+":"−"}</td>`).join("")}<td class="w">${f[1].length===3?"центр":f[1].length===2?"перетин двох":"одне коло"}</td></tr>`).join("")}</table>`;
   app.innerHTML=`<div class="q">Як розв’язувати <span>кола Венна</span></div>
   <div class="hint"><b>Такі завдання були на НМТ 2025 і 2026.</b> Є три групи організмів і 5 ознак. Треба зрозуміти, яка ознака в кого є.</div>
-  <div class="gift" style="max-width:none"><div class="gt">🎁 Подарунок</div>Пройди всі 3 завдання, зроби скриншот результату й надішли куратору — отримаєш <b>іменну грамоту «Майстер кіл Венна»</b>!</div>
+  <div class="gift" style="max-width:none"><div class="gt">🎁 Подарунок</div>Пройди всі 3 завдання, зроби скриншот результату й надішли куратору — отримаєш подарунок!</div>
   <ol class="steps">
    <li><b>Зроби табличку «+ / −».</b> Для кожної ознаки запитай себе про кожну групу: «Так чи ні?»</li>
    <li><b>Три плюси</b> — номер у центр, туди, де перетинаються всі три кола.</li>
@@ -296,7 +296,7 @@ function updateTop(){
   document.getElementById("score").textContent=bonus?`Основні: ${sum(0,BASE)} / ${BASE} · Бонус: ${sum(BASE,SETS.length)} / ${SETS.length-BASE}`:`Повністю правильно: ${sum(0,BASE)} / ${BASE}`;
 }
 function render(){ if(!started){intro();return;} if(mode==="place") renderPlace(); else if(mode==="nmt") renderNmt(); else renderLabel(); updateTop(); }
-const GIFT=`<div class="gift"><div class="gt">🎁 Подарунок</div>Зроби скриншот цього екрана й надішли куратору — отримаєш <b>іменну грамоту «Майстер кіл Венна»</b>!</div>`;
+const GIFT=`<div class="gift"><div class="gt">🎁 Подарунок</div>Зроби скриншот цього екрана й надішли куратору — отримаєш подарунок!</div>`;
 function stamp(){const d=new Date();return d.toLocaleDateString("uk-UA",{day:"numeric",month:"long",year:"numeric"});}
 function endBase(){
   const sc=sum(0,BASE);
