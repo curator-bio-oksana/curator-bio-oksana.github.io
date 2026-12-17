@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Неклітинні форми життя</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--or:#ff5a00;--ink:#1d1d2b;--br:#6B4226;--soft:#fff1e6;--grey:#f2f2f6;--ok:#2e9a4b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#ff5500,#ff6a0d 55%,#ff8a2a);color:var(--ink);font:17px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header img{height:30px}
+.done{color:#fff;font-weight:700;font-size:15px}
+h1{font:700 clamp(46px,12vw,72px)/1 Oswald,sans-serif;color:#fff;text-align:center;margin:14px 0 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+.chips button{border:2px solid #fff;background:transparent;color:#fff;font:700 15px Montserrat,sans-serif;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:var(--or)}
+.scene{perspective:1600px}
+.card{position:relative;width:100%;min-height:500px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;display:block}
+.card.f{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;background:#fff;border-radius:32px;padding:26px 24px 24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.back{transform:rotateY(180deg)}
+.tag{align-self:flex-start;background:var(--soft);color:#c94300;font-weight:800;font-size:14px;border-radius:999px;padding:5px 14px}
+.pic{flex:1;display:grid;place-items:center;padding:10px 0;min-height:170px}
+.small{min-height:0;opacity:.9}.small svg{width:min(60%,190px)!important}.pic svg{width:min(100%,300px);height:auto}.pic img{display:block;width:100%;max-height:270px;object-fit:contain;background:#fff;border-radius:22px;border:3px solid #6B4226}.small img{width:62%;max-height:130px;margin:0 auto}
+.q{font-weight:800;font-size:clamp(23px,5.6vw,29px);line-height:1.3;margin:0}
+.tap{margin-top:14px;color:#8a8a99;font-size:14px;font-weight:600}
+.ans{font:700 clamp(36px,9vw,50px)/1.05 Oswald,sans-serif;color:var(--or);margin:14px 0 14px}
+.ex{font-size:18px;line-height:1.55;margin:0}
+.tip{margin-top:auto;background:var(--soft);border-left:10px solid var(--or);padding:14px 18px;font-size:16px;font-weight:500}
+.tip b{color:#c94300}
+.nav{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) 56px;gap:10px;margin-top:16px}
+.nav button{min-height:56px;border:0;border-radius:999px;font:800 17px Montserrat,sans-serif;cursor:pointer}
+.arr{background:#fff;color:var(--or);font-size:24px!important}
+.again{background:rgba(255,255,255,.25);color:#fff}
+.know{background:#fff;color:var(--ok)}
+button:focus-visible{outline:3px solid #1d1d2b;outline-offset:3px}
+.mix{display:block;margin:16px auto 0;background:none;border:0;color:#fff;font:700 15px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><img id="logo" alt="znohub"><span class="done" id="done"></span></header>
+<h1 id="t">Картка №1</h1>
+<div class="chips" id="chips"></div>
+<div class="scene"><button class="card" id="card" aria-label="Перевернути картку">
+<div class="side front"><span class="tag" id="tg"></span><div class="pic" id="pic"></div><p class="q" id="q"></p><div class="tap">Натисни, щоб перевернути</div></div>
+<div class="side back"><span class="tag" id="tg2"></span><div class="ans" id="a"></div><p class="ex" id="ex"></p><div class="pic small" id="pic2"></div><div class="tip" id="tip"></div></div>
+</button></div>
+<div class="nav">
+<button class="arr" id="prev" aria-label="Попередня картка">‹</button>
+<button class="again" id="again">Ще раз</button>
+<button class="know" id="know">Знаю ✓</button>
+<button class="arr" id="next" aria-label="Наступна картка">›</button>
+</div>
+<button class="mix" id="mix">Перемішати картки</button>
+</main>
+<script>
+{
+const S='';
+const V='#ff8a3d',VL='#ffd2ad',N='#7a4fb0',CE='#dff0cf',CG='#7cc24a',R='#e5482a';
+const hexa=(x,y,r,f)=>{let p='';for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6;p+=(k?' L':'M')+(x+r*Math.cos(a)).toFixed(1)+' '+(y+r*Math.sin(a)).toFixed(1)}return '<path d="'+p+'Z" fill="'+(f||VL)+'"/>'+'<path d="M'+x+' '+(y-r)+' L'+x+' '+y+' M'+(x-r*0.87).toFixed(1)+' '+(y+r/2)+' L'+x+' '+y+' L'+(x+r*0.87).toFixed(1)+' '+(y+r/2)+'" fill="none" stroke-width="1.5"/>'};
+const coil=(x,y,w,c)=>'<path d="M'+(x-w)+' '+y+' q'+(w/4)+' -12 '+(w/2)+' 0 t'+(w/2)+' 0 t'+(w/2)+' 0 t'+(w/2)+' 0" fill="none" stroke="'+(c||N)+'" stroke-width="3.5"/>';
+const spiky=(x,y,r,f)=>{let o='';for(let k=0;k<14;k++){const a=Math.PI*2*k/14,x1=x+r*Math.cos(a),y1=y+r*Math.sin(a),x2=x+(r+12)*Math.cos(a),y2=y+(r+12)*Math.sin(a);o+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+' L'+x2.toFixed(1)+' '+y2.toFixed(1)+'" stroke-width="2.5"/><circle cx="'+x2.toFixed(1)+'" cy="'+y2.toFixed(1)+'" r="3.5" fill="'+V+'" stroke-width="1.5"/>'}return o+'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(f||'#fff1e6')+'"/>'};
+const phage=(x,y,s)=>{s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')">'+hexa(0,-40,22)+'<rect x="-6" y="-18" width="12" height="40" fill="#f3d6b4"/><path d="M-6 -10 L6 -10M-6 0 L6 0M-6 10 L6 10" stroke-width="1.5"/><path d="M-6 22 L-24 42M-2 22 L-10 46M2 22 L10 46M6 22 L24 42" fill="none"/></g>'};
+const cell=(x,y,rx,ry)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+CE+'"/>';
+const P={
+tmv:'<g transform="rotate(-25 120 90)"><rect x="40" y="70" width="160" height="40" rx="6" fill="'+VL+'"/>'+Array.from({length:15},(_,k)=>'<path d="M'+(48+k*10)+' 70 L'+(52+k*10)+' 110" stroke-width="1.5"/>').join('')+'<path d="M40 90 L200 90" stroke="'+N+'" stroke-width="3.5" stroke-dasharray="6 4"/></g>',
+size:'<ellipse cx="120" cy="95" rx="90" ry="55" fill="'+CE+'"/><path d="M50 90 q20 -10 40 0 t40 0 t40 0" fill="none" stroke="#4f9a2a" stroke-width="3"/>'+[[205,30],[220,60],[30,150],[210,150]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+V+'"/>').join(''),
+simple:hexa(120,92,70)+coil(120,92,52),
+complex:spiky(120,92,58)+hexa(120,92,38)+coil(120,92,26),
+capsomer:Array.from({length:19},(_,k)=>{const ring=k==0?0:k<7?1:2,idx=k==0?0:k<7?k-1:k-7,n=ring==1?6:12,a=Math.PI*2*idx/n,r=ring*30;return '<circle cx="'+(120+r*Math.cos(a)).toFixed(1)+'" cy="'+(92+r*Math.sin(a)).toFixed(1)+'" r="13" fill="'+VL+'"/>'}).join(''),
+nucleo:hexa(120,92,62)+coil(120,92,46)+'<circle cx="120" cy="92" r="80" fill="none" stroke-dasharray="6 6" stroke-width="2"/>',
+phage:phage(120,110,1.6),
+dnarna:'<path d="M30 60 q22 -30 45 0 t45 0 t45 0 t45 0" fill="none" stroke="'+N+'" stroke-width="4"/><path d="M30 60 q22 30 45 0 t45 0 t45 0 t45 0" fill="none" stroke="'+N+'" stroke-width="4"/><path d="M30 130 q22 -24 45 0 t45 0 t45 0 t45 0" fill="none" stroke="'+R+'" stroke-width="4"/>',
+virion:'<path d="M0 160 Q120 130 240 160 L240 180 L0 180Z" fill="'+CE+'"/>'+spiky(120,70,38)+hexa(120,70,24)+coil(120,70,16),
+noprot:cell(120,92,100,75)+'<circle cx="120" cy="92" r="26" fill="#c9e3b4"/>'+[[60,60],[180,60],[60,130],[180,130],[90,40],[150,145]].map(([x,y])=>hexa(x,y,12)).join(''),
+adsorb:'<path d="M0 150 Q120 140 240 150 L240 180 L0 180Z" fill="'+CE+'"/>'+phage(120,90,1.1)+phage(50,95,0.8)+phage(195,95,0.8),
+uncoat:cell(120,100,105,70)+'<path d="M70 70 L90 58 L110 66M150 66 L170 58 L190 70" fill="'+VL+'"/><path d="M80 110 l14 -24 28 0 14 24" fill="'+VL+'"/>'+coil(130,120,40),
+lytic:'<path d="M40 130 Q40 60 120 55 Q200 60 200 130 Q160 165 120 150 Q80 165 40 130Z" fill="'+CE+'" stroke-dasharray="10 8"/>'+[[60,40],[100,20],[150,22],[195,40],[215,95],[25,95],[120,90],[85,110],[160,110]].map(([x,y])=>hexa(x,y,11)).join(''),
+lyso:cell(120,92,105,78)+'<circle cx="120" cy="92" r="50" fill="none" stroke="'+N+'" stroke-width="4"/><path d="M155 57 A50 50 0 0 1 170 92" fill="none" stroke="'+R+'" stroke-width="7"/>',
+persist:cell(110,100,80,62)+[[170,60],[200,40],[185,110]].map(([x,y])=>spiky(x,y,10,'#fff1e6')).join('')+'<circle cx="110" cy="100" r="22" fill="#c9e3b4"/>',
+abort:cell(120,92,95,70)+hexa(120,92,22)+'<path d="M70 42 L170 142M170 42 L70 142" stroke="'+R+'" stroke-width="7"/>',
+hiv:'<circle cx="160" cy="100" r="52" fill="#e8f0ff"/><circle cx="160" cy="100" r="24" fill="#b7c9f0"/>'+spiky(70,70,30,'#fff1e6')+'<path d="M58 76 L70 58 L82 76Z" fill="'+R+'"/>',
+latent:'<path d="M20 150 L220 150" stroke-width="4"/>'+Array.from({length:9},(_,k)=>'<path d="M'+(30+k*22)+' 150 L'+(30+k*22)+' 140" stroke-width="2"/>').join('')+'<path d="M30 150 Q60 150 80 120 Q90 60 120 60 L220 60" fill="none" stroke="'+R+'" stroke-width="3" stroke-dasharray="8 6"/>'+spiky(50,60,16)+'<text x="150" y="50" font-size="18" fill="#6B4226" stroke="none" font-family="Montserrat">роки</text>',
+nerve:'<circle cx="80" cy="90" r="28" fill="#f6d3e0"/><circle cx="80" cy="90" r="10" fill="#c97a9c"/><path d="M60 70 L30 40M58 106 L28 140M80 62 L78 20M100 80 L215 90" fill="none" stroke-width="5"/>'+[120,150,180].map(x=>'<rect x="'+x+'" y="80" width="24" height="20" rx="9" fill="#fff"/>').join('')+'<path d="M215 90 L230 75M215 90 L232 100" stroke-width="4"/>',
+mumps:'<path d="M120 20 Q190 20 190 95 Q190 160 120 165 Q50 160 50 95 Q50 20 120 20Z" fill="#ffe0c4"/><path d="M175 100 Q215 110 200 150 Q180 160 160 140" fill="#ffc49a"/><circle cx="95" cy="80" r="6" fill="#6B4226"/><circle cx="145" cy="80" r="6" fill="#6B4226"/><path d="M100 125 Q120 115 140 125" fill="none"/>',
+tick:'<ellipse cx="120" cy="100" rx="45" ry="55" fill="#8a5a36"/><ellipse cx="120" cy="45" rx="18" ry="14" fill="#5c3a22"/>'+[-1,1].map(s=>[60,90,115,140].map(y=>'<path d="M'+(120+s*40)+' '+y+' q'+(s*30)+' -10 '+(s*55)+' '+(y<100?-15:20)+'" fill="none" stroke-width="4"/>').join('')).join(''),
+transd:cell(55,95,48,60)+cell(185,95,48,60)+'<path d="M40 95 L70 95" stroke="'+R+'" stroke-width="6"/>'+phage(120,75,0.8)+'<path d="M112 44 L128 44" stroke="'+R+'" stroke-width="5"/><path d="M90 140 Q120 160 150 140" fill="none" stroke-dasharray="6 5"/><path d="M144 134 L150 140 L142 144" fill="none"/>',
+rabbit:'<ellipse cx="120" cy="120" rx="60" ry="42" fill="#e8ddd0"/><circle cx="70" cy="85" r="28" fill="#e8ddd0"/><ellipse cx="58" cy="40" rx="9" ry="28" fill="#e8ddd0"/><ellipse cx="78" cy="38" rx="9" ry="28" fill="#e8ddd0"/><circle cx="62" cy="82" r="4" fill="#6B4226"/><circle cx="180" cy="120" r="10" fill="#fff"/>',
+viroid:'<ellipse cx="160" cy="105" rx="55" ry="26" transform="rotate(-15 160 105)" fill="#e2b86e"/><path d="M105 120 L80 128M215 90 L232 84" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="none" stroke="'+R+'" stroke-width="5" stroke-dasharray="3 4"/>',
+prion:'<path d="M20 60 q10 -20 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#4f9a2a" stroke-width="5"/><path d="M110 60 L130 60M124 54 L130 60 L124 66" fill="none"/><path d="M140 40 L160 80 L180 40 L200 80 L220 40" fill="none" stroke="'+R+'" stroke-width="5"/><ellipse cx="120" cy="140" rx="80" ry="22" fill="#f3e3d0"/>'+Array.from({length:8},(_,k)=>'<path d="M'+(60+k*16)+' 130 l6 12 6 -12" fill="none" stroke="'+R+'" stroke-width="3"/>').join(''),
+origin:'<ellipse cx="60" cy="92" rx="45" ry="28" fill="'+CE+'"/><path d="M110 92 L140 92M132 84 L140 92 L132 100" fill="none"/>'+hexa(185,92,30),
+vs:spiky(60,92,22)+'<ellipse cx="170" cy="92" rx="55" ry="32" fill="'+CE+'"/><path d="M130 92 q12 -10 24 0 t24 0 t24 0" fill="none" stroke="#4f9a2a" stroke-width="3"/><path d="M225 92 q12 0 15 -15" fill="none" stroke-width="2"/>'
+};
+const C=[
+['Будова','Хто й коли відкрив віруси?','tmv','Д. Й. Івановський, 1892 рік','Він досліджував мозаїчну хворобу тютюну й довів, що її збудник проходить крізь фільтри, які затримують бактерії. Це був вірус тютюнової мозаїки (ВТМ).','перший вірус — тютюнова мозаїка.'],
+['Будова','Чому віруси побачили лише через 50 років після відкриття?','size','Вони надто малі для світлового мікроскопа','Розміри вірусів — від 10 до 700 нм. Їх роздивилися тільки в електронний мікроскоп.','вірус у десятки разів менший за бактерію.'],
+['Будова','З чого складається простий вірус?','simple','Нуклеїнова кислота + капсид','Капсид — білкова оболонка навколо нуклеїнової кислоти. Більше нічого в простого вірусу немає.','простий = НК + білок.'],
+['Будова','Чим складний вірус відрізняється від простого?','complex','Має ще ліпідну оболонку — суперкапсид','Нуклеокапсид складного вірусу вкритий ліпідно-вуглеводною оболонкою. Також можуть бути ферменти.','супер- = над капсидом.'],
+['Будова','З чого складається капсид?','capsomer','З капсомерів','Капсомери — білкові субодиниці, які укладаються в правильну форму, наприклад багатогранник.','капсомер — «цеглинка» капсиду.'],
+['Будова','Що таке нуклеокапсид?','nucleo','Нуклеїнова кислота разом із капсидом','У простих вірусів нуклеокапсид — це і є весь вірус. У складних його ще вкриває суперкапсид.','нуклео + капсид = НК у білковому футлярі.'],
+['Будова','Наведи приклади простих вірусів.','phage','ВТМ і бактеріофаги','Вірус тютюнової мозаїки та бактеріофаги не мають ліпідної оболонки.','прості — у рослин і бактерій.'],
+['Будова','Наведи приклади складних вірусів.','complex','Грип, коронавірус, герпес, ВІЛ, сказ','Усі вони мають суперкапсид, який вони «позичають» із мембрани клітини-хазяїна, коли виходять із неї.','складні — переважно віруси тварин і людини.'],
+['Будова','Яку нуклеїнову кислоту містить вірус?','dnarna','Або ДНК, або РНК','Ніколи обидві одночасно. Вона може бути одно- або дволанцюговою, кільцевою чи фрагментованою.','вірус — або ДНК-, або РНК-вмісний.'],
+['Властивості','Що таке віріон?','virion','Позаклітинна форма вірусу','Поза клітиною вірус не проявляє ознак життя: не живиться, не дихає, не розмножується. Може навіть кристалізуватися.','віріон — вірус «у дорозі».'],
+['Властивості','Чому віруси — абсолютні паразити?','noprot','У них немає білоксинтезуючих систем','Без рибосом і власного обміну речовин вірус не може сам синтезувати білки. Тому розмножується лише в живій клітині.','без клітини вірус — лише частинка.'],
+['Властивості','Як називають віруси, що уражують бактерії?','phage','Бактеріофаги','Існують навіть віруси, що уражують інші віруси, — вірофаги.','фаг = «пожирач».'],
+['Властивості','Що таке специфічність вірусу?','hiv','Здатність уражувати лише певні клітини певного організму','Наприклад, ВІЛ уражує Т-лімфоцити, а вірус сказу — нервові клітини. Специфічність буває відносна й абсолютна.','специфічність — вірус «обирає» клітину.'],
+['Властивості','Що таке вірулентність?','adsorb','Здатність вірусу уражувати клітину-хазяїна','Чим вища вірулентність, тим легше вірус заражає клітини й спричиняє хворобу.','вірулентність — сила зараження.'],
+['Властивості','Що таке трансдукція?','transd','Перенесення генів між клітинами за допомогою вірусу','Вірус захоплює ділянку ДНК однієї клітини й переносить її в наступну. Це використовують у генній інженерії.','транс- = перенесення.'],
+['Властивості','Як віруси використали для боротьби з кроликами в Австралії?','rabbit','Вірус міксоматозу','Це біологічний метод регулювання чисельності тварин.','кролики — міксоматоз.'],
+['Властивості','Яка гіпотеза каже, що віруси — це гени, які вийшли з-під контролю клітини?','origin','Гіпотеза «скажених генів»','Інші гіпотези: регресивної еволюції (віруси — спрощені бактерії) і паралельної еволюції (віруси виникли разом із першими організмами).','скажені гени — втекли з клітини.'],
+['Інфекція','З якого етапу починається вірусна інфекція?','adsorb','З адсорбції','Вірус прикріплюється до мембрани клітини. Далі: проникнення, роздягання, реплікація НК, синтез білків, складання й вихід вірусів.','спершу прилипнути, потім проникнути.'],
+['Інфекція','Що таке «роздягання» вірусу?','uncoat','Звільнення нуклеїнової кислоти від капсиду','Відбувається всередині клітини. Після цього вірусна НК починає копіюватися.','роздягання — скидає білкову «одежу».'],
+['Інфекція','Яка інфекція закінчується загибеллю клітини?','lytic','Літична','Нові віруси одночасно виходять із клітини, вона розривається й гине, а віруси вражають нові клітини.','лізис = руйнування.'],
+['Інфекція','Яка інфекція, коли геном вірусу вбудовується в хромосому?','lyso','Латентна (лізогенна)','Вірусні гени копіюються разом із ДНК клітини й передаються дочірнім клітинам під час поділу.','латентна — прихована в хромосомі.'],
+['Інфекція','Як називається інфекція, за якої клітина живе й поступово випускає віруси?','persist','Персистентна','Клітина продовжує ділитися, а нові віруси виходять з неї поступово.','персистентна — постійна, тривала.'],
+['Інфекція','Як називається інфекція, коли вірус не може розмножитися в клітині?','abort','Абортивна','Вірус потрапив у клітину, але нових вірусних частинок не утворюється.','абортивна — обірвана.'],
+['Хвороби','Що спричиняє ВІЛ і які клітини уражує?','hiv','СНІД; уражує Т-лімфоцити','ВІЛ — РНК-вмісний ретровірус. Він руйнує клітини імунної системи, тому організм перестає боротися з інфекціями.','ВІЛ б’є по імунітету.'],
+['Хвороби','Чому ВІЛ важко виявити на ранніх стадіях?','latent','Дуже довгий латентний період','Роками немає помітних симптомів, хоча вірус уже в організмі. Тому важливо здавати аналізи.','ВІЛ — тихий і довгий.'],
+['Хвороби','Які вірусні хвороби уражують нервову систему?','nerve','Сказ, поліомієліт, енцефаліт','Віруси цих хвороб мають специфічність до нервових клітин.','сказ і поліомієліт — нервова система.'],
+['Хвороби','Яку залозу уражує вірус паротиту («свинки»)?','mumps','Слинні залози','Через запалення слинних залоз обличчя біля вух набрякає.','свинка — щоки, як у порося.'],
+['Хвороби','Як передається кліщовий енцефаліт?','tick','Трансмісивно — через переносників','Переносники — комахи й кліщі. Так само передається жовта лихоманка.','трансмісивний = через укус.'],
+['Хвороби','Які з хвороб вірусні: грип, туберкульоз, кір, холера?','vs','Грип і кір','Туберкульоз і холера — бактеріальні хвороби. Антибіотики діють на бактерії, а на віруси — ні.','антибіотики — не від вірусів.'],
+['Віроїди й пріони','Що таке віроїди?','viroid','Лише молекула РНК без білкової оболонки','Віроїди спричиняють хвороби рослин, наприклад веретеноподібність бульб картоплі.','віроїд — «гола» РНК, рослини.'],
+['Віроїди й пріони','Що таке пріони?','prion','Білки з неправильною просторовою структурою','Вони змушують нормальні білки змінювати форму. Спричиняють скрейпі овець і фатальне сімейне безсоння в людей.','пріон — білок без нуклеїнової кислоти.']
+];
+const PH={};
+
+const KEY='virus-cards-known';let known=new Set();try{known=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}};
+const cats=['Усі','Будова','Властивості','Інфекція','Хвороби','Віроїди й пріони'];
+let filt='Усі',order=C.map((_,i)=>i),pos=0;
+const $=id=>document.getElementById(id);
+const list=()=>order.filter(i=>filt==='Усі'||C[i][0]===filt);
+function show(){
+  const L=list();if(pos>=L.length)pos=0;if(pos<0)pos=L.length-1;
+  const i=L[pos],c=C[i];
+  $('card').classList.remove('f');
+  $('t').textContent='Картка №'+(i+1);
+  $('tg').textContent=$('tg2').textContent=c[0]+(known.has(i)?' · знаю':'');
+  const svg='<svg viewBox="0 0 240 180" role="img" aria-label="Малюнок до картки"><g stroke="#6B4226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+P[c[2]]+'</g></svg>';
+  for(const id of ['pic','pic2']){const el=$(id);if(PH[i]){el.innerHTML='<img alt="'+c[3]+'" src="img/'+PH[i]+'.jpg">';el.firstChild.onerror=()=>{el.innerHTML=svg}}else el.innerHTML=svg}$('q').textContent=c[1];$('a').textContent=c[3];$('ex').textContent=c[4];
+  $('tip').innerHTML='<b>Запамʼятай:</b> ';$('tip').append(c[5]);
+  $('done').textContent='Знаю: '+known.size+' з '+C.length;
+}
+$('chips').innerHTML=cats.map(c=>'<button aria-pressed="'+(c===filt)+'">'+c+'</button>').join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.textContent;pos=0;
+  for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);show()});
+$('card').addEventListener('click',()=>$('card').classList.toggle('f'));
+$('prev').onclick=()=>{pos--;show()};$('next').onclick=()=>{pos++;show()};
+$('know').onclick=()=>{known.add(list()[pos]);save();pos++;show()};
+$('again').onclick=()=>{known.delete(list()[pos]);save();pos++;show()};
+$('mix').onclick=()=>{for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}pos=0;show()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){pos--;show()}if(e.key==='ArrowRight'){pos++;show()}});
+$('logo').src='data:image/png;base64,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';
+show();
+}
+</script>
+</body>
+</html>
