@@ -60,7 +60,7 @@ button:focus-visible,.tgt:focus-visible{outline:3px solid var(--ink);outline-off
 </div>
 <script src="img.js"></script>
 <script>
-document.getElementById("himg").setAttribute("href",window.HYDRA||"");
+var H=(window.HYDRA||"").replace("APBAAAQMBBQUHAgYBAwUAAAAAA","APBAAAQMBBQUFBwIGAQUAAAAAA");document.getElementById("himg").setAttribute("href",H);
 const NS="http://www.w3.org/2000/svg";
 function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e}
 const tg=document.getElementById('tg');
