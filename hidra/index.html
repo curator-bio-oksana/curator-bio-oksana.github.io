@@ -15,7 +15,7 @@ header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-con
 h1{font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0}h1 span{color:var(--or)}
 .meta{color:var(--muted);font-size:15px}
 .lead{margin:0 0 16px;max-width:70ch}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,2.5vw,28px);align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(14px,2.5vw,28px);align-items:start}
 @media (max-width:860px){.grid{grid-template-columns:1fr}}
 .panel{background:var(--card);border-radius:24px;padding:clamp(14px,2.2vw,24px)}
 svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto}
@@ -25,7 +25,7 @@ svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto}
 .chip.done{opacity:.35;cursor:default;text-decoration:line-through}
 .tgt{cursor:pointer}
 .tgt circle{fill:var(--or);stroke:#fff;stroke-width:3}
-.tgt text{fill:#fff;font:800 17px "Golos Text",sans-serif;text-anchor:middle;dominant-baseline:central}
+.tgt text{fill:#fff;font:800 15px "Golos Text",sans-serif;text-anchor:middle;dominant-baseline:central}
 .tgt.ok circle{fill:#4a0c0d}
 .tgt.bad circle{animation:sh .4s}
 @keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -40,13 +40,13 @@ button:focus-visible,.tgt:focus-visible{outline:3px solid var(--ink);outline-off
 </head>
 <body>
 <div class="wrap">
-<header><h1>Збери <span>гідру</span></h1><div class="meta" id="meta">Знайдено: 0 з 13 · Помилок: 0</div></header>
-<p class="lead">Перед тобою будова гідри в поздовжньому розрізі та окремі її клітини. Натисни підпис праворуч, а потім — номер на малюнку.</p>
+<header><h1>Збери <span>гідру</span></h1><div class="meta" id="meta">Знайдено: 0 з 10 · Помилок: 0</div></header>
+<p class="lead">Перед тобою фрагмент стінки тіла гідри. Натисни підпис, а потім — номер на малюнку.</p>
 <div class="grid">
 <div class="panel">
-<svg id="pic" viewBox="0 0 496 870" role="img" aria-label="Будова гідри (малюнок з підручника)">
- <image id="himg" href="" x="0" y="0" width="496" height="870" preserveAspectRatio="none"/>
- <g id="tg"></g>
+<svg id="pic" viewBox="0 0 730 470" role="img" aria-label="Будова стінки тіла гідри">
+ <image id="himg" href="" x="0" y="0" width="730" height="470"/>
+ <g id="ln"></g><g id="tg"></g>
 </svg>
 </div>
 <div class="panel">
@@ -58,30 +58,28 @@ button:focus-visible,.tgt:focus-visible{outline:3px solid var(--ink);outline-off
 </div>
 </div>
 </div>
-<script src="img.js"></script>
+<script src="h1.js"></script><script src="h2.js"></script><script src="h3.js"></script>
 <script>
-var H=(window.HYDRA||"").replace("APBAAAQMBBQUHAgYBAwUAAAAAA","APBAAAQMBBQUFBwIGAQUAAAAAA");document.getElementById("himg").setAttribute("href",H);
+document.getElementById("himg").setAttribute("href",window.HY||"");
 const NS="http://www.w3.org/2000/svg";
 function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e}
 const tg=document.getElementById('tg');
 const T=[
- {id:"mouth",n:"ротовий отвір",lp:[255,157],f:"Ротовий отвір оточений щупальцями. Через нього надходить їжа і виводяться неперетравлені рештки."},
- {id:"cav",n:"кишкова порожнина",lp:[445,305],f:"Кишкова порожнина — сюди потрапляє здобич, тут починається порожнинне травлення."},
- {id:"ecto",n:"шар клітин ектодерми",lp:[452,450],f:"Зовнішній шар — ектодерма: шкірно-м'язові, жалкі, нервові, проміжні клітини."},
- {id:"endo",n:"шар клітин ентодерми",lp:[452,492],f:"Внутрішній шар — ентодерма: травні та залозисті клітини."},
- {id:"cnido",n:"жалка клітина",lp:[252,25],f:"Жалка клітина — капсула з жалкою ниткою. На малюнках НМТ її впізнають саме за ниткою."},
- {id:"dig",n:"травна клітина",lp:[42,452],f:"Травна клітина має джгутики і псевдоподії, захоплює частинки їжі — внутрішньоклітинне травлення."},
- {id:"nerve",n:"нервова клітина",lp:[368,432],f:"Нервові клітини з відростками утворюють дифузну нервову систему."},
- {id:"skin",n:"шкірно-м'язова клітина",lp:[65,717],f:"Шкірно-м'язова клітина утворює покриви, а її відросток скорочується — так гідра рухається."},
- {id:"egg",n:"яйцеклітина",lp:[324,717],f:"Яйцеклітина утворюється в горбику на тілі гідри (з проміжних клітин)."},
- {id:"sperm",n:"сперматозоїд",lp:[375,787],f:"Сперматозоїди утворюються в горбиках ближче до ротового кінця."},
- {id:"sole",n:"підошва",lp:[442,837],f:"Підошвою гідра прикріплюється до підводних предметів."},
- {id:"gland",n:"залозиста клітина",lp:[60,847],f:"Залозисті клітини виділяють травні ферменти в кишкову порожнину."},
- {id:"inter",n:"проміжна клітина",lp:[80,532],f:"Проміжні клітини — недиференційовані, з них утворюються інші клітини, зокрема статеві."}
+ {id:"ecto",n:"ектодерма",lp:[88,426],to:[110,392],f:"Ектодерма — зовнішній шар: шкірно-м'язові, жалкі, чутливі, нервові та проміжні клітини."},
+ {id:"meso",n:"мезоглея",lp:[155,456],to:[155,396],f:"Мезоглея — неклітинна драглиста пластинка між ектодермою та ентодермою."},
+ {id:"endo",n:"ентодерма",lp:[222,426],to:[210,394],f:"Ентодерма — внутрішній шар, що вистилає кишкову порожнину: травно-м'язові та залозисті клітини."},
+ {id:"skin",n:"шкірно-м'язові клітини",lp:[395,26],f:"Шкірно-м'язові клітини утворюють покриви, а їхні скоротливі відростки забезпечують рух гідри."},
+ {id:"cnido",n:"жалка клітина",lp:[260,76],f:"Жалка клітина — капсула із закрученою жалкою ниткою; служить для захисту і нападу."},
+ {id:"sens",n:"чутлива клітина",lp:[175,134],f:"Чутлива клітина сприймає подразнення і передає їх нервовим клітинам."},
+ {id:"nerve",n:"нервові клітини",lp:[85,198],f:"Нервові клітини з'єднуються відростками в сітку — дифузна нервова система."},
+ {id:"inter",n:"проміжні клітини",lp:[570,404],f:"Проміжні клітини — недиференційовані: з них утворюються інші клітини, зокрема статеві; завдяки їм гідра регенерує."},
+ {id:"gland",n:"залозисті клітини",lp:[660,298],f:"Залозисті клітини ентодерми виділяють травні ферменти в кишкову порожнину."},
+ {id:"dig",n:"травно-м'язові клітини",lp:[415,438],f:"Травно-м'язові клітини мають джгутики й псевдоподії, захоплюють частинки їжі — внутрішньоклітинне травлення."}
 ];
+T.forEach(t=>{if(t.to)mk('line',{x1:t.lp[0],y1:t.lp[1],x2:t.to[0],y2:t.to[1],stroke:'#222','stroke-width':1.5},document.getElementById('ln'))});
 const tEl={};
 T.forEach((t,k)=>{const g=mk('g',{class:'tgt',tabindex:0,role:'button','aria-label':'Позначка '+(k+1)},tg);
- mk('circle',{cx:t.lp[0],cy:t.lp[1],r:19},g);const tx=mk('text',{x:t.lp[0],y:t.lp[1]+1},g);tx.textContent=k+1;
+ mk('circle',{cx:t.lp[0],cy:t.lp[1],r:17},g);const tx=mk('text',{x:t.lp[0],y:t.lp[1]+1},g);tx.textContent=k+1;
  t.k=k+1;tEl[t.id]=g;g.onclick=()=>place(t);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();place(t)}}});
 let sel=null,found=0,mist=0;
 const chips=document.getElementById('chips'),fb=document.getElementById('fb'),meta=document.getElementById('meta');
@@ -98,7 +96,7 @@ function place(t){
 }
 function finish(){const st=mist===0?3:mist<=3?2:1;const e=document.getElementById('end');e.innerHTML='';
  const s=document.createElement('div');s.className='stars';s.textContent='★'.repeat(st)+'☆'.repeat(3-st);
- const p=document.createElement('p');p.textContent='Гідру зібрано! Помилок: '+mist+'. Ектодерма — покриви і жалкі клітини, ентодерма — травлення, між ними мезоглея.';
+ const p=document.createElement('p');p.textContent='Гідру зібрано! Помилок: '+mist+'. Ектодерма — покриви, жалкі й нервові клітини, ентодерма — травлення, між ними мезоглея.';
  const b=document.createElement('button');b.className='btn';b.textContent='Ще раз';b.onclick=()=>location.reload();e.append(s,p,b)}
 </script>
 </body>
