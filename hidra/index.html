@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Збери гідру</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3e3,#1f0a08);--ink:light-dark(#4a0c0d,#ffe9d6);--or:#fc5e00;--peach:light-dark(#ffd9b8,#6a2512);--soft:light-dark(#fff1e4,#3a1410);--card:light-dark(#ffffff,#2b0f0c);--muted:light-dark(#8a5a4a,#d9b39c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,36px) max(16px,4vw)}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+h1{font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0}h1 span{color:var(--or)}
+.meta{color:var(--muted);font-size:15px}
+.lead{margin:0 0 16px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,2.5vw,28px);align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border-radius:24px;padding:clamp(14px,2.2vw,24px)}
+svg{display:block;width:100%;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:600;color:var(--ink);background:var(--soft);border:2px solid var(--peach);border-radius:99px;padding:8px 14px;cursor:pointer}
+.chip.sel{background:var(--or);border-color:var(--or);color:#fff}
+.chip.done{opacity:.35;cursor:default;text-decoration:line-through}
+.tgt{cursor:pointer}
+.tgt circle{fill:var(--or);stroke:#fff;stroke-width:3}
+.tgt text{fill:#fff;font:800 18px "Golos Text",sans-serif;text-anchor:middle;dominant-baseline:central}
+.tgt.ok circle{fill:#4a0c0d}
+.tgt.bad circle{animation:sh .4s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lbl{font:700 15px "Golos Text",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.found{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-size:16px}.found li{background:var(--soft);border-radius:10px;padding:4px 10px}
+.fb{min-height:3em;margin:14px 0 0;background:var(--peach);border-radius:16px;padding:12px 14px;font-size:16px}
+h3{margin:0 0 10px;font-size:18px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:99px;background:var(--or);color:#fff;padding:12px 26px;cursor:pointer;margin-top:14px}
+button:focus-visible,.tgt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stars{font-size:36px;color:var(--or);letter-spacing:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Збери <span>гідру</span></h1><div class="meta" id="meta">Знайдено: 0 з 8 · Помилок: 0</div></header>
+<p class="lead">Перед тобою фрагмент стінки тіла гідри під мікроскопом. Натисни підпис праворуч, а потім — номер на малюнку, де ця структура.</p>
+<div class="grid">
+<div class="panel">
+<svg id="pic" viewBox="0 0 820 600" role="img" aria-label="Фрагмент стінки тіла гідри">
+ <defs>
+  <pattern id="w" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 q5 -4 10 0 t10 0" fill="none" stroke="#9cc8e6" stroke-width="1.5"/></pattern>
+ </defs>
+ <rect x="0" y="0" width="820" height="110" fill="url(#w)" opacity=".6"/>
+ <!-- mesoglea -->
+ <rect x="20" y="262" width="780" height="26" fill="#d6e8f5" stroke="#9cc8e6"/>
+ <!-- ectoderm cells -->
+ <g id="ecto"></g>
+ <!-- endoderm -->
+ <g id="endo"></g>
+ <rect x="20" y="500" width="780" height="100" fill="#fff3c4" opacity=".7"/>
+ <g id="tg"></g>
+</svg>
+</div>
+<div class="panel">
+ <h3>Підписи</h3>
+ <div class="chips" id="chips"></div>
+ <div class="fb" id="fb">Обери підпис.</div>
+ <ol id="found" class="found"></ol>
+ <div id="end"></div>
+</div>
+</div>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg";
+function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e}
+const ecto=document.getElementById('ecto'),endo=document.getElementById('endo'),tg=document.getElementById('tg');
+const CELL="#ffe2c4",CO="#96462a",NUC="#b05a80";
+// ectoderm: skin-muscle cells x 20..800, width 78
+const special={};
+for(let i=0;i<10;i++){const x=20+i*78;
+ if(i===3){special.cnido=[x+39,180];continue}
+ mk('rect',{x:x+2,y:120,width:74,height:138,rx:10,fill:CELL,stroke:CO,'stroke-width':2.5},ecto);
+ mk('ellipse',{cx:x+39,cy:175,rx:13,ry:16,fill:NUC},ecto);
+ mk('path',{d:`M${x+6} 252 h66`,stroke:"#e0607a",'stroke-width':6,'stroke-linecap':'round'},ecto); // muscle process
+}
+// cnidocyte at slot 3
+{const x=20+3*78;mk('rect',{x:x+4,y:128,width:70,height:130,rx:22,fill:"#fff7e8",stroke:CO,'stroke-width':2.5},ecto);
+ mk('ellipse',{cx:x+39,cy:176,rx:24,ry:36,fill:"#fffdf5",stroke:"#4a0c0d",'stroke-width':3},ecto);
+ let d=`M${x+39} 205`;for(let k=0;k<26;k++){const t=k/25,a=t*7*Math.PI,r=4+15*t;d+=` L${x+39+r*Math.cos(a)} ${205-t*52+5*Math.sin(a)}`}
+ mk('path',{d,fill:'none',stroke:"#e8641e",'stroke-width':2.5},ecto);
+ mk('path',{d:`M${x+52} 128 L${x+60} 92`,stroke:"#4a0c0d",'stroke-width':3},ecto);
+ mk('ellipse',{cx:x+39,cy:238,rx:10,ry:8,fill:NUC},ecto)}
+// interstitial cells between bases
+[[20+5*78+2,244],[20+5*78+14,232]].forEach(([x,y])=>{mk('circle',{cx:x,cy:y,r:9,fill:"#ffd28a",stroke:CO,'stroke-width':2},ecto);mk('circle',{cx:x,cy:y,r:4,fill:NUC},ecto)});
+special.inter=[20+5*78+8,238];
+// nerve cell on mesoglea
+{const x=20+7*78+40,y=262;mk('path',{d:`M${x-150} ${y-4} Q${x-60} ${y-14} ${x} ${y-6} T${x+150} ${y-2} M${x} ${y-6} L${x+20} ${y-40} M${x} ${y-6} L${x-25} ${y-36}`,stroke:"#7b5fc4",'stroke-width':3,fill:'none'},ecto);
+ mk('circle',{cx:x,cy:y-8,r:11,fill:"#b8a6ee",stroke:"#5b44a4",'stroke-width':2},ecto);special.nerve=[x,y-8]}
+// endoderm: digestive cells with flagella, one gland cell
+for(let i=0;i<10;i++){const x=20+i*78;
+ const gland=i===6;
+ mk('rect',{x:x+2,y:290,width:74,height:200,rx:12,fill:gland?"#fff0c8":"#e6f3df",stroke:gland?"#b4842a":"#5a8a4a",'stroke-width':2.5},endo);
+ mk('ellipse',{cx:x+39,cy:330,rx:12,ry:14,fill:NUC},endo);
+ if(gland){for(let k=0;k<14;k++)mk('circle',{cx:x+16+(k%4)*15,cy:380+Math.floor(k/4)*22,r:6,fill:"#e0a83a"},endo);special.gland=[x+39,420]}
+ else{mk('circle',{cx:x+30,cy:400,r:12,fill:"#fff",stroke:"#5a8a4a"},endo);mk('circle',{cx:x+50,cy:440,r:8,fill:"#fff",stroke:"#5a8a4a"},endo);
+  mk('path',{d:`M${x+39} 490 q8 14 0 26 t0 26`,fill:'none',stroke:"#5a8a4a",'stroke-width':2.5},endo);
+  mk('path',{d:`M${x+6} 296 h66`,stroke:"#e0607a",'stroke-width':5,'stroke-linecap':'round'},endo)}
+ if(i===2)special.dig=[x+39,380];
+}
+const T=[
+ {id:"cnido",n:"жалка клітина",p:special.cnido,lp:[special.cnido[0]+70,92],f:"Жалка клітина: капсула зі спірально закрученою ниткою і чутливий волосок. Від дотику нитка «вистрілює» й паралізує здобич."},
+ {id:"skin",n:"шкірно-м'язова клітина",p:[20+1*78+39,175],lp:[20+1*78+39,92],f:"Шкірно-м'язові клітини утворюють покриви, а їхні відростки біля мезоглеї скорочуються — так гідра рухається."},
+ {id:"inter",n:"проміжна клітина",p:special.inter,lp:[special.inter[0],92],f:"Проміжні клітини — дрібні недиференційовані. З них утворюються інші клітини, зокрема статеві, тому гідра добре регенерує."},
+ {id:"nerve",n:"нервова клітина",p:special.nerve,lp:[special.nerve[0]+90,215],f:"Нервові клітини з відростками утворюють сітку — дифузну нервову систему."},
+ {id:"meso",n:"мезоглея",p:[120,275],lp:[60,275],f:"Мезоглея — неклітинний драглистий шар між ектодермою та ентодермою."},
+ {id:"dig",n:"травна клітина",p:special.dig,lp:[special.dig[0],545],f:"Травні клітини ентодерми мають джгутики й захоплюють частинки їжі — травлення внутрішньоклітинне."},
+ {id:"gland",n:"залозиста клітина",p:special.gland,lp:[special.gland[0],545],f:"Залозисті клітини виділяють травні ферменти в кишкову порожнину — там починається порожнинне травлення."},
+ {id:"cav",n:"кишкова порожнина",p:[700,555],lp:[760,555],f:"Кишкова порожнина — сюди потрапляє їжа через рот. Інших порожнин у гідри немає."}
+];
+// shuffle numbering
+const order=T.map((_,i)=>i).sort(()=>Math.random()-.5);
+const tEl={};
+order.forEach((ti,k)=>{const t=T[ti];const g=mk('g',{class:'tgt',tabindex:0,role:'button','aria-label':'Позначка '+(k+1)},tg);
+ mk('line',{x1:t.p[0],y1:t.p[1],x2:t.lp[0],y2:t.lp[1],stroke:"#4a0c0d",'stroke-width':2.5},g);
+ mk('circle',{cx:t.p[0],cy:t.p[1],r:5,fill:"#4a0c0d",stroke:'none'},g);
+ const c=mk('circle',{cx:t.lp[0],cy:t.lp[1],r:19},g);const tx=mk('text',{x:t.lp[0],y:t.lp[1]+1},g);tx.textContent=k+1;
+ t.k=k+1;tEl[t.id]=g;g.onclick=()=>place(t);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();place(t)}}});
+let sel=null,found=0,mist=0;
+const chips=document.getElementById('chips'),fb=document.getElementById('fb'),meta=document.getElementById('meta');
+[...T].sort(()=>Math.random()-.5).forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t.n;b.dataset.id=t.id;
+ b.onclick=()=>{if(b.classList.contains('done'))return;chips.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=t.id;fb.textContent='Тепер натисни номер на малюнку: де '+t.n+'?'};chips.append(b)});
+function upd(){meta.textContent='Знайдено: '+found+' з '+T.length+' · Помилок: '+mist}
+function place(t){
+ if(!sel){fb.textContent='Спершу обери підпис праворуч.';return}
+ if(tEl[t.id].classList.contains('ok'))return;
+ if(sel===t.id){const g=tEl[t.id];g.classList.add('ok');const li=document.createElement('li');li.textContent=t.k+' — '+t.n;document.getElementById('found').append(li);
+  [...document.getElementById('found').children].sort((x,y)=>parseInt(x.textContent)-parseInt(y.textContent)).forEach(x=>document.getElementById('found').append(x));
+  const ch=chips.querySelector(`[data-id="${t.id}"]`);ch.classList.remove('sel');ch.classList.add('done');sel=null;found++;fb.textContent='Правильно! '+t.f;upd();if(found===T.length)finish()}
+ else{mist++;upd();const g=tEl[t.id];g.classList.remove('bad');void g.getBBox();g.classList.add('bad');fb.textContent='Ні, під номером '+t.k+' не це. Спробуй інший номер.'}
+}
+function finish(){const st=mist===0?3:mist<=3?2:1;const e=document.getElementById('end');e.innerHTML='';
+ const s=document.createElement('div');s.className='stars';s.textContent='★'.repeat(st)+'☆'.repeat(3-st);
+ const p=document.createElement('p');p.textContent='Гідру зібрано! Помилок: '+mist+'. Ектодерма — покриви і жалкі клітини, ентодерма — травлення, між ними мезоглея.';
+ const b=document.createElement('button');b.className='btn';b.textContent='Ще раз';b.onclick=()=>location.reload();e.append(s,p,b)}
+</script>
+</body>
+</html>
