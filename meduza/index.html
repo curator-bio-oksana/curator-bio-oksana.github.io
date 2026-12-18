@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Квест: шлях медузи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3e3,#1f0a08);--ink:light-dark(#4a0c0d,#ffe9d6);--or:#fc5e00;--peach:light-dark(#ffd9b8,#6a2512);--soft:light-dark(#fff1e4,#3a1410);--card:light-dark(#ffffff,#2b0f0c);--muted:light-dark(#8a5a4a,#d9b39c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,36px) max(16px,4vw)}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+h1{font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0}h1 span{color:var(--or)}
+.meta{color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2.5vw,28px);align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border-radius:24px;padding:clamp(16px,2.4vw,26px)}
+.scene{position:sticky;top:12px;background:linear-gradient(light-dark(#e7f3fb,#10263a),light-dark(#cfe6f6,#0b1c2c))}@media (max-width:860px){.scene{position:static}}
+svg{display:block;width:100%;height:auto}
+.cyc{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.cyc span{flex:1 1 auto;text-align:center;font-size:13px;font-weight:600;padding:4px 6px;border-radius:99px;background:light-dark(#ffffffaa,#ffffff22);color:var(--ink)}
+.cyc span.on{background:var(--or);color:#fff}
+.tag{display:inline-block;background:var(--or);color:#fff;font-weight:600;font-size:14px;border-radius:99px;padding:3px 12px;margin-bottom:8px}
+h2{font-size:clamp(21px,2.6vw,27px);line-height:1.2;margin:0 0 10px;font-weight:800}
+.fact{background:var(--peach);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:16px}
+.q{font-weight:600;margin:0 0 10px}
+.opts{display:grid;gap:9px}
+.opt{font:inherit;color:inherit;text-align:left;background:transparent;border:2px solid var(--peach);border-radius:16px;padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--or)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.ok{border-color:var(--or);background:var(--soft)}.opt.bad{opacity:.45;text-decoration:line-through}.opt:disabled{cursor:default}
+.fb{min-height:1.4em;margin:10px 0 0;font-size:16px;color:var(--muted)}
+.btn{font:inherit;font-weight:800;border:0;border-radius:99px;background:var(--or);color:#fff;padding:12px 26px;cursor:pointer;margin-top:14px}
+.btn[hidden]{display:none}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stars{font-size:36px;color:var(--or);letter-spacing:4px}
+ol{padding-left:22px}
+@keyframes bob{50%{transform:translateY(-8px)}}.bob{animation:bob 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bob{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Квест: <span>шлях медузи</span></h1><div class="meta" id="meta">Помилок: 0</div></header>
+<div class="grid">
+ <div class="panel scene"><svg id="sv" viewBox="0 0 500 380" role="img" aria-label="Стадія життєвого циклу медузи"></svg>
+  <div class="cyc" id="cyc"></div></div>
+ <div class="panel" id="card" aria-live="polite"></div>
+</div>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg",sv=document.getElementById('sv');
+function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).append(e);return e}
+const ECT="#e8641e",MES="#d6e8f5",BODY="#ffe2c4",DK="#4a0c0d";
+function medusa(x,y,s,p){const g0=mk('g',{transform:`translate(${x} ${y}) scale(${s})`},p);const g=mk('g',{class:'bob'},g0);
+ mk('path',{d:'M-120 0 A120 85 0 0 1 120 0 Z',fill:MES,stroke:ECT,'stroke-width':5},g);
+ for(let k=0;k<4;k++)mk('path',{d:`M${-54+k*36} -38 a14 10 0 1 0 0.1 0`,fill:'none',stroke:'#c877b4','stroke-width':4},g);
+ for(let x2=-116;x2<=116;x2+=12)mk('line',{x1:x2,y1:0,x2:x2,y2:16,stroke:ECT,'stroke-width':2},g);
+ for(const sx of[-1,1])for(let k=0;k<3;k++)mk('path',{d:`M${sx*(12+k*12)} 0 q${sx*10} 25 0 50 t0 50`,fill:'none',stroke:ECT,'stroke-width':4},g);return g}
+function egg(x,y,r){mk('circle',{cx:x,cy:y,r,fill:'#ffe0a0',stroke:DK,'stroke-width':3});mk('circle',{cx:x,cy:y,r:r*0.3,fill:'#b05a80'})}
+function sperm(x,y,a){const g=mk('g',{transform:`translate(${x} ${y}) rotate(${a})`});mk('ellipse',{cx:0,cy:0,rx:6,ry:4,fill:DK},g);mk('path',{d:'M6 0 q8 -4 16 0 t16 0',fill:'none',stroke:DK,'stroke-width':1.5},g)}
+function planula(x,y,s){const g0=mk('g',{transform:`translate(${x} ${y}) scale(${s})`});const g=mk('g',{class:'bob'},g0);mk('ellipse',{cx:0,cy:0,rx:60,ry:38,fill:BODY,stroke:DK,'stroke-width':3},g);
+ for(let k=0;k<40;k++){const a=k*Math.PI*2/40;mk('line',{x1:60*Math.cos(a),y1:38*Math.sin(a),x2:72*Math.cos(a),y2:47*Math.sin(a),stroke:DK,'stroke-width':1.5},g)}}
+function ground(){mk('rect',{x:0,y:330,width:500,height:50,fill:'#c9b08a'});mk('path',{d:'M0 330 q60 -10 120 0 t120 0 t120 0 t140 0',fill:'#d8c29c'})}
+function polyp(x,y,s,strob){const g=mk('g',{transform:`translate(${x} ${y}) scale(${s})`});
+ if(!strob){mk('path',{d:'M-14 0 L-40 -150 L40 -150 L14 0 Z',fill:BODY,stroke:DK,'stroke-width':3},g);
+  for(let k=0;k<9;k++){const a=Math.PI*(0.08+0.84*k/8);mk('path',{d:`M${-34*Math.cos(a)} -150 q${-60*Math.cos(a)} -40 ${-100*Math.cos(a)} ${-90*Math.sin(a)}`,fill:'none',stroke:DK,'stroke-width':3},g)}}
+ else{mk('path',{d:'M-14 0 L-22 -60 L22 -60 L14 0 Z',fill:BODY,stroke:DK,'stroke-width':3},g);
+  for(let k=0;k<6;k++){const yy=-74-k*32;mk('ellipse',{cx:0,cy:yy,rx:46-k*2,ry:15,fill:BODY,stroke:DK,'stroke-width':3},g)}}
+ return g}
+function ephyra(x,y,s){const g0=mk('g',{transform:`translate(${x} ${y}) scale(${s})`});const g=mk('g',{class:'bob'},g0);
+ for(let k=0;k<8;k++){const a=k*Math.PI/4;const c=Math.cos,sn=Math.sin;mk('path',{d:`M${20*c(a-.35)} ${20*sn(a-.35)} L${75*c(a-.12)} ${75*sn(a-.12)} L${68*c(a)} ${68*sn(a)} L${75*c(a+.12)} ${75*sn(a+.12)} L${20*c(a+.35)} ${20*sn(a+.35)}Z`,fill:BODY,stroke:DK,'stroke-width':2.5},g)}
+ mk('circle',{cx:0,cy:0,r:28,fill:BODY,stroke:DK,'stroke-width':3},g);mk('circle',{cx:0,cy:0,r:9,fill:ECT},g)}
+function bubbles(){for(let k=0;k<7;k++)mk('circle',{cx:40+k*70,cy:40+(k%3)*25,r:3+k%3,fill:'#ffffff99'})}
+const SC=[
+ ()=>{bubbles();medusa(250,150,1.3)},
+ ()=>{bubbles();medusa(250,110,0.9);for(let k=0;k<5;k++)egg(150+k*50,260+(k%2)*30,12);for(let k=0;k<8;k++)sperm(140+k*30,320-(k%3)*18,k*40)},
+ ()=>{bubbles();planula(250,190,1.6)},
+ ()=>{ground();polyp(180,332,1);polyp(330,332,0.6);mk('path',{d:'M330 250 q-30 -40 -80 -30',fill:'none',stroke:'#fff','stroke-width':2,'stroke-dasharray':'5 5'})},
+ ()=>{ground();polyp(200,332,1.1,true);ephyra(370,120,0.8);ephyra(420,220,0.6)},
+ ()=>{bubbles();ephyra(130,250,0.7);mk('path',{d:'M190 230 q40 -40 80 -60',fill:'none',stroke:'#fff','stroke-width':3,'stroke-dasharray':'6 6'});medusa(340,130,0.9)},
+ ()=>{bubbles();medusa(250,150,1.3)}
+];
+const CY=["Медуза","Гамети","Планула","Поліп","Ефіри","Медуза"];
+const Q=[
+ {s:0,c:0,t:"Ти — аурелія вухата",f:"Аурелія — медуза завбільшки з тарілку. Тіло — прозорий «дзвін» із мезоглеєю, по краю — щупальця. Твоя мета — пройти весь життєвий цикл.",q:"До якого типу належить аурелія?",o:["Жалкі","Губки","Плоскі черви","Молюски"],h:"Згадай, у кого є жалкі клітини."},
+ {s:1,c:1,t:"Статеве покоління",f:"Медузи роздільностатеві. Вони виділяють у воду яйцеклітини й сперматозоїди, запліднення відбувається у воді.",q:"Яке покоління жалких утворює статеві клітини?",o:["медуза","поліп","планула","ефіра"],h:"Медуза — статеве покоління, поліп — нестатеве."},
+ {s:2,c:2,t:"Планула",f:"Із зиготи розвивається <b>планула</b> — маленька личинка, вкрита війками. Вона плаває і шукає місце, щоб прикріпитися до дна.",q:"Як рухається планула?",o:["за допомогою війок","за допомогою одного джгутика","щупальцями","не рухається"],h:"Подивися на малюнок: чим вкрите тіло?"},
+ {s:3,c:3,t:"Поліп",f:"Планула прикріплюється і перетворюється на маленького <b>поліпа</b> з щупальцями. Поліп живиться і може утворювати нових поліпів.",q:"Як розмножується поліп?",o:["нестатево — брунькуванням","статево — гаметами","партеногенезом","спорами"],h:"Поліп — нестатеве покоління."},
+ {s:4,c:4,t:"Ефіри",f:"Навесні поліп поперечно ділиться на стопку дисків. Диски один за одним відокремлюються й пливуть — це молоді медузи.",q:"Як називаються молоді медузи, що відокремлюються від поліпа?",o:["ефіри","планули","бластули","гемули"],h:"Їх видно праворуч на малюнку — схожі на зірочки."},
+ {s:5,c:5,t:"Знову медуза",f:"Ефіра росте й стає дорослою медузою. Цикл замкнувся: статеве покоління (медуза) чергується з нестатевим (поліп) — це <b>зміна поколінь</b>.",q:"Як медуза ловить здобич?",o:["паралізує жалкими клітинами","фільтрує воду крізь пори","всмоктує поверхнею тіла","виділяє травні ферменти у воду"],h:"Усі жалкі — хижаки."},
+ {s:6,c:5,t:"Бонус: будова",f:"Тіло медузи утворене двома шарами клітин — ектодермою та ентодермою, між ними товста мезоглея. Нервова система — дифузна, травлення — порожнинне і внутрішньоклітинне.",q:"Скільки зародкових листків у медузи?",o:["два — ектодерма й ентодерма","три","один","жодного"],h:"Мезоглея — не клітинний шар."}
+];
+let i=0,mist=0;const card=document.getElementById('card'),meta=document.getElementById('meta'),cyc=document.getElementById('cyc');
+CY.forEach(t=>{const s=document.createElement('span');s.textContent=t;cyc.append(s)});
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function show(){const d=Q[i];sv.innerHTML='';SC[d.s]();[...cyc.children].forEach((x,j)=>x.classList.toggle('on',j===d.c));card.innerHTML='';
+ card.append(el('span','tag','Етап '+(i+1)+' з '+Q.length),el('h2','',d.t),el('p','fact',d.f),el('p','q',d.q));
+ const box=el('div','opts'),fb=el('p','fb'),nx=el('button','btn',i<Q.length-1?'Далі →':'Завершити');nx.hidden=true;
+ d.o.map((t,j)=>[t,j]).sort(()=>Math.random()-.5).forEach(([t,j],k)=>{const b=el('button','opt');b.append(el('span','l','АБВГ'[k]));const s=el('span','');s.textContent=t;b.append(s);
+  b.onclick=()=>{if(j===0){b.classList.add('ok');box.querySelectorAll('.opt').forEach(x=>x.disabled=true);fb.textContent='Правильно!';nx.hidden=false;nx.focus()}else{b.classList.add('bad');b.disabled=true;mist++;meta.textContent='Помилок: '+mist;fb.textContent='Підказка: '+d.h}};box.append(b)});
+ nx.onclick=()=>{i++;i<Q.length?show():fin()};card.append(box,fb,nx)}
+function fin(){sv.innerHTML='';SC[0]();[...cyc.children].forEach(x=>x.classList.add('on'));const st=mist===0?3:mist<=3?2:1;card.innerHTML='';
+ card.append(el('span','tag','Цикл пройдено'),el('h2','','Весь шлях медузи пройдено!'),el('div','stars','★'.repeat(st)+'☆'.repeat(3-st)),el('p','','Помилок: '+mist+'.'));
+ const ol=el('ol','');['Медуза — статеве покоління: утворює гамети','Запліднення у воді → зигота','Планула — личинка з війками','Поліп — нестатеве покоління, брунькується','Поліп ділиться на ефіри — молодих медуз','Ефіра виростає в медузу'].forEach(t=>{const li=el('li','');li.textContent=t;ol.append(li)});
+ const b=el('button','btn','Пройти ще раз');b.onclick=()=>{i=0;mist=0;meta.textContent='Помилок: 0';show()};card.append(ol,b)}
+show();
+</script>
+</body>
+</html>
