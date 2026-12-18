@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Від зиготи до нейрули</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3e3,#1f0a08);--ink:light-dark(#4a0c0d,#ffe9d6);--or:#fc5e00;--peach:light-dark(#ffd9b8,#6a2512);--soft:light-dark(#fff1e4,#3a1410);--card:light-dark(#ffffff,#2b0f0c);--muted:light-dark(#8a5a4a,#d9b39c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,36px) max(16px,4vw)}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+h1{font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0}h1 span{color:var(--or)}
+.meta{color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2.5vw,28px);align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border-radius:24px;padding:clamp(16px,2.4vw,26px)}
+.scene{position:sticky;top:12px}@media (max-width:860px){.scene{position:static}}
+svg{display:block;width:100%;height:auto}
+.steps{display:flex;gap:6px;margin-top:10px}.steps i{flex:1;height:8px;border-radius:9px;background:var(--peach)}.steps i.on{background:var(--or)}
+.tag{display:inline-block;background:var(--or);color:#fff;font-weight:600;font-size:14px;border-radius:99px;padding:3px 12px;margin-bottom:8px}
+h2{font-size:clamp(21px,2.6vw,27px);line-height:1.2;margin:0 0 10px;font-weight:800}
+.fact{background:var(--peach);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:16px}
+.q{font-weight:600;margin:0 0 10px}
+.opts{display:grid;gap:9px}
+.opt{font:inherit;color:inherit;text-align:left;background:transparent;border:2px solid var(--peach);border-radius:16px;padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--or)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.ok{border-color:var(--or);background:var(--soft)}.opt.bad{opacity:.45;text-decoration:line-through}.opt:disabled{cursor:default}
+.fb{min-height:1.4em;margin:10px 0 0;font-size:16px;color:var(--muted)}
+.btn{font:inherit;font-weight:800;border:0;border-radius:99px;background:var(--or);color:#fff;padding:12px 26px;cursor:pointer;margin-top:14px}
+.btn[hidden]{display:none}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{font:inherit;font-weight:600;color:var(--ink);background:var(--soft);border:2px solid var(--peach);border-radius:99px;padding:8px 14px;cursor:pointer}
+.chip.sel{background:var(--or);border-color:var(--or);color:#fff}.chip.done{opacity:.35;text-decoration:line-through;cursor:default}
+.tg{cursor:pointer}.tg circle{fill:var(--or);stroke:#fff;stroke-width:3}.tg text{fill:#fff;font:800 17px "Golos Text",sans-serif;text-anchor:middle;dominant-baseline:central}.tg.ok circle{fill:#4a0c0d}
+.found{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-size:16px}.found li{background:var(--soft);border-radius:10px;padding:4px 10px}
+.stars{font-size:36px;color:var(--or);letter-spacing:4px}
+.cap{font:600 15px "Golos Text",sans-serif;fill:var(--muted);text-anchor:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Від зиготи <span>до нейрули</span></h1><div class="meta" id="meta">Помилок: 0</div></header>
+<div class="grid">
+ <div class="panel scene"><svg id="sv" viewBox="0 0 500 400" role="img" aria-label="Стадія розвитку зародка"></svg><div class="steps" id="steps"></div></div>
+ <div class="panel" id="card" aria-live="polite"></div>
+</div>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg",sv=document.getElementById('sv');
+function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).append(e);return e}
+const C="#ffe2c4",CO="#96462a",N="#b05a80",ECT="#f08a3c",END="#e8c64a",MES="#e0505a",NT="#6f8fe0",CH="#5aa05a";
+function cell(x,y,r,f=C,o=CO,nuc=true){mk('circle',{cx:x,cy:y,r,fill:f,stroke:o,'stroke-width':2.5});if(nuc)mk('circle',{cx:x,cy:y,r:r*0.28,fill:N})}
+function cap(t){const e=mk('text',{x:250,y:388,class:'cap'});e.textContent=t}
+const DRAW={
+ zygote(){cell(250,190,110);mk('circle',{cx:250,cy:190,r:116,fill:'none',stroke:'#e6c9a8','stroke-width':4,'stroke-dasharray':'6 6'});cap('зигота — одна клітина')},
+ cleave(){[[200,150],[300,150],[200,250],[300,250]].forEach(([x,y])=>cell(x,y,52));[[250,95],[250,305],[145,200],[355,200]].forEach(([x,y])=>cell(x,y,34));cap('дроблення: клітин більшає, вони дрібнішають')},
+ morula(){const pts=[];for(let r=0;r<=105;r+=35){const n=r?Math.round(2*Math.PI*r/36):1;for(let k=0;k<n;k++){const a=k*2*Math.PI/n+r;pts.push([250+r*Math.cos(a),195+r*Math.sin(a)])}}pts.forEach(([x,y])=>cell(x,y,20));cap('морула — щільна кулька клітин')},
+ blastula(){mk('circle',{cx:250,cy:195,r:88,fill:'#fffaf0'});const n=26;for(let k=0;k<n;k++){const a=k*2*Math.PI/n;cell(250+110*Math.cos(a),195+110*Math.sin(a),16)}
+  const t=mk('text',{x:250,y:200,class:'cap'});t.textContent='бластоцель';cap('бластула — одношаровий зародок')},
+ gastrula(){// outer ectoderm U and inner endoderm U
+  const outer=[],inner=[];for(let k=0;k<=22;k++){const a=Math.PI*(0.18+1.64*k/22)+Math.PI/2;outer.push([250+115*Math.cos(a),190+115*Math.sin(a)]);inner.push([250+62*Math.cos(a),215+70*Math.sin(a)])}
+  mk('path',{d:'M'+outer.map(p=>p.join(' ')).join(' L')+' L'+[...inner].reverse().map(p=>p.join(' ')).join(' L')+'Z',fill:'#fffaf0'});
+  outer.forEach(([x,y])=>cell(x,y,15,ECT,'#a84a10',false));inner.forEach(([x,y])=>cell(x,y,13,END,'#9a7a10',false));
+  const a=mk('text',{x:250,y:225,class:'cap'});a.textContent='первинна кишка';const b=mk('text',{x:250,y:58,class:'cap'});b.textContent='первинний рот ↓';
+  cap('гаструла — двошаровий зародок')},
+ neurula(lbl){mk('ellipse',{cx:250,cy:195,rx:200,ry:150,fill:'#fff3e3',stroke:ECT,'stroke-width':12});
+  mk('ellipse',{cx:250,cy:75,rx:38,ry:30,fill:NT,stroke:'#3f5fb0','stroke-width':3});mk('ellipse',{cx:250,cy:75,rx:10,ry:8,fill:'#fff3e3'});
+  mk('circle',{cx:250,cy:140,r:26,fill:CH,stroke:'#2f6a2f','stroke-width':3});
+  mk('path',{d:'M120 110 Q80 200 150 290 Q200 250 190 170 Q180 120 120 110Z',fill:MES,opacity:.85});mk('path',{d:'M380 110 Q420 200 350 290 Q300 250 310 170 Q320 120 380 110Z',fill:MES,opacity:.85});
+  mk('ellipse',{cx:250,cy:240,rx:62,ry:50,fill:END,stroke:'#9a7a10','stroke-width':3});mk('ellipse',{cx:250,cy:240,rx:30,ry:22,fill:'#fff3e3'});
+  if(!lbl)cap('нейрула — тришаровий зародок (поперечний розріз)')}
+};
+const NEUR=[{id:'nt',n:'нервова трубка',p:[250,75],l:[90,40],f:'Нервова трубка (з ектодерми) — зачаток головного і спинного мозку.'},
+ {id:'ch',n:'хорда',p:[250,140],l:[90,150],f:'Хорда — зачаток осьового скелета.'},
+ {id:'ms',n:'мезодерма',p:[370,200],l:[470,150],f:'Мезодерма — з неї розвиваються скелет, м\'язи, кровоносна, видільна і статева системи.'},
+ {id:'en',n:'ентодерма (кишка)',p:[250,262],l:[410,330],f:'Ентодерма вистилає кишку; з неї — травні залози, легені.'},
+ {id:'ec',n:'ектодерма',p:[57,230],l:[30,320],f:'Ектодерма — зовнішній шар: епідерміс шкіри, нервова система, органи чуттів.'}];
+const STAGES=[
+ {k:'zygote',t:'Зигота',f:'Розвиток починається з <b>зиготи</b> — заплідненої яйцеклітини. Це одна клітина з диплоїдним набором хромосом.',q:'Зигота утворюється внаслідок:',o:['злиття яйцеклітини і сперматозоїда','дроблення','гаструляції','мейозу'],h:'Згадай, що таке запліднення.'},
+ {k:'cleave',t:'Дроблення',f:'Зигота багаторазово ділиться мітозом. Клітини — <b>бластомери</b> — між поділами не ростуть, тому стають дедалі дрібнішими.',q:'Що відбувається з розміром зародка під час дроблення?',o:['майже не змінюється — клітини дрібнішають','швидко збільшується','зменшується вдвічі після кожного поділу','спершу росте, потім зменшується'],h:'Між поділами клітини не встигають рости.'},
+ {k:'morula',t:'Морула',f:'Після кількох поділів утворюється <b>морула</b> — щільна кулька з бластомерів, схожа на ягоду шовковиці.',q:'Морула — це:',o:['щільна кулька з клітин','порожниста куля з одного шару клітин','двошаровий зародок','личинка'],h:'Порожнини в морулі ще немає.'},
+ {k:'blastula',t:'Бластула',f:'Усередині зародка з\'являється порожнина — <b>бластоцель</b>. Утворюється <b>бластула</b> — одношаровий зародок.',q:'Як називається порожнина бластули?',o:['бластоцель','первинна кишка','целом','кишкова порожнина'],h:'Назва схожа на назву самої стадії.'},
+ {k:'gastrula',t:'Гаструла',f:'Частина клітин бластули вгинається всередину — це <b>гаструляція</b>. Утворюється <b>гаструла</b> з двома шарами: ектодермою і ентодермою. Порожнина — первинна кишка, отвір — первинний рот.',q:'Скільки зародкових листків у гаструли?',o:['два — ектодерма й ентодерма','один','три','жодного'],h:'Подивися на малюнок: скільки шарів клітин?'},
+ {k:'gastrula',t:'Третій листок',f:'Далі між ектодермою та ентодермою відокремлюється третій зародковий листок — <b>мезодерма</b>. Зародок стає тришаровим.',q:'Як називається середній зародковий листок?',o:['мезодерма','мезоглея','ектодерма','бластодерма'],h:'Мезоглея — це в жалких, і вона не клітинна.'},
+ {k:'neurula',t:'Нейрула',f:'У хордових утворюється <b>комплекс осьових органів</b>: нервова трубка (зачаток мозку) і хорда (зачаток осьового скелета). Ця стадія — <b>нейруляція</b>, зародок — <b>нейрула</b>.',q:'Що утворюється під час нейруляції?',o:['нервова трубка і хорда','первинна кишка і первинний рот','бластоцель','морула'],h:'Слово «нейрула» походить від «нейрон» — нерв.'}
+];
+let i=0,mist=0;const card=document.getElementById('card'),meta=document.getElementById('meta'),steps=document.getElementById('steps');
+STAGES.concat([0]).forEach(()=>steps.append(document.createElement('i')));
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function upd(){meta.textContent='Помилок: '+mist}
+function draw(k,l){sv.innerHTML='';DRAW[k](l)}
+function show(){const s=STAGES[i];draw(s.k);[...steps.children].forEach((x,j)=>x.classList.toggle('on',j<=i));card.innerHTML='';
+ card.append(el('span','tag','Крок '+(i+1)+' з '+(STAGES.length+1)),el('h2','',s.t),el('p','fact',s.f),el('p','q',s.q));
+ const box=el('div','opts'),fb=el('p','fb'),nx=el('button','btn','Далі →');nx.hidden=true;
+ s.o.map((t,j)=>[t,j]).sort(()=>Math.random()-.5).forEach(([t,j],k)=>{const b=el('button','opt');b.append(el('span','l','АБВГ'[k]),el('span','',''));b.lastChild.textContent=t;
+  b.onclick=()=>{if(j===0){b.classList.add('ok');box.querySelectorAll('.opt').forEach(x=>x.disabled=true);fb.textContent='Правильно!';nx.hidden=false;nx.focus()}else{b.classList.add('bad');b.disabled=true;mist++;upd();fb.textContent='Підказка: '+s.h}};box.append(b)});
+ nx.onclick=()=>{i++;i<STAGES.length?show():label()};card.append(box,fb,nx)}
+let sel=null,found=0;
+function label(){draw('neurula',true);[...steps.children].forEach(x=>x.classList.add('on'));card.innerHTML='';
+ card.append(el('span','tag','Фінал'),el('h2','','Підпиши нейрулу'),el('p','fact','Конспект просить знати малюнок нейрули. Натисни назву, а потім номер на малюнку.'));
+ const tg=mk('g',{});const ord=NEUR.map((_,j)=>j).sort(()=>Math.random()-.5);
+ const fbx=el('p','fb','Обери назву.'),fl=el('ul','found'),chips=el('div','chips');
+ ord.forEach((j,k)=>{const t=NEUR[j];t.k=k+1;const g=mk('g',{class:'tg',tabindex:0,role:'button'},tg);mk('line',{x1:t.p[0],y1:t.p[1],x2:t.l[0],y2:t.l[1],stroke:'#4a0c0d','stroke-width':2.5},g);mk('circle',{cx:t.p[0],cy:t.p[1],r:5,fill:'#4a0c0d',stroke:'none'},g);
+  mk('circle',{cx:t.l[0],cy:t.l[1],r:18},g);const x=mk('text',{x:t.l[0],y:t.l[1]+1},g);x.textContent=k+1;t.g=g;
+  const go=()=>{if(!sel){fbx.textContent='Спершу обери назву.';return}if(g.classList.contains('ok'))return;
+   if(sel===t.id){g.classList.add('ok');chips.querySelector(`[data-id="${t.id}"]`).classList.add('done');sel=null;found++;fbx.textContent='Правильно! '+t.f;const li=el('li','');li.textContent=t.k+' — '+t.n;fl.append(li);if(found===NEUR.length)end()}
+   else{mist++;upd();fbx.textContent='Ні, під номером '+t.k+' інша структура.'}};
+  g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ [...NEUR].sort(()=>Math.random()-.5).forEach(t=>{const b=el('button','chip');b.textContent=t.n;b.dataset.id=t.id;b.onclick=()=>{if(b.classList.contains('done'))return;chips.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=t.id;fbx.textContent='Де '+t.n+'? Натисни номер.'};chips.append(b)});
+ card.append(chips,fbx,fl);
+ function end(){const st=mist===0?3:mist<=3?2:1;card.append(el('div','stars','★'.repeat(st)+'☆'.repeat(3-st)),el('p','','Готово! Помилок: '+mist+'. Зигота → дроблення → морула → бластула (1 шар) → гаструла (2 шари) → нейрула (3 шари).'));const b=el('button','btn','Пройти ще раз');b.onclick=()=>location.reload();card.append(b)}}
+show();
+</script>
+</body>
+</html>
