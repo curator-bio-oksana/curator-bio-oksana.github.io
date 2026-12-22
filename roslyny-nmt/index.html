@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рослини з НМТ: тренажер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Golos+Text:wght@400;500;600;700&family=Onest:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--o1:#ff5a0f;--o2:#ff7a1a;--ink:#111;--muted:#5b5560;--card:#fff;--soft:#f4f2f7;--peach:#fff3e8;--ok:#2E9E4F;--okbg:#E3F6E5;--bad:#D9462B;--badbg:#FDE7E2;--line:#e7e2ec;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#F6EEE8;--muted:#C9BBB2;--card:#231D1A;--soft:#2E2622;--peach:#3A2A20;--okbg:#183D24;--badbg:#4A1E16;--line:#3a312c;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#F6EEE8;--muted:#C9BBB2;--card:#231D1A;--soft:#2E2622;--peach:#3A2A20;--okbg:#183D24;--badbg:#4A1E16;--line:#3a312c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:#ff7a1a}
+body{margin:0;min-height:100vh;font-family:'Golos Text',Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--o1),var(--o2)) fixed;background-color:var(--o1);overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 34px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff}
+.top svg{height:30px;width:auto}
+.pill{background:#fff;color:var(--o1);border-radius:40px;padding:6px 16px;font-weight:800;font-size:15px;font-family:'Onest',sans-serif}
+h1{font-family:'Oswald',sans-serif;color:#fff;text-transform:uppercase;text-align:center;margin:0;font-size:clamp(36px,9vw,60px);line-height:1;letter-spacing:1px}
+.sub{color:#fff;text-align:center;margin:-4px 0 0;font-size:17px;font-weight:500}
+.card{background:var(--card);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 30px rgba(80,20,0,.18)}
+.hint{font-size:15.5px;line-height:1.45;color:var(--muted);background:var(--peach);border-left:6px solid var(--o1);border-radius:0 12px 12px 0;padding:10px 14px}
+.hint b{color:var(--ink)}
+.q{font-family:'Onest',sans-serif;font-weight:800;font-size:clamp(20px,4.6vw,25px);line-height:1.25}
+.q span{color:var(--o1)}
+.lbl{font-family:'Onest',sans-serif;font-weight:800;font-size:16px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 14px;font-family:'Onest',sans-serif;font-weight:800;font-size:15px;cursor:pointer;min-height:42px}
+.chip[aria-pressed="true"]{background:var(--o1);border-color:var(--o1);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mode{border:3px solid var(--line);background:var(--soft);border-radius:18px;padding:12px;text-align:left;cursor:pointer;color:var(--ink);font-family:'Golos Text',sans-serif}
+.mode b{display:block;font-family:'Onest',sans-serif;font-weight:800;font-size:17px;margin-bottom:3px}
+.mode small{font-size:13.5px;color:var(--muted);line-height:1.3;display:block}
+.mode[aria-pressed="true"]{border-color:var(--o1);background:var(--peach)}
+.btn{font-family:'Onest',sans-serif;font-weight:800;font-size:18px;border:0;cursor:pointer;color:#fff;border-radius:16px;padding:13px 20px;background:linear-gradient(180deg,var(--o1),var(--o2));box-shadow:0 4px 0 #b8330a;min-height:48px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b8330a}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.photo{position:relative;border-radius:20px;overflow:hidden;background:var(--soft);aspect-ratio:4/3;border:3px solid var(--line)}
+.photo img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.photo .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+.src{font-size:12.5px;color:var(--muted);text-align:right;margin-top:-8px}
+.src a{color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;background:var(--soft);border:3px solid transparent;border-radius:16px;padding:10px 12px;font-family:'Golos Text',sans-serif;font-weight:600;font-size:17px;color:var(--ink);cursor:pointer;min-height:56px}
+.opt .let{flex:0 0 34px;height:34px;border-radius:10px;background:linear-gradient(180deg,var(--o1),var(--o2));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Onest',sans-serif;font-weight:900;box-shadow:0 3px 0 #b8330a}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:focus-visible,.btn:focus-visible,.chip:focus-visible,.mode:focus-visible{outline:3px solid #5B2A92;outline-offset:2px}
+.msg{font-family:'Onest',sans-serif;font-weight:800;font-size:17px;text-align:center;padding:10px;border-radius:14px}
+.msg.ok{background:var(--okbg);color:var(--ok)}.msg.bad{background:var(--badbg);color:var(--bad)}
+.info{font-size:15.5px;line-height:1.45;text-align:center;color:var(--muted)}
+.info b{color:var(--ink)}
+.prog{height:10px;background:rgba(255,255,255,.4);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .3s}
+.big{font-family:'Oswald',sans-serif;font-size:64px;color:var(--o1);line-height:1;text-align:center}
+.end{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:var(--soft);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tile img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;display:block}
+.tile div{padding:8px 10px;font-weight:700;font-size:14.5px;line-height:1.25}
+.tile small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
+.foot{color:#fff;text-align:center;font-size:13px;opacity:.9}
+.foot a{color:#fff}
+@media (max-width:520px){.modes{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.opt{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><svg  aria-label="znohub" viewBox="0 0 155 34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.5057 32.7635H0L9.85114 15.252H0V9.27574H19.5057L9.65455 26.7872H19.5057V32.7635Z" fill="currentColor"/><path d="M28.7889 32.7635H22.8258V9.23179H24.2674L26.2333 11.5169C27.1944 10.638 28.2792 9.96418 29.4879 9.49545C30.7111 9.01207 31.9852 8.77039 33.3104 8.77039C34.7374 8.77039 36.0844 9.04869 37.3513 9.60531C38.6182 10.1473 39.7249 10.9016 40.6714 11.8684C41.618 12.8205 42.3606 13.9411 42.8994 15.2301C43.4528 16.5044 43.7294 17.8667 43.7294 19.3168V32.7635H37.7663V19.3168C37.7663 18.7016 37.6498 18.123 37.4168 17.5811C37.1839 17.0244 36.8635 16.5411 36.4558 16.1309C36.048 15.7208 35.5748 15.3985 35.036 15.1642C34.4972 14.9298 33.922 14.8126 33.3104 14.8126C32.6842 14.8126 32.0945 14.9298 31.5411 15.1642C30.9878 15.3985 30.5072 15.7208 30.0995 16.1309C29.6917 16.5411 29.3714 17.0244 29.1384 17.5811C28.9054 18.123 28.7889 18.7016 28.7889 19.3168V32.7635Z" fill="currentColor"/><path d="M76.7802 32.7147H70.8203V0H76.7802V10.3367C77.4934 9.79767 78.2284 9.41887 78.9852 9.20034C79.742 8.96723 80.5134 8.85068 81.2993 8.85068C82.7401 8.85068 84.0937 9.12749 85.3599 9.68112C86.6261 10.2202 87.7249 10.9705 88.6564 11.932C89.6024 12.879 90.3447 13.9935 90.8832 15.2756C91.4362 16.5431 91.7127 17.898 91.7127 19.3404V32.7147H85.7092V19.3404H85.7528C85.7528 18.7285 85.6364 18.153 85.4035 17.6139C85.1707 17.0603 84.8505 16.5795 84.443 16.1716C84.0354 15.7637 83.5624 15.4432 83.0239 15.2101C82.4854 14.977 81.9105 14.8604 81.2993 14.8604C80.6734 14.8604 80.084 14.977 79.5309 15.2101C78.9779 15.4432 78.4976 15.7637 78.0901 16.1716C77.6826 16.5795 77.3624 17.0603 77.1295 17.6139C76.8967 18.153 76.7802 18.7285 76.7802 19.3404V32.7147Z" fill="currentColor"/><path d="M112.976 29.983C112.496 30.4201 111.979 30.8353 111.426 31.2287C110.888 31.6075 110.32 31.9426 109.723 32.234C109.127 32.5108 108.508 32.7293 107.868 32.8896C107.242 33.0644 106.602 33.1518 105.947 33.1518C104.506 33.1518 103.152 32.8969 101.886 32.3869C100.62 31.877 99.5065 31.1559 98.5459 30.2234C97.5999 29.2765 96.8503 28.1328 96.2973 26.7924C95.7588 25.4375 95.4895 23.9223 95.4895 22.2469V9.30961H101.428V22.2469C101.428 23.0336 101.544 23.7402 101.777 24.3667C102.024 24.9786 102.352 25.4958 102.759 25.9183C103.167 26.3408 103.64 26.6613 104.178 26.8798C104.731 27.0984 105.321 27.2076 105.947 27.2076C106.558 27.2076 107.133 27.0692 107.671 26.7924C108.224 26.5011 108.705 26.1223 109.112 25.656C109.52 25.1898 109.84 24.6654 110.073 24.0826C110.306 23.4853 110.422 22.8734 110.422 22.2469V9.30961H116.382V32.7147H114.941L112.976 29.983Z" fill="currentColor"/><path d="M144.348 20.8046C144.348 22.6403 144.035 24.3157 143.409 25.8309C142.783 27.3461 141.932 28.65 140.855 29.7427C139.778 30.8208 138.511 31.6585 137.056 32.2558C135.615 32.8531 134.065 33.1518 132.406 33.1518C130.761 33.1518 129.211 32.8459 127.756 32.234C126.315 31.6221 125.049 30.7698 123.957 29.6771C122.88 28.5844 122.029 27.2878 121.403 25.7872C120.777 24.272 120.464 22.6111 120.464 20.8046V0H126.446V10.9268C126.766 10.5188 127.152 10.1546 127.603 9.83409C128.069 9.51357 128.564 9.25133 129.088 9.04736C129.626 8.8434 130.179 8.69042 130.747 8.58844C131.314 8.47189 131.868 8.41361 132.406 8.41361C134.065 8.41361 135.615 8.72684 137.056 9.35331C138.511 9.96521 139.778 10.8248 140.855 11.932C141.932 13.0393 142.783 14.3505 143.409 15.8657C144.035 17.3663 144.348 19.0126 144.348 20.8046ZM138.344 20.8046C138.344 19.9013 138.184 19.0636 137.864 18.2914C137.558 17.5047 137.136 16.8272 136.598 16.259C136.059 15.6908 135.426 15.2465 134.698 14.926C133.985 14.6054 133.221 14.4452 132.406 14.4452C131.591 14.4452 130.82 14.6273 130.092 14.9915C129.379 15.3412 128.753 15.8147 128.214 16.412C127.676 16.9948 127.254 17.6722 126.948 18.4444C126.643 19.202 126.49 19.9887 126.49 20.8046C126.49 21.7078 126.643 22.5456 126.948 23.3177C127.254 24.0899 127.676 24.7601 128.214 25.3282C128.753 25.8964 129.379 26.3481 130.092 26.6832C130.82 27.0037 131.591 27.1639 132.406 27.1639C133.221 27.1639 133.985 27.0037 134.698 26.6832C135.426 26.3481 136.059 25.8964 136.598 25.3282C137.136 24.7601 137.558 24.0899 137.864 23.3177C138.184 22.5456 138.344 21.7078 138.344 20.8046Z" fill="currentColor"/><path d="M57.338 32.1192C63.6429 32.1192 68.7541 27.0078 68.7541 20.7031C68.7541 14.3983 63.6429 9.28699 57.338 9.28699C51.033 9.28699 45.9219 14.3983 45.9219 20.7031C45.9219 27.0078 51.033 32.1192 57.338 32.1192ZM56.9054 14.5205C56.2321 13.9369 55.2133 14.0096 54.6298 14.6829C54.0464 15.3561 54.1192 16.375 54.7925 16.9586L58.91 20.5271L54.7368 24.4979C54.0914 25.1121 54.0661 26.1334 54.6803 26.7785C55.2944 27.4242 56.3156 27.4494 56.961 26.8353L62.2228 21.8281C63.0186 21.071 62.9889 19.7928 62.1587 19.073L56.9054 14.5205Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path d="M154.666 28.6362C154.666 30.9159 152.847 32.764 150.602 32.764C148.358 32.764 146.539 30.9159 146.539 28.6362C146.539 26.3564 148.358 24.5083 150.602 24.5083C152.847 24.5083 154.666 26.3564 154.666 28.6362Z" fill="currentColor"/></svg><div class="pill" id="pill">Старт</div></div>
+  <h1>Рослини з НМТ</h1>
+  <p class="sub">Впізнай рослини, які трапляються в завданнях ЗНО/НМТ</p>
+  <div class="prog" id="progw" hidden><i id="prog"></i></div>
+  <main class="card" id="app"></main>
+  <p class="foot">Фото: Wikimedia Commons (вільні ліцензії, автори — за посиланням «джерело» під кожним фото).</p>
+</div>
+<script>
+const G=["Водорості", "Мохоподібні", "Плауноподібні", "Хвощеподібні", "Папоротеподібні", "Голонасінні", "Злакові", "Бобові", "Пасльонові", "Хрестоцвіті", "Складноцвіті", "Розові", "Лілійні", "Інші покритонасінні"];
+const DATA=[["Хламідомонада",0,"b9","Chlamydomonas_(10000x).jpg"],["Хлорела",0,"83","Chlorella_vulgaris_NIES2170.jpg"],["Спірогіра",0,"85","The_freshwater_alga_Spirogyra.jpg"],["Ламінарія",0,"75","Laminaria_hyperborea_-_Köhler–s_Medizinal-Pflanzen-214.jpg"],["Порфіра",0,"bc","Porphyra_umbilicalis.jpg"],["Вольвокс",0,"1c","Mikrofoto.de-volvox-4.jpg"],["Маршанція мінлива",1,"e8","Marchantia_polymorpha_(b,_145318-481413)_3497.JPG"],["Зозулин льон",1,"29","Polytrichum_commune.jpeg"],["Сфагнум",1,"22","Sphagnum.flexuosum.jpg"],["Плаун булавоподібний",2,"1d","Lycopodium_clavatum_151207.jpg"],["Баранець звичайний",2,"35","Huperzia_selago.jpg"],["Селагінела",2,"73","Selaginella-sp.jpg"],["Хвощ польовий",3,"23","Equisetum_arvense_foliage.jpg"],["Щитник чоловічий",4,"40","Dryopteris_filix_mas_nf.jpg"],["Страусове перо",4,"53","Matteuccia_struthiopteris_fiddleheads.jpg"],["Орляк звичайний",4,"5c","Adelaarsvaren_planten_Pteridium_aquilinum.jpg"],["Сальвінія плаваюча",4,"e6","Salvinia_natans_(habitus)_1.jpg"],["Сосна звичайна",5,"91","Skuleskogen_pine.jpg"],["Ялина",5,"9d","Kuusk_Keila-Paldiski_rdt_ääres.jpg"],["Модрина європейська",5,"bd","L'A_de_Bran,_(1798_m)_Val_d'Anniviers._Europese_larix_(Larix_decidua)_01.JPG"],["Тис ягідний",5,"31","Taxus_baccata_MHNT.jpg"],["Кипарис",5,"32","Cupressus_sempervirens_Stricta.jpg"],["Гінкго дволопатеве",5,"e0","GINKGOBAUM-2.jpg"],["Саговник",5,"3b","Cycas_inflorescence.jpg"],["Вельвічія",5,"0c","Welwitschia_mirabilis(2).jpg"],["Пшениця",6,"a2","Blé_tendre_(GRAPELLI)_AO-5-cliche_Jean_Weber_(5)_(23975019962).jpg"],["Жито",6,"79","Ear_of_rye.jpg"],["Овес",6,"f0","AvenaSativa3.jpg"],["Кукурудза",6,"e3","Zea_mays_-_Köhler–s_Medizinal-Pflanzen-283.jpg"],["Пирій",6,"f3","Kweek_Elytrigia_repens.jpg"],["Очерет",6,"cc","Reed_panicle_at_Brodalen_1.jpg"],["Горох посівний",7,"bc","Doperwt_rijserwt_peulen_Pisum_sativum.jpg"],["Квасоля",7,"ca","Snijboon_peulen_Phaseolus_vulgaris.jpg"],["Соя",7,"82","Soybean.USDA.jpg"],["Конюшина",7,"ae","Trifolium_pratense_-_Keila2.jpg"],["Вика",7,"5b","(MHNT)_Vicia_sativa.jpg"],["Картопля",8,"ab","Patates.jpg"],["Томат",8,"89","Tomato_je.jpg"],["Тютюн",8,"29","Tabak_P9290021.JPG"],["Капуста",9,"6f","Cabbage_and_cross_section_on_white.jpg"],["Редька",9,"0c","Radish_3371103037_4ab07db0bf_o.jpg"],["Ріпак",9,"57","Brassica_napus_-_Köhler–s_Medizinal-Pflanzen-169.jpg"],["Гірчиця",9,"83","Sinapis_alba_-_Köhler–s_Medizinal-Pflanzen-265.jpg"],["Соняшник",10,"40","Sunflower_sky_backdrop.jpg"],["Ромашка лікарська",10,"c8","Matricaria_February_2008-1.jpg"],["Кульбаба",10,"b2","Taraxacum_officinale_-_Köhler–s_Medizinal-Pflanzen-135.jpg"],["Айстра",10,"08","Asterales_-_Callistephus_chinensis_-_20120823.jpg"],["Жоржина",10,"60","Borboletas_em_Mini-Dálias.JPG"],["Топінамбур",10,"ae","Sunroot_top.jpg"],["Яблуня",11,"a6","Pink_lady_and_cross_section.jpg"],["Груша",11,"cf","Pears.jpg"],["Вишня",11,"2a","Prunus_cerasus_-_Köhler–s_Medizinal-Pflanzen-113.jpg"],["Суниця лісова",11,"1f","Illustration_Fragaria_vesca0.jpg"],["Шипшина",11,"32","Divlja_ruza_cvijet_270508.jpg"],["Малина",11,"4b","Fertődi_kármin_málna.JPG"],["Ожина",11,"19","Rubus_caesius_fruit_-_Keila.jpg"],["Горобина",11,"94","Illustration_Sorbus_aucuparia0.jpg"],["Глід",11,"fb","Hawthorn_fruit.JPG"],["Лілія",12,"2f","Türkenbund_Lilie,_Lilium_martagon_2.JPG"],["Тюльпан",12,"9e","צבעונים.JPG"],["Цибуля",12,"a2","Mixed_onions.jpg"],["Часник",12,"39","Allium_sativum_Woodwill_1793.jpg"],["Конвалія травнева",12,"f9","Convallaria_majalis_inflorescence_-_Keila.jpg"],["Береза",13,"8a","Betula_pendula_Finland.jpg"],["Дуб",13,"af","Quercus_robur.jpg"],["Морква",13,"a2","Vegetable-Carrot-Bundle-wStalks.jpg"],["Кріп",13,"4b","Illustration_Anethum_graveolens_clean.jpg"],["Огірок",13,"96","ARS_cucumber.jpg"],["Гарбуз",13,"5c","FrenchMarketPumpkinsB.jpg"],["Диня",13,"ff","Muskmelon.jpg"],["Подорожник",13,"33","Grote_weegbree_bloeiwijze_Plantago_major_subsp._major.jpg"],["Росичка",13,"f3","Drosera_rotundifolia_Ohio.jpg"],["Пухирник",13,"e7","Uk_pond_bladderwort.jpg"],["Ряска",13,"61","Eendekroos_dicht_bijeen.JPG"],["Кактус",13,"22","Opuntia_littoralis_var_vaseyi_4.jpg"],["Алое",13,"4b","Aloe_vera_flower_inset.png"],["Буряк",13,"ae","Detroitdarkredbeets.png"],["Бавовник",13,"68","CottonPlant.JPG"],["Мак олійний",13,"47","Papaver_somniferum_-_Köhler–s_Medizinal-Pflanzen-102.jpg"],["Маслина",13,"16","Olea_europaea_-_Köhler–s_Medizinal-Pflanzen-229.jpg"],["Цитрусові (лимон)",13,"e4","P1030323.JPG"],["Евкаліпт",13,"42","Eucalyptus_globulus_subsp._maidenii.jpg"],["Орхідея",13,"34","Plant_Orchid_Cymbidium_aloifolium_P1110661_05_-_cropped.jpg"],["Чистотіл",13,"8c","Chelidonium_majus_-_Köhler–s_Medizinal-Pflanzen-033.jpg"],["Щавель",13,"a3","(MHNT)_Rumex_acetosa_-_Habit.jpg"],["Верба",13,"f8","Salix_alba_leaves.jpg"],["Тополя",13,"35","Populus_nigra_kz1.jpg"],["Ліщина",13,"60","Corylus_avellana.jpg"],["Паслін чорний",8,"7e","Solanum_nigrum_flower.jpg"],["Деревій",10,"1a","Achillea_millefolium_(bright).jpg"],["Черемха",11,"c9","Vogelkers_bloesem.jpg"],["Барбарис",13,"a0","Illustration_Berberis_vulgaris0.jpg"],["Непентес",13,"12","N.macrophylla_x_lowii.jpg"],["Сарраценія",13,"82","Sarracenia_ne1.JPG"],["Очиток",13,"1c","Sedum_acre_single_-_Niitvälja.jpg"],["Сенполія",13,"a0","Saintpaulia_ionantha.jpg"],["Монстера",13,"2e","Monstera_deliciosa2.jpg"],["Батат",13,"58","Ipomoea_batatas_006.JPG"],["Ульва",0,"82","Sea_lettuce_in_Brofjorden_1_-_cropped.jpg"],["Шпинат",13,"37","Spinacia_oleracea_Spinazie_bloeiend.jpg"],["Ананас",13,"74","കൈതച്ചക്ക.jpg"],["Фіалка",13,"7a","Viola_odorata_fg01.JPG"],["Вовчок",13,"82","Orobanche_uniflora_3303f.JPG"],["Арахіс",7,"a4","Arachis_hypogaea_-_Köhler–s_Medizinal-Pflanzen-163.jpg"],["Полуниця",11,"4c","Garden_strawberry_(Fragaria_×_ananassa)_single2.jpg"],["Смородина чорна",13,"05","Ribes_nigrum_a1.JPG"],["Персик",11,"92","Illustration_Prunus_persica_clean_no_descr.jpg"],["Терен",11,"7f","Closeup_of_blackthorn_aka_sloe_aka_prunus_spinosa_sweden_20050924.jpg"],["Абрикос",11,"2a","Apricot_and_cross_section.jpg"]].map(r=>({n:r[0],g:G[r[1]],file:r[3],img:"https://upload.wikimedia.org/wikipedia/commons/thumb/"+r[2][0]+"/"+r[2]+"/"+encodeURIComponent(r[3])+"/500px-"+encodeURIComponent(r[3])}));
+(function(){
+const FAM={"Злакові":"Тонконогові (Злакові)","Бобові":"Бобові","Пасльонові":"Пасльонові","Хрестоцвіті":"Капустяні (Хрестоцвіті)","Складноцвіті":"Айстрові (Складноцвіті)","Розові":"Розові"};
+const DIV=["Водорості","Мохоподібні","Плауноподібні","Хвощеподібні","Папоротеподібні","Голонасінні","Покритонасінні"];
+const GROUPS=[["Водорості",["Водорості"]],["Мохи, плауни, хвощі, папороті",["Мохоподібні","Плауноподібні","Хвощеподібні","Папоротеподібні"]],["Голонасінні",["Голонасінні"]],["Покритонасінні",["Злакові","Бобові","Пасльонові","Хрестоцвіті","Складноцвіті","Розові","Лілійні","Інші покритонасінні"]]];
+const divOf=p=>["Злакові","Бобові","Пасльонові","Хрестоцвіті","Складноцвіті","Розові","Лілійні","Інші покритонасінні"].includes(p.g)?"Покритонасінні":p.g;
+const famOf=p=>FAM[p.g]||null;
+const label=p=>divOf(p)==="Покритонасінні"?(famOf(p)?"Покритонасінні · "+famOf(p):"Покритонасінні"):divOf(p);
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const srcLink=p=>`<div class="src"><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file)}" target="_blank" rel="noopener">джерело фото</a></div>`;
+let sel=new Set(GROUPS.map((g,i)=>i)), mode="name", N=15;
+let round=[], qi=0, score=0, answered=false, mistakes=[];
+function pool(){const gs=new Set();GROUPS.forEach((g,i)=>{if(sel.has(i))g[1].forEach(x=>gs.add(x));});return DATA.filter(p=>gs.has(p.g));}
+function setTop(t){document.getElementById("pill").textContent=t;}
+function home(){
+  document.getElementById("progw").hidden=true; setTop("Старт");
+  const n=pool().length;
+  app.innerHTML=`<div class="hint"><b>Як грати:</b> подивись на фото й обери правильну відповідь. У тренажері ${DATA.length} рослин, назви яких траплялися в завданнях ЗНО та НМТ з біології.</div>
+  <div class="lbl">Режим</div>
+  <div class="modes">
+   <button class="mode" data-m="name" aria-pressed="${mode==="name"}"><b>Впізнай рослину</b><small>Фото → назва</small></button>
+   <button class="mode" data-m="group" aria-pressed="${mode==="group"}"><b>Визнач групу</b><small>Відділ або родина</small></button>
+   <button class="mode" data-m="atlas" aria-pressed="${mode==="atlas"}"><b>Атлас</b><small>Переглянути всі рослини</small></button>
+  </div>
+  <div class="lbl">Які рослини</div>
+  <div class="chips">${GROUPS.map((g,i)=>`<button class="chip" data-g="${i}" aria-pressed="${sel.has(i)}">${g[0]}</button>`).join("")}</div>
+  <div class="info">Обрано рослин: <b>${n}</b>${mode!=="atlas"?` · у раунді ${Math.min(N,n)} питань`:""}</div>
+  <div class="row"><button class="btn" id="go" ${n<4?"disabled":""}>${mode==="atlas"?"Відкрити атлас":"Почати →"}</button></div>`;
+  app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{mode=b.dataset.m;home();});
+  app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const i=+b.dataset.g;if(sel.has(i)){if(sel.size>1)sel.delete(i);}else sel.add(i);home();});
+  document.getElementById("go").onclick=()=>{if(mode==="atlas")atlas();else start();};
+}
+function start(){round=shuffle(pool()).slice(0,N);qi=0;score=0;mistakes=[];document.getElementById("progw").hidden=false;ask();}
+function optionsFor(p){
+  if(mode==="name"){
+    const same=shuffle(DATA.filter(x=>x!==p&&x.g===p.g)), other=shuffle(DATA.filter(x=>x!==p&&x.g!==p.g&&divOf(x)===divOf(p))), rest=shuffle(DATA.filter(x=>x!==p&&divOf(x)!==divOf(p)));
+    const d=[...same.slice(0,2),...other,...rest].filter((x,i,a)=>a.findIndex(y=>y.n===x.n)===i).slice(0,3);
+    return {q:`Як називається <span>ця рослина</span>?`,opts:shuffle([p.n,...d.map(x=>x.n)]),right:p.n};
+  }
+  const fam=famOf(p);
+  if(fam){const all=Object.values(FAM);return {q:`До якої <span>родини</span> належить ${esc(p.n.toLowerCase())}?`,opts:shuffle([fam,...shuffle(all.filter(x=>x!==fam)).slice(0,3)]),right:fam};}
+  const dv=divOf(p);return {q:`До якої <span>групи</span> належить ${esc(p.n.toLowerCase())}?`,opts:shuffle([dv,...shuffle(DIV.filter(x=>x!==dv)).slice(0,3)]),right:dv};
+}
+function ask(){
+  answered=false; const p=round[qi]; const o=optionsFor(p); round[qi]._o=o;
+  setTop(`${qi+1} / ${round.length}`); document.getElementById("prog").style.width=(qi/round.length*100)+"%";
+  app.innerHTML=`<div class="q">${o.q}</div>
+  <div class="photo"><div class="ld">Завантаження фото…</div><img src="${esc(p.img)}" alt="Фото рослини" onload="this.previousElementSibling.remove()" onerror="this.previousElementSibling.textContent='Фото не завантажилось — перевір інтернет'"></div>${srcLink(p)}
+  <div class="opts">${o.opts.map((t,i)=>`<button class="opt" data-i="${i}"><span class="let">${"АБВГ"[i]}</span><span>${esc(t)}</span></button>`).join("")}</div>
+  <div id="res"></div>`;
+  if(round[qi+1]){const im=new Image();im.src=round[qi+1].img;}
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function pick(i){
+  if(answered)return; answered=true; const p=round[qi],o=p._o; const ok=o.opts[i]===o.right;
+  if(ok)score++; else mistakes.push(p);
+  app.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(o.opts[j]===o.right)b.classList.add("ok");else if(j===i)b.classList.add("bad");});
+  document.getElementById("res").innerHTML=`<div class="msg ${ok?"ok":"bad"}">${ok?"Правильно!":"Ні, правильна відповідь — "+esc(o.right)}</div>
+  <div class="info" style="margin-top:10px"><b>${esc(p.n)}</b> — ${esc(label(p))}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="nx">${qi===round.length-1?"Результат":"Далі →"}</button></div>`;
+  const nx=document.getElementById("nx"); nx.focus({preventScroll:true});
+  nx.onclick=()=>{qi++; if(qi<round.length)ask(); else end(); window.scrollTo({top:0,behavior:"smooth"});};
+}
+function end(){
+  document.getElementById("prog").style.width="100%"; setTop("Результат");
+  const t=round.length, msg=score===t?"Ідеально! Ти знаєш усі ці рослини 🌿":score>=t*0.7?"Чудовий результат! Повтори рослини, де помилився.":"Є над чим попрацювати — переглянь помилки й спробуй ще раз.";
+  app.innerHTML=`<div class="end"><div class="q">Раунд завершено!</div><div class="big">${score} / ${t}</div><p style="margin:0;font-size:17px">${msg}</p></div>
+  ${mistakes.length?`<div class="lbl">Повтори ці рослини</div><div class="grid">${mistakes.map(p=>`<div class="tile"><img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy"><div>${esc(p.n)}<small>${esc(label(p))}</small></div></div>`).join("")}</div>`:""}
+  <div class="row"><button class="btn" id="again">Ще раунд</button><button class="btn ghost" id="home">Змінити налаштування</button></div>`;
+  document.getElementById("again").onclick=start; document.getElementById("home").onclick=home;
+}
+function atlas(){
+  setTop("Атлас"); const ps=pool().slice().sort((a,b)=>a.n.localeCompare(b.n,"uk"));
+  const order=GROUPS.flatMap(g=>g[1]);
+  const byG=order.map(g=>[g,ps.filter(p=>p.g===g)]).filter(x=>x[1].length);
+  const title=g=>g==="Інші покритонасінні"?"Покритонасінні: інші родини":(FAM[g]?"Покритонасінні · "+FAM[g]:(g==="Лілійні"?"Покритонасінні · Лілійні та схожі":g));
+  app.innerHTML=`<div class="row" style="justify-content:flex-start"><button class="btn ghost" id="home">← Назад</button></div>
+  ${byG.map(([g,arr])=>`<div class="lbl">${esc(title(g))}</div><div class="grid">${arr.map(p=>`<div class="tile"><img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy"><div>${esc(p.n)}<small><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file)}" target="_blank" rel="noopener" style="color:inherit">джерело фото</a></small></div></div>`).join("")}</div>`).join("")}
+  <div class="row"><button class="btn" id="home2">До тренування</button></div>`;
+  document.getElementById("home").onclick=home; document.getElementById("home2").onclick=()=>{mode="name";home();};
+}
+home();
+})();
+</script>
+</body>
+</html>
