@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Яка ти бактерія?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3e3,#1f0a08);--ink:light-dark(#4a0c0d,#ffe9d6);--or:#fc5e00;--peach:light-dark(#ffd9b8,#6a2512);--soft:light-dark(#fff1e4,#3a1410);--card:light-dark(#ffffff,#2b0f0c);--muted:light-dark(#8a5a4a,#d9b39c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(16px,3vw,36px) max(16px,4vw)}
+h1{font-weight:800;font-size:clamp(28px,4.5vw,44px);line-height:1.1;margin:0 0 8px}h1 span{color:var(--or)}
+.lead{margin:0 0 18px;color:var(--muted)}
+.card{background:var(--card);border-radius:24px;padding:clamp(16px,3vw,30px)}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--or);border-radius:99px;transition:width .3s}
+.qn{color:var(--muted);font-size:15px;margin:0 0 4px}
+h2{margin:0 0 16px;font-size:clamp(21px,3vw,28px);line-height:1.25}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{font:inherit;text-align:left;color:var(--ink);background:var(--soft);border:2px solid var(--peach);border-radius:18px;padding:14px 16px;cursor:pointer;line-height:1.3}
+.opt:hover{border-color:var(--or)}
+.btn{font:inherit;font-weight:800;border:0;border-radius:99px;background:var(--or);color:#fff;padding:13px 28px;cursor:pointer;margin-top:18px}
+.res{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+@media (max-width:600px){.res{grid-template-columns:1fr}}
+.res svg{width:100%;max-width:200px;height:auto;margin:0 auto;display:block}
+.tag{display:inline-block;background:var(--or);color:#fff;font-weight:800;border-radius:99px;padding:3px 14px;font-size:15px;margin-bottom:6px}
+.res h2{margin:0 0 6px}
+.res p{margin:0 0 10px}
+.facts{background:var(--soft);border-radius:18px;padding:12px 16px;margin-top:14px}
+.facts b{color:var(--or)}
+.facts ul{margin:6px 0 0;padding-left:20px}
+.mix{font-size:15px;color:var(--muted);margin-top:10px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Яка ти <span>бактерія?</span></h1>
+<p class="lead">6 питань — і дізнаєшся, на яку бактерію ти схожий(-а). А заодно — що про неї треба знати на НМТ.</p>
+<div class="card" id="app"></div>
+</div>
+<script>
+const R={
+ A:{name:'Ціанобактерія (носток)',tag:'Сонячна',col:'#3f9b3a',
+  d:'Ти заряджаєшся від сонця і даєш енергію всім навколо. Ціанобактерії — давні «винахідники» фотосинтезу: саме вони понад 2 млрд років тому наповнили атмосферу киснем.',
+  f:['прокаріоти, але здатні до фотосинтезу з виділенням кисню (мають хлорофіл, але не мають хлоропластів)','деякі (носток, анабена) фіксують атмосферний азот у гетероцистах','спричиняють «цвітіння» води']},
+ B:{name:'Молочнокисла бактерія (лактобацила)',tag:'Затишна',col:'#e3a72f',
+  d:'Ти поруч, коли смачно і тепло. Лактобацили роблять з молока кефір, йогурт і сир, а з капусти — квашену капусту, і живуть у нашому кишечнику як корисна мікрофлора.',
+  f:['переважно анаероби: зброджують цукри до молочної кислоти (молочнокисле бродіння)','використовують у харчовій промисловості та силосуванні кормів','частина нормальної мікрофлори людини (симбіоз)']},
+ C:{name:'Сінна паличка',tag:'Незламна',col:'#a0522d',
+  d:'Ти витримаєш будь-що. У несприятливих умовах сінна паличка утворює спору і чекає кращих часів — навіть після кип\'ятіння.',
+  f:['паличкоподібна (бацила), рухається за допомогою джгутиків','спора бактерій — спосіб пережити несприятливі умови, а не розмноження','ґрунтовий сапротроф, розкладає органічні рештки']},
+ D:{name:'Бульбочкова бактерія',tag:'Надійний партнер',col:'#c2410c',
+  d:'Ти робиш сильнішими тих, хто поруч. Бульбочкові бактерії живуть у коренях бобових і забезпечують їх азотом — це класичний мутуалізм.',
+  f:['фіксують атмосферний азот (N₂) і перетворюють його на доступні рослині сполуки','утворюють бульбочки на коренях бобових (горох, квасоля, конюшина)','після бобових ґрунт збагачується азотом — тому їх використовують у сівозміні']}};
+const Q=[
+ ['Ідеальний вихідний — це…',[['A','на природі під сонцем'],['B','вдома з друзями й смаколиками'],['C','похід у будь-яку погоду'],['D','допомогти комусь із важливою справою']]],
+ ['Твоя суперсила:',[['A','заряджаюся енергією від сонця'],['B','з простих продуктів роблю смачне'],['C','виживаю за будь-яких умов'],['D','поруч зі мною інші стають сильнішими']]],
+ ['Як ти готуєшся до НМТ?',[['A','рано прокидаюся і йду за планом'],['B','вчуся в компанії — так затишніше'],['C','в останню ніч, але завжди виживаю'],['D','пояснюю друзям — і сам(-а) так вчуся']]],
+ ['Що обереш на обід?',[['A','свіжий салат'],['B','сирники зі сметаною'],['C','будь-що — я невибагливий(-а)'],['D','борщ із квасолею']]],
+ ['Де б ти жив(-ла)?',[['A','біля озера'],['B','у теплому затишному місці'],['C','у горах чи пустелі — це виклик'],['D','у селі біля городу']]],
+ ['Що робиш, коли все складно?',[['A','виходжу на світло й свіже повітря'],['B','заїдаю смачненьким'],['C','ховаюся «в спору» й чекаю кращих часів'],['D','звертаюся до друзів']]]];
+const app=document.getElementById('app');let step=0,score={A:0,B:0,C:0,D:0},order=[];
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function ask(){app.innerHTML='';const [q,opts]=Q[step];
+ const bar=el('div','bar');const i=el('i');i.style.width=(step/Q.length*100)+'%';bar.append(i);
+ app.append(bar,el('p','qn','Питання '+(step+1)+' з '+Q.length),el('h2',null,q));
+ const box=el('div','opts');shuffle(opts).forEach(([k,t])=>{const b=el('button','opt',t);b.onclick=()=>{score[k]++;step++;step<Q.length?ask():result()};box.append(b)});app.append(box)}
+function pic(k){const c=R[k].col;const NS='http://www.w3.org/2000/svg';
+ const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 200 200');s.setAttribute('aria-hidden','true');
+ const add=(t,a)=>{const e=document.createElementNS(NS,t);for(const x in a)e.setAttribute(x,a[x]);s.append(e);return e};
+ add('circle',{cx:100,cy:100,r:96,fill:'#fff1e4'});
+ if(k==='A'){for(let i=0;i<7;i++){const a=i*0.55-1.6;add('circle',{cx:100+70*Math.cos(a)*0.9,cy:110+50*Math.sin(a),r:i===3?17:14,fill:i===3?'#c9d96a':c,stroke:'#255d22','stroke-width':3})}}
+ else if(k==='B'){for(let i=0;i<4;i++)add('rect',{x:30+i*36,y:86,width:34,height:28,rx:14,fill:c,stroke:'#8a5a10','stroke-width':3})}
+ else if(k==='C'){add('rect',{x:45,y:75,width:110,height:50,rx:25,fill:c,stroke:'#5a2a10','stroke-width':3});add('ellipse',{cx:125,cy:100,rx:14,ry:11,fill:'#fff3d6',stroke:'#5a2a10','stroke-width':3});[[45,85,15,60],[45,115,12,150],[155,90,190,60],[155,110,188,150]].forEach(p=>add('path',{d:`M${p[0]} ${p[1]} Q ${(p[0]+p[2])/2} ${p[1]-20} ${p[2]} ${p[3]}`,fill:'none',stroke:'#5a2a10','stroke-width':3}))}
+ else{add('path',{d:'M100 20 L100 185',stroke:'#7a4a2a','stroke-width':8,fill:'none'});[[100,70,55,100],[100,95,150,125],[100,130,60,160]].forEach(p=>add('path',{d:`M${p[0]} ${p[1]} L${p[2]} ${p[3]}`,stroke:'#7a4a2a','stroke-width':5}));[[62,96],[142,121],[68,155],[100,160],[100,52]].forEach(p=>add('circle',{cx:p[0],cy:p[1],r:13,fill:c,stroke:'#7a2a0a','stroke-width':3}))}
+ return s}
+function result(){app.innerHTML='';const best=Object.keys(score).sort((a,b)=>score[b]-score[a])[0];const r=R[best];
+ const box=el('div','res');box.append(pic(best));const t=el('div');
+ t.append(el('span','tag',r.tag),el('h2',null,'Ти — '+r.name),el('p',null,r.d));box.append(t);app.append(box);
+ const f=el('div','facts');const h=el('b',null,'Що знати на НМТ:');const ul=el('ul');r.f.forEach(x=>ul.append(el('li',null,x)));f.append(h,ul);app.append(f);
+ const sec=Object.keys(score).filter(k=>k!==best&&score[k]>0).sort((a,b)=>score[b]-score[a])[0];
+ if(sec)app.append(el('p','mix','Трошки ще: '+R[sec].name.toLowerCase()+'.'));
+ const b=el('button','btn','Пройти ще раз');b.onclick=()=>{step=0;score={A:0,B:0,C:0,D:0};ask()};app.append(b)}
+ask();
+</script>
+</body>
+</html>
