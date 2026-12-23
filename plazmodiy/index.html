@@ -38,6 +38,14 @@ h2{margin:0 0 14px;font-size:clamp(19px,2.4vw,24px);line-height:1.3}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .me{animation:bob 1.6s ease-in-out infinite}
+.gl{margin-top:14px;border-top:2px solid var(--soft);padding-top:12px}
+.gl h3{margin:0 0 8px;font-size:18px}
+.gl dl{margin:0;display:grid;gap:8px}
+.gl div{background:var(--soft);border-radius:14px;padding:8px 12px;font-size:16px;line-height:1.4}
+.gl div.new{outline:3px solid var(--or)}
+.gl dt{font-weight:800;color:var(--or);display:inline}
+.gl dd{display:inline;margin:0}
+.gl .empty{color:var(--muted);background:none;padding:0}
 @media (prefers-reduced-motion:reduce){.me{animation:none}}
 </style>
 </head>
@@ -46,7 +54,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <h1>Квест «Шлях <span>плазмодія</span>»</h1>
 <p class="lead">Ти — малярійний плазмодій. Пройди весь свій життєвий цикл: від комара до людини й назад.</p>
 <div class="grid">
- <div class="panel"><svg viewBox="0 0 600 380" id="map" role="img" aria-label="Карта життєвого циклу малярійного плазмодія"></svg></div>
+ <div class="panel"><svg viewBox="0 0 600 380" id="map" role="img" aria-label="Карта життєвого циклу малярійного плазмодія"></svg><div class="gl"><h3>Словничок квесту</h3><dl id="gl"></dl></div></div>
  <div class="panel" id="q"></div>
 </div>
 </div>
@@ -91,6 +99,20 @@ const S=[
   o:['спорозоїти — у слинні залози комара','мерозоїти — у кров комара','цисти — назовні з фекаліями'],
   h:'Згадай, з якої стадії ти почав(-ла) цей квест.',
   e:'Коло замкнулося: комар знову може заразити людину.'}];
+const G=[
+ {t:'Спорозоїт',d:' — маленька рухлива клітина плазмодія, що утворюється в ооцисті, накопичується в слинних залозах комара і під час укусу потрапляє в кров людини. Саме спорозоїти заражають людину.',k:0},
+ {t:'Шизогонія (множинний поділ)',d:' — нестатеве розмноження: ядро клітини ділиться багато разів, а потім клітина розпадається на багато дочірніх клітин.',k:3},
+ {t:'Мерозоїти',d:' — дочірні клітини, що утворюються під час шизогонії в клітинах печінки та еритроцитах. Виходять у кров і заражають нові еритроцити.',k:3},
+ {t:'Гаметоцити',d:' — попередники статевих клітин (гамет). Утворюються в еритроцитах людини, але розвиваються в гамети лише в організмі комара.',k:6},
+ {t:'Гамети і зигота',d:' — у кишечнику комара з гаметоцитів утворюються гамети; вони зливаються, і утворюється зигота.',k:7},
+ {t:'Ооциста',d:' — зигота, що закріпилася в стінці кишечника комара і вкрилася оболонкою. Усередині неї утворюються тисячі спорозоїтів.',k:7.5},
+ {t:'Проміжний хазяїн',d:' — організм, у тілі якого паразит розмножується нестатево. Для плазмодія — людина.',k:9},
+ {t:'Остаточний хазяїн',d:' — організм, у тілі якого паразит розмножується статево. Для плазмодія — малярійний комар.',k:9}];
+let lvl=0,seen=new Set();
+function gloss(n){lvl=Math.max(lvl,n);const dl=document.getElementById('gl');dl.innerHTML='';const vis=G.filter(g=>g.k<=lvl);
+ if(!vis.length){dl.append(el('div','empty','Нові терміни з\'являтимуться тут, коли вони трапляться в квесті.'));return}
+ vis.forEach(g=>{const d=el('div',seen.has(g.t)?null:'new');d.append(el('dt',null,g.t),el('dd',null,g.d));dl.append(d)});
+ vis.forEach(g=>seen.add(g.t))}
 const map=document.getElementById('map'),q=document.getElementById('q');
 let step=0,mist=0,done=new Set();
 function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||map).append(e);return e}
@@ -111,21 +133,21 @@ function drawMap(cur){map.innerHTML='';
   const t=mk('text',{x:s.x,y:s.y+62},g);t.textContent=s.n});
  if(cur!=null){const s=ST[cur];const outer=mk('g',{transform:`translate(${s.x+34} ${s.y-34})`});const g=mk('g',{class:'me'},outer);
   mk('ellipse',{cx:0,cy:0,rx:14,ry:9,fill:'#fc5e00',stroke:'#fff','stroke-width':3},g);mk('circle',{cx:4,cy:-1,r:3,fill:'#fff'},g)}}
-function ask(){const s=S[step];drawMap(s.at);done.add(s.at);q.innerHTML='';
+function ask(){const s=S[step];drawMap(s.at);done.add(s.at);q.innerHTML='';gloss(step===7?7.5:step);
  q.append(el('p','qn','Крок '+(step+1)+' з '+S.length+' · '+ST[s.at].n),el('h2',null,s.q));
  const box=el('div','opts');let tried=0;const fb=el('div','fb');fb.hidden=true;
  shuffle(s.o.map((t,k)=>[t,k===0])).forEach(([t,right])=>{const b=el('button','opt',t);b.onclick=()=>{
   if(b.classList.contains('no')||box.dataset.done)return;
   if(right){b.classList.add('yes');box.dataset.done=1;fb.hidden=false;fb.innerHTML='';fb.append(el('b',null,'Так! '),document.createTextNode(s.e));
    const nx=el('button','btn',step<S.length-1?'Далі →':'Завершити');nx.onclick=()=>{step++;step<S.length?ask():finish()};fb.append(el('br'),nx);
-   drawMap(s.to);done.add(s.to)}
+   drawMap(s.to);done.add(s.to);gloss(step+1)}
   else{b.classList.add('no');mist++;tried++;fb.hidden=false;fb.innerHTML='';fb.append(el('b',null,'Не зовсім. '),document.createTextNode('Підказка: '+s.h))}};box.append(b)});
  q.append(box,fb)}
-function finish(){drawMap(0);q.innerHTML='';const st=mist===0?3:mist<=3?2:1;
+function finish(){drawMap(0);q.innerHTML='';gloss(9);const st=mist===0?3:mist<=3?2:1;
  q.append(el('div','stars','★'.repeat(st)+'☆'.repeat(3-st)),el('h2',null,'Цикл пройдено! Помилок: '+mist));
  const sum=el('div','sum');sum.append(el('b',null,'Головне для НМТ:'));const ul=el('ul');
  ['Збудник малярії — малярійний плазмодій (одноклітинний еукаріот): уражує клітини печінки та еритроцити.','Людина — проміжний хазяїн: у ній плазмодій розмножується нестатево (шизогонією).','Малярійний комар — остаточний хазяїн і переносник: у ньому плазмодій розмножується статево.','Профілактика: боротьба з комарами-переносниками, сітки, репеленти.'].forEach(t=>ul.append(el('li',null,t)));
- sum.append(ul);q.append(sum);const b=el('button','btn','Пройти ще раз');b.onclick=()=>{step=0;mist=0;done=new Set();ask()};q.append(b)}
+ sum.append(ul);q.append(sum);const b=el('button','btn','Пройти ще раз');b.onclick=()=>{step=0;mist=0;done=new Set();lvl=0;seen=new Set();ask()};q.append(b)}
 ask();
 </script>
 </body>
