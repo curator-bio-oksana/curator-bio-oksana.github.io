@@ -28,7 +28,7 @@ ol{margin:0;padding-left:0;list-style:none;display:grid;grid-template-columns:1f
 ol li{background:var(--soft);border-radius:10px;padding:4px 10px;display:flex;gap:8px;align-items:center}
 ol li i{font-style:normal;font-weight:800;color:#fff;background:var(--or);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:13px;flex:none}
 ol li.off{opacity:.35}
-.wish{display:none;margin-top:12px;background:var(--or);color:#fff;border-radius:18px;padding:14px 16px;font-weight:600}
+.wish{display:none;margin-top:12px;background:var(--or);color:#fff;border-radius:18px;padding:14px 16px;font-weight:800;font-size:clamp(22px,3vw,30px);text-align:center}
 .lit .wish{display:block}
 .bauble{transform-box:fill-box;transform-origin:center top}
 .bauble.pop{animation:pop .5s ease-out}
@@ -59,13 +59,13 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   <p class="meta" id="cnt"></p>
   <ol id="list"></ol>
   <div class="btns" style="margin-top:14px"><button class="btn" id="light">Засвітити ялинку ✨</button><button class="btn ghost" id="reset">Почати спочатку</button></div>
-  <div class="wish">З Різдвом і Новим роком! Нехай на НМТ усе складеться так само гарно, як ці кульки на ялинці.</div>
+  <div class="wish">З Різдвом! ✨</div>
  </div>
 </div>
 </div>
 <script>
 const T=['ядро','прокаріоти','ціанобактерії','коки','археї','гетеротрофи','псевдоподії','циста','кон\'югація','інфузорія','скоротлива вакуоля','осморегуляція','поділ навпіл','форамініфери','вапняк','мутуалізм','трипаносома','лямблія','малярія','шизогонія'];
-const COL=['#fc5e00','#c2410c','#ffb347','#8a1c1c','#e0457b','#f2c14e'];
+const COL=[['#ff9a4d','#fc5e00','#a83a00'],['#ff6b6b','#c62828','#7a1010'],['#ffe08a','#e0a800','#8a6400'],['#ff8fb8','#d6336c','#7a1640'],['#8fd3ff','#2f8fd8','#164d7a'],['#c7a6ff','#7c4dcc','#3f2280']];
 // bauble slots: tier rows inside the tree outline
 const SLOTS=[[300,170],[270,215],[330,215],[240,262],[300,268],[360,262],[215,330],[270,340],[330,340],[385,330],[200,400],[255,412],[310,418],[365,410],[410,398],[175,480],[235,494],[300,500],[365,494],[425,480]];
 const NS='http://www.w3.org/2000/svg',sv=document.getElementById('sv'),root=document.getElementById('root');
@@ -103,12 +103,26 @@ function scene(){sv.innerHTML='';
  const r=mk('g',{transform:'rotate(-12 480 560)'});mk('rect',{x:430,y:536,width:104,height:46,rx:23,fill:'#fff',stroke:'#c2410c','stroke-width':3},r);
  for(let k=0;k<5;k++)mk('path',{d:`M${444+k*20} 538 l14 0 l-12 42 l-14 0 Z`,fill:'#ff6b6b'},r);face(r,482,560,1);
  mk('path',{d:'M534 556 q 20 -4 26 -22',fill:'none',stroke:'#c2410c','stroke-width':3,'stroke-linecap':'round'},r);
+ const defs=mk('defs',{});COL.forEach((c,i)=>{const g=mk('radialGradient',{id:'bg'+i,cx:'35%',cy:'30%',r:'75%'},defs);
+  mk('stop',{offset:'0%','stop-color':c[0]},g);mk('stop',{offset:'55%','stop-color':c[1]},g);mk('stop',{offset:'100%','stop-color':c[2]},g)});
+ const cg=mk('linearGradient',{id:'cap',x1:0,x2:1,y1:0,y2:0},defs);[['0%','#a88420'],['50%','#ffe28a'],['100%','#a88420']].forEach(([o,c])=>mk('stop',{offset:o,'stop-color':c},cg));
  window.BG=mk('g',{})}
 function render(pop){root.classList.toggle('lit',lit);BG.innerHTML='';
  for(let i=0;i<n;i++){const [x,y]=SLOTS[i];const g=mk('g',{class:'bauble'+(pop&&i===n-1?' pop':'')},BG);
-  mk('line',{x1:x,y1:y-26,x2:x,y2:y-16,stroke:'#1f5f1f','stroke-width':2},g);mk('rect',{x:x-6,y:y-20,width:12,height:7,rx:2,fill:'#c9a227'},g);
-  mk('circle',{cx:x,cy:y,r:18,fill:COL[i%COL.length],stroke:'#fff','stroke-width':2.5},g);mk('circle',{cx:x-6,cy:y-6,r:4,fill:'#fff',opacity:.6},g);
-  const t=mk('text',{x,y:y+5,'text-anchor':'middle','font-size':14,'font-weight':800,fill:'#fff','font-family':'Golos Text, sans-serif'},g);t.textContent=i+1;
+  const R=21,ci=i%COL.length,id='cl'+i;
+  mk('path',{d:`M${x} ${y-36} q -6 -6 0 -12`,fill:'none',stroke:'#c9a227','stroke-width':2},g);
+  mk('circle',{cx:x,cy:y-33,r:3.5,fill:'none',stroke:'#c9a227','stroke-width':2},g);
+  const cp=mk('clipPath',{id},g);mk('circle',{cx:x,cy:y,r:R},cp);
+  mk('circle',{cx:x,cy:y,r:R,fill:`url(#bg${ci})`},g);
+  const dec=mk('g',{'clip-path':`url(#${id})`},g),k=i%3;
+  if(k===0){mk('rect',{x:x-R,y:y-6,width:2*R,height:12,fill:'#fff',opacity:.85},dec);for(let d=-16;d<=16;d+=8)mk('circle',{cx:x+d,cy:y,r:2.2,fill:COL[ci][1]},dec)}
+  else if(k===1){mk('path',{d:`M${x-R} ${y-4} l7 7 l7 -7 l7 7 l7 -7 l7 7 l7 -7`,fill:'none',stroke:'#fff','stroke-width':3,'stroke-linejoin':'round'},dec);mk('path',{d:`M${x-R} ${y+9} h${2*R}`,stroke:'#fff','stroke-width':2,opacity:.8},dec);mk('path',{d:`M${x-R} ${y-12} h${2*R}`,stroke:'#fff','stroke-width':2,opacity:.8},dec)}
+  else{for(let a=0;a<6;a++){const an=a*Math.PI/3;mk('line',{x1:x,y1:y,x2:x+10*Math.cos(an),y2:y+10*Math.sin(an),stroke:'#fff','stroke-width':2.2,'stroke-linecap':'round'},dec)}mk('circle',{cx:x-12,cy:y+11,r:1.8,fill:'#fff'},dec);mk('circle',{cx:x+13,cy:y-10,r:1.6,fill:'#fff'},dec)}
+  mk('ellipse',{cx:x-7,cy:y-9,rx:6,ry:4,fill:'#fff',opacity:.55,transform:`rotate(-30 ${x-7} ${y-9})`},g);
+  mk('circle',{cx:x,cy:y,r:R,fill:'none',stroke:COL[ci][2],'stroke-width':1.5,opacity:.6},g);
+  mk('rect',{x:x-7,y:y-R-6,width:14,height:9,rx:2.5,fill:'url(#cap)',stroke:'#8a6a10','stroke-width':1},g);
+  mk('circle',{cx:x+R-4,cy:y+R-4,r:9,fill:'#fff',stroke:COL[ci][2],'stroke-width':1.5},g);
+  const t=mk('text',{x:x+R-4,y:y+R,'text-anchor':'middle','font-size':11,'font-weight':800,fill:'#4a0c0d','font-family':'Golos Text, sans-serif'},g);t.textContent=i+1;
   const ti=mk('title',{},g);ti.textContent=T[i]}
  const L=document.getElementById('list');L.innerHTML='';T.forEach((t,i)=>{const li=document.createElement('li');if(i>=n)li.className='off';const b=document.createElement('i');b.textContent=i+1;li.append(b,document.createTextNode(i<n?t:'…'));L.append(li)});
  document.getElementById('cnt').textContent='На ялинці: '+n+' з '+T.length;
