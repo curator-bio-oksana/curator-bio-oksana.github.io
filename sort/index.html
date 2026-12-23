@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Прокаріот чи еукаріот?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3e3,#1f0a08);--ink:light-dark(#4a0c0d,#ffe9d6);--or:#fc5e00;--peach:light-dark(#ffd9b8,#6a2512);--soft:light-dark(#fff1e4,#3a1410);--card:light-dark(#ffffff,#2b0f0c);--muted:light-dark(#8a5a4a,#d9b39c);--ok:light-dark(#2f7d32,#8fd18f);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,36px) max(16px,4vw)}
+h1{font-weight:800;font-size:clamp(28px,4.5vw,44px);line-height:1.1;margin:0 0 8px}h1 span{color:var(--or)}
+.lead{margin:0 0 16px;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-weight:600}
+.bar{flex:1 1 200px;height:10px;background:var(--card);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or);transition:width .3s}
+.stage{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px;align-items:stretch}
+@media (max-width:720px){.stage{grid-template-columns:1fr 1fr}.cardbox{grid-column:1/-1;order:-1}}
+.basket{font:inherit;color:var(--ink);background:var(--card);border:3px dashed var(--peach);border-radius:24px;padding:16px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:200px}
+.basket:hover{border-color:var(--or)}
+.basket b{font-size:clamp(20px,2.6vw,26px)}
+.basket small{color:var(--muted);font-size:14px;text-align:center;line-height:1.3}
+.basket .n{font-weight:800;font-size:15px;background:var(--soft);border-radius:99px;padding:2px 12px}
+.basket svg{width:70px;height:70px}
+.cardbox{background:var(--or);color:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:200px}
+.cardbox .k{font-size:14px;opacity:.85;margin-bottom:6px}
+.cardbox .t{font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.fb{margin-top:14px;border-radius:18px;padding:14px 16px;background:var(--card);min-height:3.4em}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.btn{font:inherit;font-weight:800;border:0;border-radius:99px;background:var(--or);color:#fff;padding:12px 26px;cursor:pointer;margin-top:12px}
+.end{background:var(--card);border-radius:24px;padding:clamp(16px,3vw,30px)}
+.stars{font-size:40px;color:var(--or);letter-spacing:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+@media (max-width:600px){.cols{grid-template-columns:1fr}}
+.cols div{background:var(--soft);border-radius:16px;padding:10px 14px}
+.cols ul{margin:4px 0 0;padding-left:20px;font-size:16px}
+.miss{color:var(--bad)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Прокаріот чи <span>еукаріот?</span></h1>
+<p class="lead">Організм або ознака — у який кошик? Голосуйте в чаті, а потім натисніть кошик.</p>
+<div id="app"></div>
+</div>
+<script>
+const P='p',E='e';
+const C=[
+ ['кишкова паличка',P,'Бактерія — прокаріот: немає ядра, ДНК кільцева.'],
+ ['носток',P,'Ціанобактерія. Фотосинтезує, але хлоропластів і ядра не має — це прокаріот.'],
+ ['археї-метаногени',P,'Археї — теж прокаріоти, хоча за багатьма ознаками відрізняються від бактерій.'],
+ ['стрептокок',P,'Кок-бактерія, клітини утворюють ланцюжки. Прокаріот.'],
+ ['амеба протей',E,'Одноклітинний еукаріот: має ядро, травні й скоротливу вакуолі.'],
+ ['інфузорія-туфелька',E,'Еукаріот із двома ядрами — макро- і мікронуклеусом.'],
+ ['евглена зелена',E,'Еукаріот: має ядро і хлоропласти, на світлі фотосинтезує.'],
+ ['дріжджі',E,'Одноклітинний гриб — еукаріот.'],
+ ['малярійний плазмодій',E,'Паразитичний одноклітинний еукаріот (споровик).'],
+ ['нуклеоїд замість ядра',P,'Нуклеоїд — ділянка цитоплазми з кільцевою ДНК без оболонки. Ознака прокаріотів.'],
+ ['ядро з ядерною оболонкою',E,'Оформлене ядро — головна ознака еукаріотів.'],
+ ['мітохондрії',E,'Двомембранні органели є лише в еукаріотів. У прокаріотів дихання відбувається на мембрані клітини.'],
+ ['рибосоми 70S',P,'Дрібніші 70S-рибосоми — у прокаріотів (а також у мітохондріях і хлоропластах).'],
+ ['рибосоми 80S',E,'Великі 80S-рибосоми в цитоплазмі — ознака еукаріотів.'],
+ ['клітинна стінка з муреїну',P,'Муреїн (пептидоглікан) — у клітинній стінці бактерій. У грибів — хітин, у рослин — целюлоза.'],
+ ['поділ мітозом',E,'Мітоз властивий еукаріотам. Прокаріоти діляться простим (бінарним) поділом.']];
+const app=document.getElementById('app');
+let deck,i,score,miss,placed;
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+const NS='http://www.w3.org/2000/svg';
+function icon(kind){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 70 70');s.setAttribute('aria-hidden','true');
+ const a=(t,o)=>{const e=document.createElementNS(NS,t);for(const x in o)e.setAttribute(x,o[x]);s.append(e)};
+ if(kind===P){a('rect',{x:8,y:20,width:54,height:30,rx:15,fill:'#ffd9b8',stroke:'#4a0c0d','stroke-width':3});a('path',{d:'M22 35 q6 -8 12 0 t12 0',fill:'none',stroke:'#fc5e00','stroke-width':3})}
+ else{a('ellipse',{cx:35,cy:35,rx:30,ry:26,fill:'#ffd9b8',stroke:'#4a0c0d','stroke-width':3});a('circle',{cx:35,cy:35,r:11,fill:'#fc5e00',stroke:'#4a0c0d','stroke-width':2.5});a('ellipse',{cx:16,cy:28,rx:6,ry:3.5,fill:'#c2410c'});a('ellipse',{cx:52,cy:44,rx:6,ry:3.5,fill:'#c2410c'})}
+ return s}
+function start(){deck=shuffle(C);i=0;score=0;miss=[];placed={p:[],e:[]};show()}
+function show(fbData){app.innerHTML='';
+ const top=el('div','top');const bar=el('div','bar');const bi=el('i');bi.style.width=(i/deck.length*100)+'%';bar.append(bi);
+ top.append(el('span',null,'Картка '+Math.min(i+1,deck.length)+' з '+deck.length),bar,el('span',null,'Правильно: '+score));app.append(top);
+ const st=el('div','stage');
+ const mk=(kind,name,sub)=>{const b=el('button','basket');b.append(icon(kind),el('b',null,name),el('small',null,sub),el('span','n','у кошику: '+placed[kind].length));b.onclick=()=>pick(kind);return b};
+ const cb=el('div','cardbox');cb.append(el('div','k','Куди віднести?'),el('div','t',deck[i][0]));
+ st.append(mk(P,'Прокаріоти','бактерії та археї'),cb,mk(E,'Еукаріоти','мають оформлене ядро'));app.append(st);
+ const fb=el('div','fb'+(fbData?(fbData.ok?' ok':' bad'):''));
+ if(fbData){fb.append(el('b',null,'«'+fbData.c[0]+'» — '+(fbData.ok?'так! ':'ні, це '+(fbData.c[1]===P?'прокаріоти. ':'еукаріоти. '))),document.createTextNode(fbData.c[2]))}
+ else fb.textContent='Порада: спершу нехай група проголосує в чаті «П» або «Е».';
+ app.append(fb)}
+function pick(kind){const c=deck[i];const ok=c[1]===kind;if(ok)score++;else miss.push(c);placed[c[1]].push(c[0]);i++;
+ if(i<deck.length)show({ok,c});else end({ok,c})}
+function end(last){app.innerHTML='';const box=el('div','end');
+ const fb=el('div','fb'+(last.ok?' ok':' bad'));fb.append(el('b',null,'«'+last.c[0]+'» — '+(last.ok?'так! ':'ні, це '+(last.c[1]===P?'прокаріоти. ':'еукаріоти. '))),document.createTextNode(last.c[2]));
+ const n=deck.length;const st=score>=n-1?3:score>=n-4?2:1;
+ box.append(fb,el('div','stars','★'.repeat(st)+'☆'.repeat(3-st)),el('h2',null,'Правильно: '+score+' з '+n));
+ const cols=el('div','cols');
+ [[P,'Прокаріоти'],[E,'Еукаріоти']].forEach(([k,t])=>{const d=el('div');d.append(el('b',null,t));const ul=el('ul');C.filter(c=>c[1]===k).forEach(c=>{const li=el('li',miss.includes(c)?'miss':null,c[0]+(miss.includes(c)?' — була помилка':''));ul.append(li)});d.append(ul);cols.append(d)});
+ box.append(cols);const b=el('button','btn','Зіграти ще раз');b.onclick=start;box.append(b);app.append(box)}
+start();
+</script>
+</body>
+</html>
