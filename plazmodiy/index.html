@@ -78,7 +78,7 @@ const S=[
  {at:3,to:3,q:'Еритроцити одночасно руйнуються, у кров виходять нові мерозоїти й отруйні продукти обміну. Що відчуває людина?',
   o:['напад лихоманки: озноб, а потім жар','висип на шкірі','сильний кашель'],
   h:'Малярію ще називають «болотною лихоманкою».',
-  e:'Напади повторюються кожні 48 або 72 год — у ритмі розмноження плазмодія в еритроцитах.'},
+  e:'Напади лихоманки повторюються періодично — щоразу, коли з еритроцитів виходить нове покоління мерозоїтів.'},
  {at:3,to:3,q:'Частина плазмодіїв в еритроцитах змінюється. На що вони перетворюються?',
   o:['на гаметоцити — попередників гамет','на спорозоїти','на цисти'],
   h:'Далі має відбутися статевий процес — для нього потрібні попередники статевих клітин.',
@@ -106,7 +106,7 @@ function iconFor(i,g,x,y){
 function drawMap(cur){map.innerHTML='';
  const d=ST.map((s,i)=>(i?'L':'M')+s.x+' '+s.y).join(' ')+' Z';mk('path',{d,class:'path'});
  mk('text',{x:300,y:190,'text-anchor':'middle','font-size':14,fill:'currentColor',style:'fill:var(--muted);font-family:Golos Text,sans-serif'}).textContent='людина — проміжний хазяїн';
- mk('text',{x:300,y:210,'text-anchor':'middle','font-size':14,style:'fill:var(--muted);font-family:Golos Text,sans-serif'}).textContent='комар — основний хазяїн';
+ mk('text',{x:300,y:210,'text-anchor':'middle','font-size':14,style:'fill:var(--muted);font-family:Golos Text,sans-serif'}).textContent='комар — остаточний хазяїн';
  ST.forEach((s,i)=>{const g=mk('g',{class:'st'+(i===cur?' on':'')+(done.has(i)&&i!==cur?' done':'')});mk('circle',{cx:s.x,cy:s.y,r:42,class:'ring'},g);iconFor(i,g,s.x,s.y);
   const t=mk('text',{x:s.x,y:s.y+62},g);t.textContent=s.n});
  if(cur!=null){const s=ST[cur];const outer=mk('g',{transform:`translate(${s.x+34} ${s.y-34})`});const g=mk('g',{class:'me'},outer);
@@ -124,7 +124,7 @@ function ask(){const s=S[step];drawMap(s.at);done.add(s.at);q.innerHTML='';
 function finish(){drawMap(0);q.innerHTML='';const st=mist===0?3:mist<=3?2:1;
  q.append(el('div','stars','★'.repeat(st)+'☆'.repeat(3-st)),el('h2',null,'Цикл пройдено! Помилок: '+mist));
  const sum=el('div','sum');sum.append(el('b',null,'Головне для НМТ:'));const ul=el('ul');
- ['Збудник малярії — малярійний плазмодій (одноклітинний еукаріот, споровик).','Людина — проміжний хазяїн: нестатеве розмноження в клітинах печінки та еритроцитах.','Самка малярійного комара (Anopheles) — основний хазяїн і переносник: у ній відбувається статевий процес.','Напади лихоманки збігаються з виходом мерозоїтів з еритроцитів.'].forEach(t=>ul.append(el('li',null,t)));
+ ['Збудник малярії — малярійний плазмодій (одноклітинний еукаріот): уражує клітини печінки та еритроцити.','Людина — проміжний хазяїн: у ній плазмодій розмножується нестатево (шизогонією).','Малярійний комар — остаточний хазяїн і переносник: у ньому плазмодій розмножується статево.','Профілактика: боротьба з комарами-переносниками, сітки, репеленти.'].forEach(t=>ul.append(el('li',null,t)));
  sum.append(ul);q.append(sum);const b=el('button','btn','Пройти ще раз');b.onclick=()=>{step=0;mist=0;done=new Set();ask()};q.append(b)}
 ask();
 </script>
