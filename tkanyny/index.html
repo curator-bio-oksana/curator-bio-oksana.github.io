@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тканини тварин: тренажер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Golos+Text:wght@400;500;600;700&family=Onest:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--o1:#ff5a0f;--o2:#ff7a1a;--ink:#111;--muted:#5b5560;--soft:#f4f2f7;--peach:#fff3e8;--ok:#2E9E4F;--okbg:#E3F6E5;--bad:#D9462B;--badbg:#FDE7E2;--line:#e7e2ec}
+*{box-sizing:border-box;min-width:0}
+html{background:#ff7a1a}
+body{margin:0;min-height:100vh;font-family:'Golos Text',Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--o1),var(--o2)) fixed;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:20px 14px 30px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff}
+.top svg{height:28px;width:auto}
+.pill{background:#fff;color:var(--o1);border-radius:40px;padding:6px 14px;font-weight:900;font-size:15px;font-family:'Onest',sans-serif}
+h1{font-family:'Oswald',sans-serif;color:#fff;text-transform:uppercase;text-align:center;margin:0;font-size:clamp(36px,9.5vw,56px);line-height:1}
+.prog{height:10px;background:rgba(255,255,255,.4);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .3s}
+.card{background:#fff;border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 30px rgba(80,20,0,.18)}
+.pic{border:3px solid #6B4226;border-radius:18px;overflow:hidden;background:#fff}.pic svg{display:block;width:100%;height:auto}
+.q{font-family:'Onest';font-weight:800;font-size:clamp(19px,4.8vw,23px);line-height:1.3}
+.opts{display:grid;grid-template-columns:1fr;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--soft);border:3px solid transparent;border-radius:16px;padding:10px 12px;font-family:'Golos Text';font-weight:600;font-size:17px;color:var(--ink);cursor:pointer;min-height:54px}
+.opt .let{flex:0 0 34px;height:34px;border-radius:10px;background:linear-gradient(180deg,var(--o1),var(--o2));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Onest';font-weight:900;box-shadow:0 3px 0 #b8330a}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid #5B2A92;outline-offset:2px}
+.msg{border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.45}
+.msg.ok{background:var(--okbg)}.msg.bad{background:var(--badbg)}
+.msg b{font-family:'Onest';font-weight:800}
+.btn{font-family:'Onest',sans-serif;font-weight:800;font-size:18px;border:0;cursor:pointer;color:#fff;border-radius:16px;padding:14px 22px;background:linear-gradient(180deg,var(--o1),var(--o2));box-shadow:0 4px 0 #b8330a;min-height:52px}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:none}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hint{font-size:16px;line-height:1.45;color:var(--muted);background:var(--peach);border-left:6px solid var(--o1);border-radius:0 12px 12px 0;padding:10px 14px}.hint b{color:var(--ink)}
+.c{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.big{font-family:'Oswald';font-size:64px;color:var(--o1);line-height:1}
+.list{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left}
+.list div{background:var(--soft);border-radius:12px;padding:9px 12px;font-size:15px;line-height:1.4}.list b{color:var(--o1)}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.chips div{border:2px solid #6B4226;border-radius:12px;overflow:hidden;background:#fff}.chips svg{display:block;width:100%;height:auto}
+@media (min-width:560px){.opts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><svg  aria-label="znohub" viewBox="0 0 155 34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.5057 32.7635H0L9.85114 15.252H0V9.27574H19.5057L9.65455 26.7872H19.5057V32.7635Z" fill="currentColor"/><path d="M28.7889 32.7635H22.8258V9.23179H24.2674L26.2333 11.5169C27.1944 10.638 28.2792 9.96418 29.4879 9.49545C30.7111 9.01207 31.9852 8.77039 33.3104 8.77039C34.7374 8.77039 36.0844 9.04869 37.3513 9.60531C38.6182 10.1473 39.7249 10.9016 40.6714 11.8684C41.618 12.8205 42.3606 13.9411 42.8994 15.2301C43.4528 16.5044 43.7294 17.8667 43.7294 19.3168V32.7635H37.7663V19.3168C37.7663 18.7016 37.6498 18.123 37.4168 17.5811C37.1839 17.0244 36.8635 16.5411 36.4558 16.1309C36.048 15.7208 35.5748 15.3985 35.036 15.1642C34.4972 14.9298 33.922 14.8126 33.3104 14.8126C32.6842 14.8126 32.0945 14.9298 31.5411 15.1642C30.9878 15.3985 30.5072 15.7208 30.0995 16.1309C29.6917 16.5411 29.3714 17.0244 29.1384 17.5811C28.9054 18.123 28.7889 18.7016 28.7889 19.3168V32.7635Z" fill="currentColor"/><path d="M76.7802 32.7147H70.8203V0H76.7802V10.3367C77.4934 9.79767 78.2284 9.41887 78.9852 9.20034C79.742 8.96723 80.5134 8.85068 81.2993 8.85068C82.7401 8.85068 84.0937 9.12749 85.3599 9.68112C86.6261 10.2202 87.7249 10.9705 88.6564 11.932C89.6024 12.879 90.3447 13.9935 90.8832 15.2756C91.4362 16.5431 91.7127 17.898 91.7127 19.3404V32.7147H85.7092V19.3404H85.7528C85.7528 18.7285 85.6364 18.153 85.4035 17.6139C85.1707 17.0603 84.8505 16.5795 84.443 16.1716C84.0354 15.7637 83.5624 15.4432 83.0239 15.2101C82.4854 14.977 81.9105 14.8604 81.2993 14.8604C80.6734 14.8604 80.084 14.977 79.5309 15.2101C78.9779 15.4432 78.4976 15.7637 78.0901 16.1716C77.6826 16.5795 77.3624 17.0603 77.1295 17.6139C76.8967 18.153 76.7802 18.7285 76.7802 19.3404V32.7147Z" fill="currentColor"/><path d="M112.976 29.983C112.496 30.4201 111.979 30.8353 111.426 31.2287C110.888 31.6075 110.32 31.9426 109.723 32.234C109.127 32.5108 108.508 32.7293 107.868 32.8896C107.242 33.0644 106.602 33.1518 105.947 33.1518C104.506 33.1518 103.152 32.8969 101.886 32.3869C100.62 31.877 99.5065 31.1559 98.5459 30.2234C97.5999 29.2765 96.8503 28.1328 96.2973 26.7924C95.7588 25.4375 95.4895 23.9223 95.4895 22.2469V9.30961H101.428V22.2469C101.428 23.0336 101.544 23.7402 101.777 24.3667C102.024 24.9786 102.352 25.4958 102.759 25.9183C103.167 26.3408 103.64 26.6613 104.178 26.8798C104.731 27.0984 105.321 27.2076 105.947 27.2076C106.558 27.2076 107.133 27.0692 107.671 26.7924C108.224 26.5011 108.705 26.1223 109.112 25.656C109.52 25.1898 109.84 24.6654 110.073 24.0826C110.306 23.4853 110.422 22.8734 110.422 22.2469V9.30961H116.382V32.7147H114.941L112.976 29.983Z" fill="currentColor"/><path d="M144.348 20.8046C144.348 22.6403 144.035 24.3157 143.409 25.8309C142.783 27.3461 141.932 28.65 140.855 29.7427C139.778 30.8208 138.511 31.6585 137.056 32.2558C135.615 32.8531 134.065 33.1518 132.406 33.1518C130.761 33.1518 129.211 32.8459 127.756 32.234C126.315 31.6221 125.049 30.7698 123.957 29.6771C122.88 28.5844 122.029 27.2878 121.403 25.7872C120.777 24.272 120.464 22.6111 120.464 20.8046V0H126.446V10.9268C126.766 10.5188 127.152 10.1546 127.603 9.83409C128.069 9.51357 128.564 9.25133 129.088 9.04736C129.626 8.8434 130.179 8.69042 130.747 8.58844C131.314 8.47189 131.868 8.41361 132.406 8.41361C134.065 8.41361 135.615 8.72684 137.056 9.35331C138.511 9.96521 139.778 10.8248 140.855 11.932C141.932 13.0393 142.783 14.3505 143.409 15.8657C144.035 17.3663 144.348 19.0126 144.348 20.8046ZM138.344 20.8046C138.344 19.9013 138.184 19.0636 137.864 18.2914C137.558 17.5047 137.136 16.8272 136.598 16.259C136.059 15.6908 135.426 15.2465 134.698 14.926C133.985 14.6054 133.221 14.4452 132.406 14.4452C131.591 14.4452 130.82 14.6273 130.092 14.9915C129.379 15.3412 128.753 15.8147 128.214 16.412C127.676 16.9948 127.254 17.6722 126.948 18.4444C126.643 19.202 126.49 19.9887 126.49 20.8046C126.49 21.7078 126.643 22.5456 126.948 23.3177C127.254 24.0899 127.676 24.7601 128.214 25.3282C128.753 25.8964 129.379 26.3481 130.092 26.6832C130.82 27.0037 131.591 27.1639 132.406 27.1639C133.221 27.1639 133.985 27.0037 134.698 26.6832C135.426 26.3481 136.059 25.8964 136.598 25.3282C137.136 24.7601 137.558 24.0899 137.864 23.3177C138.184 22.5456 138.344 21.7078 138.344 20.8046Z" fill="currentColor"/><path d="M57.338 32.1192C63.6429 32.1192 68.7541 27.0078 68.7541 20.7031C68.7541 14.3983 63.6429 9.28699 57.338 9.28699C51.033 9.28699 45.9219 14.3983 45.9219 20.7031C45.9219 27.0078 51.033 32.1192 57.338 32.1192ZM56.9054 14.5205C56.2321 13.9369 55.2133 14.0096 54.6298 14.6829C54.0464 15.3561 54.1192 16.375 54.7925 16.9586L58.91 20.5271L54.7368 24.4979C54.0914 25.1121 54.0661 26.1334 54.6803 26.7785C55.2944 27.4242 56.3156 27.4494 56.961 26.8353L62.2228 21.8281C63.0186 21.071 62.9889 19.7928 62.1587 19.073L56.9054 14.5205Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path d="M154.666 28.6362C154.666 30.9159 152.847 32.764 150.602 32.764C148.358 32.764 146.539 30.9159 146.539 28.6362C146.539 26.3564 148.358 24.5083 150.602 24.5083C152.847 24.5083 154.666 26.3564 154.666 28.6362Z" fill="currentColor"/></svg><div class="pill" id="pill">Старт</div></div>
+<h1>Тканини тварин</h1>
+<div class="prog" id="pw" hidden><i id="pr"></i></div>
+<main class="card" id="app" aria-live="polite"></main>
+</div>
+<script src="tk.js"></script>
+<script>
+const Q=[{"i":"ep_flat","q":"Який це вид тканини?","a":"Одношаровий плоский епітелій","o":["Одношаровий плоский епітелій","Одношаровий кубічний епітелій","Одношаровий циліндричний епітелій","Багатошаровий плоский епітелій"],"w":"Один шар пласких клітин, що щільно прилягають одна до одної."},{"i":"ep_cub","q":"Який це вид тканини?","a":"Одношаровий кубічний епітелій","o":["Одношаровий плоский епітелій","Одношаровий кубічний епітелій","Одношаровий циліндричний епітелій","Багатошаровий плоский епітелій"],"w":"Один шар клітин, висота яких дорівнює ширині, — як кубики."},{"i":"ep_cyl","q":"Який це вид тканини?","a":"Одношаровий циліндричний епітелій","o":["Одношаровий плоский епітелій","Одношаровий кубічний епітелій","Одношаровий циліндричний епітелій","Багатошаровий плоский епітелій"],"w":"Один шар високих клітин-«стовпчиків»."},{"i":"ep_multi","q":"Який це вид тканини?","a":"Багатошаровий плоский епітелій","o":["Одношаровий плоский епітелій","Одношаровий кубічний епітелій","Одношаровий циліндричний епітелій","Багатошаровий плоский епітелій"],"w":"Багато шарів клітин; верхні стають плоскими."},{"i":"mus_skel","q":"Яка це м’язова тканина?","a":"Посмугована скелетна","o":["Посмугована скелетна","Гладка","Посмугована серцева"],"w":"Довгі волокна з поперечними смугами й багатьма ядрами. Утворює скелетні м’язи."},{"i":"mus_smooth","q":"Яка це м’язова тканина?","a":"Гладка","o":["Посмугована скелетна","Гладка","Посмугована серцева"],"w":"Веретеноподібні клітини з одним ядром, без смуг. Утворює м’язи внутрішніх органів, не втомлюється."},{"i":"mus_card","q":"Яка це м’язова тканина?","a":"Посмугована серцева","o":["Посмугована скелетна","Гладка","Посмугована серцева"],"w":"Посмуговані волокна з’єднані між собою й розгалужуються. Утворює міокард серця."},{"i":"nerv","q":"Яка це тканина?","a":"Нервова","o":["Епітеліальна","Сполучна","М’язова","Нервова"],"w":"Нейрон з короткими відростками й довгим відростком, поруч — клітини нейроглії."},{"i":"bone","q":"Яка це тканина?","a":"Кісткова","o":["Кісткова","Хрящова","Жирова","Кров"],"w":"Кісткові клітини (остеоцити) розташовані кільцями навколо каналів у твердій міжклітинній речовині."},{"i":"cart","q":"Яка це тканина?","a":"Хрящова","o":["Кісткова","Хрящова","Жирова","Кров"],"w":"Клітини-хондроцити лежать групками в щільній пружній міжклітинній речовині."},{"i":"fat","q":"Яка це тканина?","a":"Жирова","o":["Кісткова","Хрящова","Жирова","Кров"],"w":"Великі округлі клітини-адипоцити заповнені жиром; ядро відтиснуте до краю."},{"i":"blood","q":"Яка це тканина?","a":"Кров","o":["Кісткова","Хрящова","Жирова","Кров"],"w":"Клітини плавають у рідкій міжклітинній речовині (плазмі). Кров — сполучна тканина."},{"q":"Клітини щільно прилягають одна до одної, міжклітинної речовини мало. Що це за тканина?","a":"Епітеліальна","o":["Епітеліальна","Сполучна","М’язова","Нервова"],"w":"Це головні ознаки епітелію."},{"q":"Багато міжклітинної речовини, створює внутрішнє середовище організму. Що це за тканина?","a":"Сполучна","o":["Епітеліальна","Сполучна","М’язова","Нервова"],"w":"Сполучні тканини мають багато міжклітинної речовини й утворюють внутрішнє середовище."},{"q":"У клітинах є міофібрили з білками актином і міозином. Що це за тканина?","a":"М’язова","o":["Епітеліальна","Сполучна","М’язова","Нервова"],"w":"Актин і міозин — скоротливі білки м’язової тканини."},{"q":"Тканині властиві збудливість і провідність. Що це за тканина?","a":"Нервова","o":["Епітеліальна","Сполучна","М’язова","Нервова"],"w":"Нервова тканина збуджується й проводить імпульси."},{"q":"Тканині властиві збудливість і скоротливість. Що це за тканина?","a":"М’язова","o":["Епітеліальна","Сполучна","М’язова","Нервова"],"w":"Скоротливість — ознака саме м’язової тканини."},{"q":"До складу тканини входять нейрони й нейроглія. Що це за тканина?","a":"Нервова","o":["Епітеліальна","Сполучна","М’язова","Нервова"],"w":"Нейроглія — клітини, що «піклуються» про нейрони."},{"q":"До якої групи тканин належать кров і лімфа?","a":"Сполучна","o":["Епітеліальна","Сполучна","М’язова","Нервова"],"w":"Кров і лімфа — сполучні тканини з рідкою міжклітинною речовиною."},{"q":"Хондроцити — це клітини якої тканини?","a":"Хрящова","o":["Кісткова","Хрящова","Жирова","Нервова"],"w":"Хондро- — хрящ."},{"q":"Остеоцити — це клітини якої тканини?","a":"Кісткова","o":["Кісткова","Хрящова","Жирова","М’язова"],"w":"Остео- — кістка."},{"q":"Адипоцити — це клітини якої тканини?","a":"Жирова","o":["Кісткова","Хрящова","Жирова","Епітеліальна"],"w":"Адипоцити запасають жир."},{"q":"Фібробласти утворюють зв’язки й сухожилля. До якої тканини вони належать?","a":"Власне сполучна","o":["Власне сполучна","Епітеліальна","М’язова","Нервова"],"w":"Фібробласти — клітини власне сполучних тканин."},{"q":"Яка м’язова тканина утворює м’язи внутрішніх органів і не втомлюється?","a":"Гладка","o":["Посмугована скелетна","Гладка","Посмугована серцева"],"w":"Гладка мускулатура — у стінках внутрішніх органів."},{"q":"Яка м’язова тканина утворює міокард?","a":"Посмугована серцева","o":["Посмугована скелетна","Гладка","Посмугована серцева"],"w":"Міокард — серцевий м’яз."},{"q":"Яка м’язова тканина утворює скелетні м’язи?","a":"Посмугована скелетна","o":["Посмугована скелетна","Гладка","Посмугована серцева"],"w":"Скелетні м’язи рухають тіло."}].map(q=>q.i?Object.assign(q,{i:window.TK[q.i]}):q);
+(function(){
+const N=12, app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let R=[],i=0,score=0,miss=[],done=false;
+function intro(){
+  document.getElementById("pw").hidden=true; document.getElementById("pill").textContent="Старт";
+  app.innerHTML=`<div class="c"><div class="q">Впізнай тканину за малюнком і за ознаками</div>
+  <div class="chips">${Q.filter(q=>q.i).slice(0,8).map(q=>`<div>${q.i}</div>`).join("")}</div>
+  <div class="hint" style="text-align:left"><b>${N} питань, 2–3 хвилини.</b> Половина — малюнки під мікроскопом, половина — ознаки з конспекту.</div>
+  <button class="btn" id="go">Почати →</button></div>`;
+  document.getElementById("go").onclick=start;
+}
+function start(){
+  const pics=sh(Q.filter(q=>q.i)).slice(0,6), txt=sh(Q.filter(q=>!q.i)).slice(0,6);
+  R=sh([...pics,...txt]); i=0; score=0; miss=[]; document.getElementById("pw").hidden=false; ask();
+}
+function ask(){
+  done=false; const q=R[i]; q._o=sh(q.o);
+  document.getElementById("pill").textContent=`${i+1} / ${R.length}`; document.getElementById("pr").style.width=(i/R.length*100)+"%";
+  app.innerHTML=`${q.i?`<div class="pic">${q.i}</div>`:""}<div class="q">${esc(q.q)}</div>
+  <div class="opts">${q._o.map((t,k)=>`<button class="opt" data-k="${k}"><span class="let">${"АБВГ"[k]}</span><span>${esc(t)}</span></button>`).join("")}</div><div id="res"></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+}
+function pick(k){
+  if(done)return; done=true; const q=R[i], ok=q._o[k]===q.a; if(ok)score++; else miss.push(q);
+  app.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true; if(q._o[j]===q.a)b.classList.add("ok"); else if(j===k)b.classList.add("bad");});
+  document.getElementById("res").innerHTML=`<div class="msg ${ok?"ok":"bad"}"><b>${ok?"Правильно!":"Правильна відповідь: "+esc(q.a)+"."}</b> ${esc(q.w)}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="nx">${i===R.length-1?"Результат":"Далі →"}</button></div>`;
+  const nx=document.getElementById("nx"); nx.focus({preventScroll:true});
+  nx.onclick=()=>{i++; if(i<R.length)ask(); else end(); window.scrollTo({top:0,behavior:"smooth"});};
+}
+function end(){
+  document.getElementById("pr").style.width="100%"; document.getElementById("pill").textContent="Результат";
+  const t=R.length, m=score===t?"Ідеально! Тканини ти знаєш 💪":score>=t*0.7?"Чудово! Повтори лише кілька моментів.":"Переглянь помилки й спробуй ще раз.";
+  app.innerHTML=`<div class="c"><div class="q">Тренування завершено!</div><div class="big">${score} / ${t}</div><p style="margin:0;font-size:17px">${m}</p>
+  ${miss.length?`<div class="list">${miss.map(q=>`<div><b>${esc(q.a)}:</b> ${esc(q.w)}</div>`).join("")}</div>`:""}
+  <div class="row"><button class="btn" id="again">Ще раунд</button></div></div>`;
+  document.getElementById("again").onclick=start;
+}
+intro();
+})();
+</script>
+</body>
+</html>
