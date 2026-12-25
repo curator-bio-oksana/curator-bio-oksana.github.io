@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ворожіння на 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3e3,#1f0a08);--ink:light-dark(#4a0c0d,#ffe9d6);--or:#fc5e00;--peach:light-dark(#ffd9b8,#6a2512);--soft:light-dark(#fff1e4,#3a1410);--card:light-dark(#ffffff,#2b0f0c);--muted:light-dark(#8a5a4a,#d9b39c);--ok:light-dark(#2f7d32,#8fd18f);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,36px) max(16px,4vw)}
+h1{font-weight:800;font-size:clamp(28px,4.5vw,44px);line-height:1.1;margin:0 0 8px}h1 span{color:var(--or)}
+.lead{margin:0 0 16px;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-weight:600}
+.bar{flex:1 1 200px;height:10px;background:var(--card);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or);transition:width .3s}
+.stage{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px;align-items:stretch}
+@media (max-width:720px){.stage{grid-template-columns:1fr 1fr}.cardbox{grid-column:1/-1;order:-1}}
+.basket{font:inherit;color:var(--ink);background:var(--card);border:3px dashed var(--peach);border-radius:24px;padding:16px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:200px}
+.basket:hover{border-color:var(--or)}
+.basket b{font-size:clamp(20px,2.6vw,26px)}
+.basket small{color:var(--muted);font-size:14px;text-align:center;line-height:1.3}
+.basket .n{font-weight:800;font-size:15px;background:var(--soft);border-radius:99px;padding:2px 12px}
+.basket svg{width:70px;height:70px}
+.cardbox{background:var(--or);color:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:200px}
+.cardbox .k{font-size:14px;opacity:.85;margin-bottom:6px}
+.cardbox .t{font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.fb{margin-top:14px;border-radius:18px;padding:14px 16px;background:var(--card);min-height:3.4em}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.btn{font:inherit;font-weight:800;border:0;border-radius:99px;background:var(--or);color:#fff;padding:12px 26px;cursor:pointer;margin-top:12px}
+.end{background:var(--card);border-radius:24px;padding:clamp(16px,3vw,30px)}
+.stars{font-size:40px;color:var(--or);letter-spacing:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+@media (max-width:600px){.cols{grid-template-columns:1fr}}
+.cols div{background:var(--soft);border-radius:16px;padding:10px 14px}
+.cols ul{margin:4px 0 0;padding-left:20px;font-size:16px}
+.miss{color:var(--bad)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+.c{font:inherit;color:#fff;border:0;border-radius:22px;min-height:150px;cursor:pointer;background:var(--or);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;transition:transform .25s}
+.c:hover{transform:translateY(-3px) rotate(-1deg)}
+.c .n{font-weight:800;font-size:46px;line-height:1}.c .s{font-size:14px;opacity:.9}
+.c::before{content:"✦  ✧  ✦";position:absolute;top:10px;left:0;right:0;text-align:center;opacity:.6;letter-spacing:2px;font-size:13px}
+.c.done{background:var(--peach);color:var(--ink);cursor:default;transform:none}
+.open{margin-top:16px;background:var(--card);border-radius:24px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;animation:pop .35s ease}
+@media (max-width:560px){.open{grid-template-columns:1fr}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.open svg{width:120px;height:120px}
+.open h2{margin:0 0 6px;font-size:clamp(22px,3vw,30px)}.open h2 span{color:var(--or)}
+.open p{margin:0 0 8px}.open .f{font-size:15px;color:var(--muted);background:var(--soft);border-radius:14px;padding:8px 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Ворожіння <span>на 2027</span></h1>
+<p class="lead">Назвіть у чаті число від 1 до 8 — і дізнайтеся, хто з морських і ставкових мешканців передбачить ваш рік.</p>
+<div class="grid" id="g"></div>
+<div id="out"></div>
+<button class="btn" id="mix">Перемішати картки</button>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function svg(kind){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 120 120');s.setAttribute('aria-hidden','true');
+ const a=(t,o)=>{const e=document.createElementNS(NS,t);for(const x in o)e.setAttribute(x,o[x]);s.append(e);return e};
+ const st={stroke:'#4a0c0d','stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round'};
+ if(kind==='sponge'){a('path',{d:'M34 108 L26 30 Q60 14 94 30 L86 108 Z',fill:'#ffd9b8',...st});[[45,48],[70,44],[58,64],[76,76],[44,84],[62,94]].forEach(([x,y])=>a('circle',{cx:x,cy:y,r:5,fill:'#fc5e00'}));a('ellipse',{cx:60,cy:28,rx:22,ry:6,fill:'#4a0c0d'})}
+ if(kind==='hydra'){a('path',{d:'M52 108 Q50 70 54 46 L66 46 Q70 70 68 108 Z',fill:'#ffd9b8',...st});[[-36,10],[-18,4],[0,2],[18,4],[36,10]].forEach(([dx,dy])=>a('path',{d:`M60 46 Q${60+dx*0.6} ${30+dy} ${60+dx} ${14+dy}`,fill:'none',...st,stroke:'#fc5e00'}));a('ellipse',{cx:60,cy:108,rx:12,ry:4,fill:'#4a0c0d'})}
+ if(kind==='jelly'){a('path',{d:'M18 62 Q60 0 102 62 Z',fill:'#ffd9b8',...st});[32,46,60,74,88].forEach(x=>a('path',{d:`M${x} 64 q-8 12 0 22 t0 22`,fill:'none',...st,stroke:'#fc5e00'}));a('path',{d:'M48 44 q12 -10 24 0',fill:'none',...st,stroke:'#fc5e00'})}
+ if(kind==='sting'){a('ellipse',{cx:60,cy:66,rx:30,ry:38,fill:'#ffd9b8',...st});a('path',{d:'M60 40 q-16 10 0 20 q16 10 0 20 q-16 10 0 20',fill:'none',...st,stroke:'#fc5e00'});a('path',{d:'M60 28 L60 4',fill:'none',...st,stroke:'#fc5e00'});a('path',{d:'M52 26 L60 30 L68 26',fill:'none',...st})}
+ if(kind==='planaria'){a('path',{d:'M60 8 Q86 14 82 40 Q78 80 60 112 Q42 80 38 40 Q34 14 60 8 Z',fill:'#ffd9b8',...st});a('path',{d:'M38 22 L30 14 M82 22 L90 14',fill:'none',...st});a('circle',{cx:52,cy:26,r:4,fill:'#4a0c0d'});a('circle',{cx:68,cy:26,r:4,fill:'#4a0c0d'});a('path',{d:'M54 40 L54 96 M66 40 L66 96 M54 56 L66 56 M54 72 L66 72',fill:'none',...st,stroke:'#fc5e00'})}
+ if(kind==='bud'){a('circle',{cx:60,cy:60,r:40,fill:'#ffd9b8',...st});[[46,48],[70,52],[56,72],[74,74]].forEach(([x,y])=>a('circle',{cx:x,cy:y,r:9,fill:'#fc5e00',stroke:'#4a0c0d','stroke-width':2.5}))}
+ if(kind==='coral'){a('path',{d:'M40 110 L44 66 Q60 58 76 66 L80 110 Z',fill:'#ffd9b8',...st});for(let k=0;k<7;k++){const x=36+k*8;a('path',{d:`M60 64 Q${x} 40 ${x-4+k*1.3} ${22+Math.abs(k-3)*5}`,fill:'none',...st,stroke:'#fc5e00'})}}
+ if(kind==='choano'){a('path',{d:'M40 110 Q30 80 44 60 L76 60 Q90 80 80 110 Z',fill:'#ffd9b8',...st});a('path',{d:'M44 60 L38 30 M76 60 L82 30',fill:'none',...st});a('path',{d:'M60 60 q-8 -12 0 -24 t0 -26',fill:'none',...st,stroke:'#fc5e00'});a('circle',{cx:60,cy:88,r:9,fill:'#fc5e00'})}
+ return s}
+const F=[
+ ['sponge','Губка','Рік фільтрації','Крізь тебе пройдуть тонни інформації, а ти затримаєш найцінніше — саме те, що трапиться на НМТ.','Губки живляться біофільтрацією: пропускають воду крізь пори й затримують поживні частки.'],
+ ['hydra','Гідра','Рік стабільності','Жодних раптових перетворень: ти весь рік залишатимешся собою і впевнено триматимешся свого.','Гідри не мають стадії медузи й усе життя залишаються поліпами.'],
+ ['jelly','Аурелія вухата','Рік великих змін','Як поліп дає початок медузі, так і ти зміниш форму — зі школяра на студента.','Розвиток жалких — зі зміною поколінь: поліп (нестатеве) і медуза (статеве).'],
+ ['sting','Жалка клітина','Рік влучних відповідей','Твої відповіді на НМТ влучатимуть у ціль швидко й точно, як жалка нитка.','Жалкі клітини завжди мають жалку нитку — так їх відрізняють від інших клітин.'],
+ ['planaria','Планарія','Рік світлої голови','Усе важливе збиратиметься в голові, а звідти — розходитиметься в правильні відповіді.','ЦНС планарії — два нервові вузли в голові, від них відходять нервові стовбури.'],
+ ['bud','Бодяга ставкова','Рік регенерації','Хоч би що сталося на пробних тестах — ти відновишся й станеш ще сильнішим.','У губок добре розвинена регенерація. Бодяга — прісноводна губка.'],
+ ['coral','Актинія кінська','Рік теплого моря','Після НМТ на тебе чекає літо, гідне коралового рифу. Залишилося дочекатися!','Актинія кінська — кораловий поліп, представник жалких.'],
+ ['choano','Хоаноцит','Рік потоку','Навколо тебе вируватиме потік — людей, ідей і балів. Головне — не зупиняйся.','Хоаноцити (комірцеві клітини) джгутиком створюють потік води в тілі губки.']];
+const g=document.getElementById('g'),out=document.getElementById('out');let deck;
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function render(){g.innerHTML='';out.innerHTML='';deck=shuffle(F);
+ deck.forEach((f,k)=>{const b=el('button','c');b.append(el('span','n',String(k+1)),el('span','s','відкрити'));
+  b.onclick=()=>{if(b.classList.contains('done'))return;b.classList.add('done');b.innerHTML='';b.append(el('span','n',String(k+1)),el('span','s',f[1]));show(f,k+1)};g.append(b)})}
+function show(f,n){out.innerHTML='';const o=el('div','open');o.append(svg(f[0]));const d=el('div');
+ const h=el('h2');h.append(document.createTextNode(n+'. '+f[1]+' — '),el('span',null,f[2]));
+ d.append(h,el('p',null,f[3]),el('div','f','Біофакт: '+f[4]));o.append(d);out.append(o);o.scrollIntoView({behavior:'smooth',block:'nearest'})}
+document.getElementById('mix').onclick=render;render();
+</script>
+</body>
+</html>
