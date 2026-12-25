@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Правда чи міф?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3e3,#1f0a08);--ink:light-dark(#4a0c0d,#ffe9d6);--or:#fc5e00;--peach:light-dark(#ffd9b8,#6a2512);--soft:light-dark(#fff1e4,#3a1410);--card:light-dark(#ffffff,#2b0f0c);--muted:light-dark(#8a5a4a,#d9b39c);--ok:light-dark(#2f7d32,#8fd18f);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,36px) max(16px,4vw)}
+h1{font-weight:800;font-size:clamp(28px,4.5vw,44px);line-height:1.1;margin:0 0 8px}h1 span{color:var(--or)}
+.lead{margin:0 0 16px;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-weight:600}
+.bar{flex:1 1 200px;height:10px;background:var(--card);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or);transition:width .3s}
+.stage{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px;align-items:stretch}
+@media (max-width:720px){.stage{grid-template-columns:1fr 1fr}.cardbox{grid-column:1/-1;order:-1}}
+.basket{font:inherit;color:var(--ink);background:var(--card);border:3px dashed var(--peach);border-radius:24px;padding:16px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:200px}
+.basket:hover{border-color:var(--or)}
+.basket b{font-size:clamp(20px,2.6vw,26px)}
+.basket small{color:var(--muted);font-size:14px;text-align:center;line-height:1.3}
+.basket .n{font-weight:800;font-size:15px;background:var(--soft);border-radius:99px;padding:2px 12px}
+.basket svg{width:70px;height:70px}
+.cardbox{background:var(--or);color:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:200px}
+.cardbox .k{font-size:14px;opacity:.85;margin-bottom:6px}
+.cardbox .t{font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.fb{margin-top:14px;border-radius:18px;padding:14px 16px;background:var(--card);min-height:3.4em}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.btn{font:inherit;font-weight:800;border:0;border-radius:99px;background:var(--or);color:#fff;padding:12px 26px;cursor:pointer;margin-top:12px}
+.end{background:var(--card);border-radius:24px;padding:clamp(16px,3vw,30px)}
+.stars{font-size:40px;color:var(--or);letter-spacing:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+@media (max-width:600px){.cols{grid-template-columns:1fr}}
+.cols div{background:var(--soft);border-radius:16px;padding:10px 14px}
+.cols ul{margin:4px 0 0;padding-left:20px;font-size:16px}
+.miss{color:var(--bad)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.q{background:var(--or);color:#fff;border-radius:24px;padding:clamp(20px,4vw,40px);text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.q .k{font-size:15px;opacity:.85;margin-bottom:8px}.q .t{font-weight:800;font-size:clamp(22px,3.2vw,32px);line-height:1.25}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.ans{font:inherit;font-weight:800;font-size:clamp(20px,2.6vw,26px);color:var(--ink);background:var(--card);border:3px solid var(--peach);border-radius:20px;padding:18px;cursor:pointer}
+.ans:hover{border-color:var(--or)}.ans:disabled{cursor:default;opacity:.55}.ans.pick{opacity:1;border-color:var(--or);background:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Правда чи <span>міф?</span></h1>
+<p class="lead">Губки, жалкі та плоскі черви. Спершу група голосує в чаті, потім натисніть відповідь.</p>
+<div id="app"></div>
+</div>
+<script>
+const S=[
+ ['Губки — це рослини, бо не вміють рухатися.',0,'Губки — тварини, первинні багатоклітинні. Дорослі губки просто ведуть прикріплений спосіб життя.'],
+ ['У губок немає нервової системи.',1,'Подразливість у губок дуже слабка, нервової системи немає. Вона з’являється в жалких — дифузна.'],
+ ['Губки добре відновлюють втрачені частини тіла.',1,'Так, у губок добре розвинена регенерація.'],
+ ['Серед жалких є травоїдні тварини.',0,'Усі жалкі — хижаки. Здобич вони вражають жалкими клітинами.'],
+ ['Гідра ніколи не стає медузою.',1,'Гідри не мають стадії медузи й усе життя залишаються поліпами.'],
+ ['Медуза розмножується брунькуванням.',0,'Медуза — статеве покоління. Брунькуванням (нестатево) розмножується поліп.'],
+ ['У плоских червів немає крові та кровоносної системи.',1,'Кровоносної й дихальної систем немає: речовини переносяться дифузією, дихають усією поверхнею тіла.'],
+ ['У планарії неперетравлені рештки виходять через рот.',1,'Кишечник сліпо-замкнений, анального отвору немає — рештки виходять через ротовий отвір.'],
+ ['Ехінококом можна заразитися, гладячи хворого собаку.',1,'На шерсть хворих собак прилипає багато яєць ехінокока — так людина найчастіше й заражається.'],
+ ['Для паразитичних червів людина завжди основний хазяїн.',0,'Для ехінокока людина — проміжний хазяїн: у печінці й легенях утворюється ехінококовий міхур.']];
+const app=document.getElementById('app');let i,score;
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function start(){i=0;score=0;show()}
+function show(){app.innerHTML='';const s=S[i];
+ const top=el('div','top');const bar=el('div','bar');const bi=el('i');bi.style.width=(i/S.length*100)+'%';bar.append(bi);
+ top.append(el('span',null,'Твердження '+(i+1)+' з '+S.length),bar,el('span',null,'Правильно: '+score));app.append(top);
+ const q=el('div','q');q.append(el('div','k','Правда чи міф?'),el('div','t',s[0]));app.append(q);
+ const two=el('div','two');const bt=[el('button','ans','✔ Правда'),el('button','ans','✘ Міф')];two.append(...bt);app.append(two);
+ const fb=el('div','fb','Порада: спершу нехай група напише в чаті «П» або «М».');app.append(fb);
+ bt.forEach((b,k)=>b.onclick=()=>{const v=k===0?1:0;const ok=v===s[1];if(ok)score++;bt.forEach(x=>x.disabled=true);b.classList.add('pick');
+  fb.className='fb '+(ok?'ok':'bad');fb.textContent='';fb.append(el('b',null,(ok?'Так! ':'Ні! ')+'Це '+(s[1]?'правда. ':'міф. ')),document.createTextNode(s[2]));
+  const n=el('button','btn',i<S.length-1?'Далі':'Результат');n.onclick=()=>{i++;i<S.length?show():end()};fb.append(el('br'),n);n.focus()})}
+function end(){app.innerHTML='';const box=el('div','end');const n=S.length;const st=score>=n-1?3:score>=n-3?2:1;
+ box.append(el('div','stars','★'.repeat(st)+'☆'.repeat(3-st)),el('h2',null,'Правильно: '+score+' з '+n),el('p',null,'Усі ці факти ще зустрінуться сьогодні в питаннях — запам’ятайте їх!'));
+ const b=el('button','btn','Зіграти ще раз');b.onclick=start;box.append(b);app.append(box)}
+start();
+</script>
+</body>
+</html>
