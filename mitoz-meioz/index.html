@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мітоз і мейоз</title>
+<meta name="claude:search" content="Інтерактив для підготовки до НМТ з біології: порівняння мітозу й мейозу. Дві покрокові схеми фаз поділу з хромосомами, набором n і c, таблиця головних відмінностей і тренажер «мітоз, мейоз чи обидва». Яскраво-помаранчевий дизайн у стилі знохаб.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--or:#ff5a00;--ink:#1d1d2b;--br:#6B4226;--soft:#fff1e6;--grey:#f2f2f6;--ok:#2e9a4b;--bad:#d93025;--red:#e5482a;--blue:#3f6fd8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,#ff5500,#ff6a0d 40%,#ff8a2a);color:var(--ink);font:17px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+header svg{height:30px;width:auto;display:block}
+h1{font:700 clamp(44px,10vw,84px)/1 Oswald,sans-serif;color:#fff;text-align:center;margin:18px 0 6px}
+.lead{color:#fff;text-align:center;font-weight:600;margin:0 auto 22px;max-width:640px}
+h2{font:700 clamp(28px,6vw,40px)/1.05 Oswald,sans-serif;color:#fff;margin:34px 0 14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.card{background:#fff;border-radius:28px;padding:22px 20px 20px}
+.card h3{font:700 30px/1 Oswald,sans-serif;margin:0 0 10px;color:var(--or)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.phase{background:var(--soft);color:#c94300;font-weight:800;border-radius:999px;padding:5px 14px;font-size:15px}
+.nc{font-weight:800;font-size:15px;background:#1d1d2b;color:#fff;border-radius:999px;padding:5px 12px}
+.stage svg{width:100%;height:auto;display:block;margin:6px 0}
+.cap{min-height:5.2em;margin:4px 0 12px;font-size:16px}
+.ctrl{display:flex;align-items:center;gap:10px}
+.ctrl button{min-width:52px;min-height:48px;border:0;border-radius:999px;background:var(--or);color:#fff;font:800 22px Montserrat,sans-serif;cursor:pointer}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.dots{flex:1;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:#e3dfe8}
+.dots i.on{background:var(--or)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;color:#fff;font-weight:600;font-size:15px;margin:12px 0 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.diff{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.row>div{background:#fff;border-radius:18px;padding:12px 14px;font-weight:600}
+.row .k{background:var(--soft);color:#c94300;font-weight:800}
+.row.head>div{background:transparent;color:#fff;font:700 22px/1 Oswald,sans-serif;padding:0 4px}
+.row b{color:var(--or)}
+@media(max-width:600px){.row{grid-template-columns:1fr 1fr}.row .k{grid-column:1/-1}.row.head .k{display:none}}
+.quiz .q{font-weight:800;font-size:clamp(22px,4.6vw,28px);line-height:1.3;margin:8px 0 18px;min-height:2.6em}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts button{min-height:56px;border:2px solid #e3dfe8;background:var(--grey);border-radius:18px;font:800 17px Montserrat,sans-serif;color:var(--ink);cursor:pointer}
+.opts button.good{border-color:var(--ok);background:#e9f6ed;color:var(--ok)}
+.opts button.bad{border-color:var(--bad);background:#fdecec;color:var(--bad)}
+.fb{margin-top:14px;background:var(--soft);border-left:10px solid var(--or);padding:12px 16px;font-size:16px;font-weight:500;display:none}
+.fb.show{display:block}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.score{font-weight:800}
+.next{min-height:48px;border:0;border-radius:999px;background:var(--or);color:#fff;font:800 17px Montserrat,sans-serif;padding:0 24px;cursor:pointer}
+.next[hidden]{display:none}
+.end{text-align:center}
+.end .big{font:700 64px/1 Oswald,sans-serif;color:var(--or);margin:6px 0}
+button:focus-visible{outline:3px solid #1d1d2b;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<header><svg aria-label="znohub" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 49"><path fill="#fff" fill-rule="evenodd" d="M151.6 48.6C151.4 48.4 150.9 48.2 150.6 48.1C145.2 47.0 140.8 42.1 140.0 36.2C139.9 35.3 139.8 30.0 139.8 24.4C139.8 14.6 139.8 14.3 140.2 14.0C140.9 13.6 147.4 13.7 147.7 14.1C147.9 14.3 148.0 18.3 148.1 24.6C148.1 34.3 148.2 34.9 148.6 35.9C151.2 41.1 156.7 41.7 160.1 37.1C161.4 35.3 161.5 34.3 161.5 23.7L161.5 14.2L162.2 14.0C163.1 13.6 169.4 13.7 169.7 14.1C169.9 14.3 170.0 19.6 169.9 31.2L169.9 47.9L169.0 47.9C168.0 48.0 167.6 47.8 166.5 46.1C165.4 44.5 165.1 44.4 163.4 45.6C161.7 46.8 160.1 47.7 158.6 48.0C158.0 48.2 157.4 48.5 157.3 48.7C157.1 49.2 152.0 49.1 151.6 48.6ZM190.2 48.8C190.2 48.6 189.6 48.3 188.8 48.1C182.7 46.5 178.2 41.8 176.8 35.4C176.3 33.3 176.2 32.4 176.2 16.6L176.2 0.0L180.5 0.0L184.8 0.0L184.8 7.5C184.8 16.0 184.8 16.0 186.4 14.8C189.9 11.9 197.1 12.0 202.4 14.9C204.4 16.0 207.5 19.3 208.6 21.6C211.7 27.9 211.8 33.4 208.7 39.7C206.7 43.7 202.6 47.2 198.6 48.0C197.8 48.2 197.1 48.5 196.9 48.6C196.5 49.1 190.2 49.2 190.2 48.8ZM0.9 47.7C0.7 47.3 1.5 45.8 5.4 38.9C6.4 37.1 7.6 35.0 8.0 34.1C8.9 32.5 10.3 30.0 11.1 28.7C12.4 26.5 14.0 23.2 13.8 22.9C13.7 22.6 12.8 22.5 6.8 22.5L0.0 22.5L0.0 18.1L0.0 13.8L13.7 13.8C29.6 13.8 28.8 13.6 27.3 16.0C26.1 17.9 23.8 22.0 22.4 24.6C21.5 26.4 20.6 28.0 20.4 28.2C20.2 28.5 19.6 29.5 19.0 30.6C17.8 32.8 16.3 35.6 15.9 36.3C14.5 38.5 14.2 39.3 14.9 39.6C15.1 39.7 18.1 39.8 21.6 39.8C26.2 39.8 28.0 39.8 28.2 40.0C28.7 40.6 28.6 47.7 28.1 47.8C27.9 47.9 21.7 48.0 14.3 48.0C3.2 48.0 1.0 47.9 0.9 47.7ZM33.6 47.8C33.3 47.3 33.5 14.4 33.8 14.1C34.4 13.4 35.4 13.7 36.7 15.1C38.3 16.9 38.3 16.9 39.7 15.9C42.4 14.0 45.2 13.2 48.8 13.2C55.6 13.2 60.9 17.2 63.3 24.1C63.8 25.5 63.8 26.3 63.9 36.4C64.0 44.7 64.0 47.4 63.7 47.6C63.3 48.1 55.6 48.2 55.4 47.7C55.3 47.5 55.2 42.7 55.2 37.0L55.1 26.6L54.5 25.4C53.2 23.0 51.4 22.0 48.6 22.0C46.5 22.0 45.7 22.3 44.0 23.9C42.1 25.6 42.1 25.6 42.0 37.4L41.9 47.9L37.8 47.9C35.3 48.0 33.7 47.9 33.6 47.8ZM103.8 47.7C103.7 47.5 103.7 37.3 103.7 23.7L103.8 0.0L107.9 0.0L112.0 0.0L112.0 7.2C112.0 13.4 112.1 14.5 112.4 14.8C112.7 15.0 112.8 15.0 113.2 14.7C114.0 14.0 116.9 13.2 119.0 13.2C125.7 13.3 130.9 17.3 133.3 24.3L134.0 26.2L133.9 37.0L133.9 47.9L129.9 47.9C127.5 48.0 125.8 47.9 125.7 47.8C125.5 47.6 125.4 43.9 125.5 37.8C125.5 27.1 125.4 26.2 124.0 24.5C122.7 22.9 120.9 22.0 118.8 22.0C116.7 22.0 115.9 22.4 114.2 24.0C112.1 25.9 112.1 25.8 112.0 37.5L111.9 47.9L108.0 47.9C105.0 48.0 104.0 47.9 103.8 47.7ZM217.8 47.7C214.7 46.5 213.3 42.6 214.9 39.6C217.0 35.3 222.8 35.1 224.9 39.1C225.1 39.5 225.5 40.0 225.7 40.1C225.9 40.2 226.0 40.8 226.0 42.3C226.0 43.9 225.9 44.3 225.4 44.9C225.1 45.2 224.6 45.9 224.2 46.3C223.2 47.6 222.1 48.0 220.1 48.0C219.1 48.0 218.1 47.9 217.8 47.7ZM80.1 46.9C77.2 46.2 75.3 45.3 73.0 43.2C70.3 40.9 68.8 38.4 67.8 34.7C66.9 31.3 66.9 29.7 67.9 26.0C69.2 21.0 73.4 16.4 78.2 14.7C82.4 13.3 88.0 13.7 91.6 15.7C92.9 16.4 96.0 19.0 96.7 20.0C97.1 20.5 97.4 20.9 97.5 21.0C98.0 21.4 99.6 25.0 99.9 26.3C100.6 29.5 100.3 34.2 99.2 37.2C98.1 40.1 94.2 44.2 91.1 45.7C87.9 47.2 83.6 47.7 80.1 46.9ZM84.3 38.6C85.3 37.6 86.3 36.7 86.5 36.5C88.3 35.0 91.1 32.0 91.4 31.4C91.9 30.5 91.8 29.7 91.2 28.7C90.3 27.5 83.0 21.1 82.2 20.9C81.2 20.7 80.1 21.2 79.6 22.1C78.8 23.6 79.2 24.2 83.9 28.6C84.8 29.3 85.5 30.2 85.5 30.4C85.5 30.6 84.2 32.1 82.5 33.7C79.4 36.8 79.0 37.5 79.5 38.8C79.9 39.7 80.7 40.2 81.7 40.2C82.4 40.2 82.8 40.0 84.3 38.6ZM197.0 39.4C198.5 38.6 200.5 36.5 201.4 34.8C202.1 33.5 202.1 33.1 202.1 30.7C202.1 27.5 201.5 26.0 199.2 23.7C196.1 20.7 191.9 20.4 188.5 23.2C187.1 24.4 187.0 24.5 185.9 26.6C185.0 28.2 185.0 28.4 185.0 30.8C185.0 33.1 185.1 33.4 185.8 35.0C186.7 36.9 188.2 38.5 189.8 39.3C191.8 40.3 195.1 40.4 197.0 39.4Z"/></svg></header>
+<h1>МІТОЗ VS МЕЙОЗ</h1>
+<p class="lead">Гортай фази обох поділів паралельно, стеж за хромосомами й набором n і c, а потім перевір себе в тренажері.</p>
+
+<div class="two">
+  <section class="card stage" id="mit"><h3>Мітоз</h3></section>
+  <section class="card stage" id="mei"><h3>Мейоз</h3></section>
+</div>
+<div class="legend"><span style="--c:var(--red)">хромосоми від матері</span><span style="--c:var(--blue)">хромосоми від батька</span><span style="--c:#6B4226">центромера</span></div>
+
+<h2>Головні відмінності</h2>
+<div class="diff" id="diff"></div>
+
+<h2>Тренажер: мітоз, мейоз чи обидва?</h2>
+<section class="card quiz" id="quiz"></section>
+</main>
+<script>
+{
+const R='#e5482a',B='#3f6fd8',BR='#6B4226';
+const rod=(x,y,L,c,ang,tip)=>'<g transform="translate('+x+' '+y+') rotate('+ang+')"><rect x="-4" y="'+(-L/2)+'" width="8" height="'+L+'" rx="4" fill="'+c+'"/>'+(tip?'<rect x="-4" y="'+(L/2-L*0.32)+'" width="8" height="'+(L*0.32)+'" rx="4" fill="'+tip+'"/>':'')+'</g>';
+const X=(x,y,L,c,ang,t1,t2)=>'<g transform="translate('+x+' '+y+') rotate('+ang+')">'+rod(-5,0,L,c,0,t1)+rod(5,0,L,c,0,t2)+'<circle r="3.6" fill="'+BR+'"/></g>';
+const cell=(cx,cy,rx,ry)=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="#fff1e6" stroke="'+BR+'" stroke-width="2.5"/>';
+const spin=(px1,px2,cy,pts)=>pts.map(([x,y])=>'<path d="M'+px1+' '+cy+' L'+x+' '+y+' M'+px2+' '+cy+' L'+x+' '+y+'" stroke="#b9b2a8" stroke-width="1.2" fill="none"/>').join('')+'<circle cx="'+px1+'" cy="'+cy+'" r="3" fill="#b9b2a8"/><circle cx="'+px2+'" cy="'+cy+'" r="3" fill="#b9b2a8"/>';
+const nuc=(cx,cy,r,dash)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#ffe3cc" stroke="'+BR+'" stroke-width="1.8"'+(dash?' stroke-dasharray="6 5"':'')+'/>';
+const chromatin=(cx,cy)=>'<path d="M'+(cx-26)+' '+(cy-8)+' q10 -14 20 0 t20 0 M'+(cx-20)+' '+(cy+14)+' q8 -12 16 0 t16 0 M'+(cx-6)+' '+(cy-22)+' q6 10 12 0" fill="none" stroke="'+R+'" stroke-width="2.4"/><path d="M'+(cx-24)+' '+(cy+2)+' q9 12 18 0 t18 0 M'+(cx-14)+' '+(cy+24)+' q7 -10 14 0 t14 0" fill="none" stroke="'+B+'" stroke-width="2.4"/>';
+const LA=46,LB=28;
+const svg=s=>'<svg viewBox="0 0 260 200" role="img" aria-label="Схема фази поділу">'+s+'</svg>';
+const two=(f)=>[70,190].map((cx,i)=>f(cx,i)).join('');
+const four=[[65,52],[195,52],[65,150],[195,150]];
+
+const MIT=[
+ {p:'Інтерфаза',nc:'2n2c → 2n4c',s:svg(cell(130,100,110,85)+nuc(130,100,44)+chromatin(130,100)),
+  c:'Клітина росте й готується до поділу. У синтетичному періоді ДНК подвоюється: кожна хромосома тепер складається з двох сестринських хроматид.'},
+ {p:'Профаза',nc:'2n4c',s:svg(cell(130,100,110,85)+nuc(130,100,62,1)+X(100,82,LA,R,20)+X(165,118,LA,B,-30)+X(158,70,LB,R,60)+X(104,135,LB,B,-12)),
+  c:'Хромосоми спіралізуються й стають помітними. Ядерна оболонка руйнується, формується веретено поділу.'},
+ {p:'Метафаза',nc:'2n4c',s:svg(cell(130,100,110,85)+spin(24,236,100,[[130,40],[130,90],[130,132],[130,166]])+X(130,40,LA,R,0)+X(130,90,LA,B,0)+X(130,132,LB,R,0)+X(130,166,LB,B,0)),
+  c:'Хромосоми вишиковуються на екваторі клітини (метафазна пластинка). Нитки веретена кріпляться до центромер. Саме зараз хромосоми найзручніше рахувати.'},
+ {p:'Анафаза',nc:'4n4c',s:svg(cell(130,100,110,85)+spin(24,236,100,[[72,40],[72,90],[72,132],[72,166],[188,40],[188,90],[188,132],[188,166]])+[[40,LA,R],[90,LA,B],[132,LB,R],[166,LB,B]].map(([y,L,c])=>rod(72,y,L,c,0)+rod(188,y,L,c,0)).join('')),
+  c:'Центромери діляться, і сестринські хроматиди розходяться до протилежних полюсів. Тепер кожна хроматида — окрема хромосома.'},
+ {p:'Телофаза',nc:'2n2c ×2',s:svg(two(cx=>cell(cx,100,58,78)+nuc(cx,100,40,1)+rod(cx-21,100,LA,R,0)+rod(cx-7,100,LA,B,0)+rod(cx+7,100,LB,R,0)+rod(cx+21,100,LB,B,0))),
+  c:'Утворюються два нові ядра, і цитоплазма ділиться (цитокінез). Результат: дві диплоїдні клітини, генетично ідентичні материнській.'}
+];
+const MEI=[
+ {p:'Інтерфаза',nc:'2n2c → 2n4c',s:svg(cell(130,100,110,85)+nuc(130,100,44)+chromatin(130,100)),
+  c:'Як і перед мітозом, ДНК подвоюється: хромосоми стають двохроматидними.'},
+ {p:'Профаза I',nc:'2n4c',s:svg(cell(130,100,110,85)+nuc(130,100,64,1)+X(112,82,LA,R,0,null,B)+X(132,82,LA,B,0,R,null)+X(140,138,LB,R,0,null,B)+X(160,138,LB,B,0,R,null)),
+  c:'Гомологічні хромосоми зближуються попарно (кон’югація) й обмінюються ділянками — кросинговер. Пари гомологів називають бівалентами.'},
+ {p:'Метафаза I',nc:'2n4c',s:svg(cell(130,100,110,85)+spin(24,236,100,[[118,70],[142,70],[118,140],[142,140]])+X(118,70,LA,R,0,null,B)+X(142,70,LA,B,0,R,null)+X(118,140,LB,B,0,R,null)+X(142,140,LB,R,0,null,B)),
+  c:'На екваторі стають біваленти: одна хромосома пари дивиться до одного полюса, друга — до протилежного. Як орієнтується кожна пара, вирішує випадок.'},
+ {p:'Анафаза I',nc:'2n4c',s:svg(cell(130,100,110,85)+spin(24,236,100,[[58,70],[58,140],[202,70],[202,140]])+X(58,70,LA,R,0,null,B)+X(202,70,LA,B,0,R,null)+X(58,140,LB,B,0,R,null)+X(202,140,LB,R,0,null,B)),
+  c:'До полюсів розходяться цілі гомологічні хромосоми, кожна з двох хроматид. Сестринські хроматиди поки разом.'},
+ {p:'Телофаза I',nc:'n2c ×2',s:svg(cell(70,100,58,78)+nuc(70,100,44,1)+X(70,78,LA,R,0,null,B)+X(70,136,LB,B,0,R,null)+cell(190,100,58,78)+nuc(190,100,44,1)+X(190,78,LA,B,0,R,null)+X(190,136,LB,R,0,null,B)),
+  c:'Дві клітини з гаплоїдним набором, але хромосоми ще двохроматидні. Між першим і другим поділом ДНК не подвоюється.'},
+ {p:'Метафаза II',nc:'n2c ×2',s:svg(cell(70,100,58,78)+spin(18,122,100,[[70,72],[70,138]])+X(70,72,LA,R,0,null,B)+X(70,138,LB,B,0,R,null)+cell(190,100,58,78)+spin(138,242,100,[[190,72],[190,138]])+X(190,72,LA,B,0,R,null)+X(190,138,LB,R,0,null,B)),
+  c:'Другий поділ іде як мітоз: у кожній клітині хромосоми вишиковуються на екваторі.'},
+ {p:'Анафаза II',nc:'2n2c ×2',s:svg(cell(70,100,58,78)+spin(18,122,100,[[48,72],[92,72],[48,138],[92,138]])+rod(48,72,LA,R,0)+rod(92,72,LA,R,0,B)+rod(48,138,LB,B,0,R)+rod(92,138,LB,B,0)+cell(190,100,58,78)+spin(138,242,100,[[168,72],[212,72],[168,138],[212,138]])+rod(168,72,LA,B,0,R)+rod(212,72,LA,B,0)+rod(168,138,LB,R,0)+rod(212,138,LB,R,0,B)),
+  c:'Сестринські хроматиди розходяться до полюсів. Через кросинговер вони вже не однакові.'},
+ {p:'Телофаза II',nc:'n1c ×4',s:svg(cell(65,52,55,42)+rod(53,52,LA,R,0)+rod(79,52,LB,B,0,R)+cell(65,150,55,42)+rod(53,150,LA,R,0,B)+rod(79,150,LB,B,0)+cell(195,52,55,42)+rod(183,52,LA,B,0,R)+rod(209,52,LB,R,0)+cell(195,150,55,42)+rod(183,150,LA,B,0)+rod(209,150,LB,R,0,B)),
+  c:'Чотири гаплоїдні клітини, і всі генетично різні — завдяки кросинговеру та випадковому розходженню хромосом.'}
+];
+function stepper(id,data){
+  const el=document.getElementById(id);let i=0;
+  el.insertAdjacentHTML('beforeend','<div class="top"><span class="phase"></span><span class="nc"></span></div><div class="pic"></div><p class="cap"></p><div class="ctrl"><button class="pv" aria-label="Попередня фаза">‹</button><div class="dots">'+data.map(()=>'<i></i>').join('')+'</div><button class="nx" aria-label="Наступна фаза">›</button></div>');
+  const q=s=>el.querySelector(s);
+  const draw=()=>{const d=data[i];q('.phase').textContent=d.p;q('.nc').textContent=d.nc;q('.pic').innerHTML=d.s;q('.cap').textContent=d.c;
+    el.querySelectorAll('.dots i').forEach((e,k)=>e.classList.toggle('on',k===i));q('.pv').disabled=i===0;q('.nx').disabled=i===data.length-1};
+  q('.pv').onclick=()=>{if(i>0){i--;draw()}};q('.nx').onclick=()=>{if(i<data.length-1){i++;draw()}};draw();
+}
+stepper('mit',MIT);stepper('mei',MEI);
+
+const DIFF=[['Скільки поділів','<b>один</b>','<b>два</b> поспіль'],['Скільки клітин утворюється','<b>2</b>','<b>4</b>'],['Набір хромосом у дочірніх','як у материнської: <b>2n → 2n</b>','зменшується вдвічі: <b>2n → n</b>'],['Кон’югація і кросинговер','немає','є, у профазі I'],['Що розходиться в анафазі','хроматиди','в анафазі I — гомологи, в анафазі II — хроматиди'],['Генетично дочірні клітини','ідентичні материнській','різні'],['Значення','ріст, регенерація, нестатеве розмноження','утворення гамет у тварин і спор у рослин, мінливість']];
+document.getElementById('diff').innerHTML='<div class="row head"><div class="k"></div><div>Мітоз</div><div>Мейоз</div></div>'+DIFF.map(r=>'<div class="row"><div class="k">'+r[0]+'</div><div>'+r[1]+'</div><div>'+r[2]+'</div></div>').join('');
+
+const O=['Мітоз','Мейоз','Обидва'];
+const Q=[
+ ['Утворюються дві дочірні клітини',0,'Після одного поділу мітозу — дві клітини. Після мейозу — чотири.'],
+ ['Утворюються чотири клітини',1,'Мейоз — це два поділи поспіль, тож клітин чотири.'],
+ ['Відбувається кросинговер',1,'Кросинговер — обмін ділянками гомологічних хромосом у профазі I мейозу.'],
+ ['Гомологічні хромосоми кон’югують',1,'Кон’югація гомологів — ознака профази I мейозу. У мітозі гомологи не пов’язуються.'],
+ ['Дочірні клітини генетично ідентичні материнській',0,'У мітозі кожна дочірня клітина отримує точну копію хромосом.'],
+ ['Набір хромосом зменшується вдвічі',1,'Мейоз — редукційний поділ: з 2n утворюються клітини з n.'],
+ ['Перед поділом подвоюється ДНК',2,'Реплікація відбувається в інтерфазі перед мітозом і перед першим поділом мейозу.'],
+ ['Між двома поділами ДНК не подвоюється',1,'Між мейозом I і II немає синтетичного періоду, тому другий поділ залишає набір n.'],
+ ['Утворюється веретено поділу',2,'Веретено поділу потрібне для розходження хромосом в обох типах поділу.'],
+ ['В анафазі до полюсів розходяться цілі гомологічні хромосоми',1,'Це анафаза I мейозу. У мітозі й в анафазі II розходяться хроматиди.'],
+ ['Забезпечує ріст і регенерацію',0,'Ріст і відновлення тканин — завдяки мітозу, бо клітини мають бути однаковими.'],
+ ['Утворюються гамети тварин',1,'Сперматозоїди та яйцеклітини тварин утворюються мейозом.'],
+ ['Утворюються спори рослин',1,'У рослин мейоз дає спори: 2n → n.'],
+ ['Утворюються гамети на гаметофіті рослин',0,'Гаметофіт уже гаплоїдний (n), тому гамети утворюються мітозом: n → n.'],
+ ['Хромосоми вишиковуються на екваторі в метафазі',2,'Метафазна пластинка є і в мітозі, і в обох метафазах мейозу.'],
+ ['Є джерелом комбінативної мінливості',1,'Кросинговер і випадкове розходження гомологів дають нові комбінації генів.']
+];
+const qz=document.getElementById('quiz');let order,qi,score,answered;
+function start(){order=Q.map((_,k)=>k).sort(()=>Math.random()-0.5);qi=0;score=0;show()}
+function show(){
+  if(qi>=order.length){qz.innerHTML='<div class="end"><div class="top" style="justify-content:center"><span class="phase">Результат</span></div><div class="big">'+score+' з '+order.length+'</div><p>'+(score>=14?'Чудово, різницю між поділами ти знаєш!':score>=10?'Добре! Переглянь схеми ще раз і спробуй знову.':'Погортай фази вище й повтори тренажер.')+'</p><button class="next" id="again">Пройти ще раз</button></div>';document.getElementById('again').onclick=start;return}
+  const [t,a,e]=Q[order[qi]];answered=false;
+  qz.innerHTML='<div class="top"><span class="phase">Питання №'+(qi+1)+'</span><span class="score">Правильно: '+score+'</span></div><p class="q"></p><div class="opts">'+O.map((o,k)=>'<button data-k="'+k+'">'+o+'</button>').join('')+'</div><div class="fb"></div><div class="qfoot"><span></span><button class="next" hidden>Далі ›</button></div>';
+  qz.querySelector('.q').textContent=t;
+  qz.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const k=+b.dataset.k;
+    if(k===a)score++;else b.classList.add('bad');qz.querySelector('[data-k="'+a+'"]').classList.add('good');
+    const fb=qz.querySelector('.fb');fb.textContent=(k===a?'Правильно! ':'Правильна відповідь — '+O[a].toLowerCase()+'. ')+e;fb.classList.add('show');
+    qz.querySelector('.score').textContent='Правильно: '+score;const n=qz.querySelector('.next');n.hidden=false;n.focus()});
+  qz.querySelector('.next').onclick=()=>{qi++;show()};
+}
+start();
+}
+</script>
+</body>
+</html>
