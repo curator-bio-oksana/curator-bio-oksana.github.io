@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Плоскі черви: тренажер</title>
+<meta name="claude:search" content="Тренажер для підготовки до НМТ з біології за конспектом «Плоскі черви»: планарія, печінковий і котячий сисуни, бичачий і свинячий ціп’яки, стьожак широкий, ехінокок. Питання про основних і проміжних хазяїнів, шляхи зараження, хвороби (фасціольоз, опісторхоз, теніаринхоз, теніоз, дифілоботріоз, ехінококоз), впізнавання за малюнками й циклами розвитку, будову плоских червів. Є шпаргалка-таблиця. Помаранчевий стиль знохаб.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Golos+Text:wght@400;500;600;700&family=Onest:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--o1:#ff5a0f;--o2:#ff7a1a;--ink:#111;--muted:#5b5560;--card:#fff;--soft:#f4f2f7;--peach:#fff3e8;--ok:#2E9E4F;--okbg:#E3F6E5;--bad:#D9462B;--badbg:#FDE7E2;--line:#e7e2ec;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#F6EEE8;--muted:#C9BBB2;--card:#231D1A;--soft:#2E2622;--peach:#3A2A20;--okbg:#183D24;--badbg:#4A1E16;--line:#3a312c;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#F6EEE8;--muted:#C9BBB2;--card:#231D1A;--soft:#2E2622;--peach:#3A2A20;--okbg:#183D24;--badbg:#4A1E16;--line:#3a312c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:#ff7a1a}
+body{margin:0;min-height:100vh;font-family:'Golos Text',Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--o1),var(--o2)) fixed;background-color:var(--o1);overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 34px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff}
+.top svg{height:30px;width:auto}
+.pill{background:#fff;color:var(--o1);border-radius:40px;padding:6px 16px;font-weight:800;font-size:15px;font-family:'Onest',sans-serif}
+h1{font-family:'Oswald',sans-serif;color:#fff;text-transform:uppercase;text-align:center;margin:0;font-size:clamp(36px,9vw,60px);line-height:1;letter-spacing:1px}
+.sub{color:#fff;text-align:center;margin:-4px 0 0;font-size:17px;font-weight:500}
+.card{background:var(--card);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 30px rgba(80,20,0,.18)}
+.hint{font-size:15.5px;line-height:1.45;color:var(--muted);background:var(--peach);border-left:6px solid var(--o1);border-radius:0 12px 12px 0;padding:10px 14px}
+.hint b{color:var(--ink)}
+.q{font-family:'Onest',sans-serif;font-weight:800;font-size:clamp(20px,4.6vw,25px);line-height:1.25}
+.q span{color:var(--o1)}
+.lbl{font-family:'Onest',sans-serif;font-weight:800;font-size:16px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 14px;font-family:'Onest',sans-serif;font-weight:800;font-size:15px;cursor:pointer;min-height:42px}
+.chip[aria-pressed="true"]{background:var(--o1);border-color:var(--o1);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mode{border:3px solid var(--line);background:var(--soft);border-radius:18px;padding:12px;text-align:left;cursor:pointer;color:var(--ink);font-family:'Golos Text',sans-serif}
+.mode b{display:block;font-family:'Onest',sans-serif;font-weight:800;font-size:17px;margin-bottom:3px}
+.mode small{font-size:13.5px;color:var(--muted);line-height:1.3;display:block}
+.mode[aria-pressed="true"]{border-color:var(--o1);background:var(--peach)}
+.btn{font-family:'Onest',sans-serif;font-weight:800;font-size:18px;border:0;cursor:pointer;color:#fff;border-radius:16px;padding:13px 20px;background:linear-gradient(180deg,var(--o1),var(--o2));box-shadow:0 4px 0 #b8330a;min-height:48px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b8330a}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.photo{position:relative;border-radius:20px;overflow:hidden;background:var(--soft);aspect-ratio:4/3;border:3px solid var(--line)}
+.photo svg{width:100%;height:100%;display:block;background:#fff}
+.tile svg{width:100%;aspect-ratio:1;display:block;background:#fff}
+.photo img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.photo .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+.src{font-size:12.5px;color:var(--muted);text-align:right;margin-top:-8px}
+.src a{color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;background:var(--soft);border:3px solid transparent;border-radius:16px;padding:10px 12px;font-family:'Golos Text',sans-serif;font-weight:600;font-size:17px;color:var(--ink);cursor:pointer;min-height:56px}
+.opt .let{flex:0 0 34px;height:34px;border-radius:10px;background:linear-gradient(180deg,var(--o1),var(--o2));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Onest',sans-serif;font-weight:900;box-shadow:0 3px 0 #b8330a}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:focus-visible,.btn:focus-visible,.chip:focus-visible,.mode:focus-visible{outline:3px solid #5B2A92;outline-offset:2px}
+.msg{font-family:'Onest',sans-serif;font-weight:800;font-size:17px;text-align:center;padding:10px;border-radius:14px}
+.msg.ok{background:var(--okbg);color:var(--ok)}.msg.bad{background:var(--badbg);color:var(--bad)}
+.info{font-size:15.5px;line-height:1.45;text-align:center;color:var(--muted)}
+.info b{color:var(--ink)}
+.prog{height:10px;background:rgba(255,255,255,.4);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .3s}
+.big{font-family:'Oswald',sans-serif;font-size:64px;color:var(--o1);line-height:1;text-align:center}
+.end{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:var(--soft);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tile img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;display:block}
+.tile div{padding:8px 10px;font-weight:700;font-size:14.5px;line-height:1.25}
+.tile small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
+.fact{font-size:15.5px;line-height:1.45;background:var(--peach);border-left:6px solid var(--o1);border-radius:0 12px 12px 0;padding:10px 14px;margin-top:10px;text-align:left}
+.fact b{color:var(--o1)}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.det figure{margin:0;background:var(--soft);border-radius:14px;overflow:hidden}
+.det img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#fff}
+.det figcaption{font-size:13px;font-weight:700;padding:6px 8px}
+.det figcaption a{color:var(--muted);font-weight:500}
+.tile{cursor:pointer;border:0;padding:0;text-align:left;font:inherit;color:inherit}
+.more{font-size:12.5px;color:var(--o1);font-weight:700;margin-top:3px;display:block}
+.ov{position:fixed;inset:0;background:rgba(20,8,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
+.ov .card{width:100%;max-width:560px;max-height:92vh;overflow:auto}
+.x{align-self:flex-end;border:0;background:var(--soft);color:var(--ink);border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer;flex:0 0 auto}
+@media (min-width:700px){.ov{align-items:center}}
+.mod{margin:10px 0 0;background:#fff;border:3px solid var(--line);border-radius:16px;overflow:hidden}
+.mod figcaption{font-family:'Onest',sans-serif;font-weight:800;font-size:15px;padding:8px 12px;background:var(--soft);color:var(--ink)}
+.mod svg{display:block;width:100%;height:auto}
+.mod ol{margin:0;padding:8px 12px 12px 34px;font-size:15px;line-height:1.4}
+.mod li::marker{color:var(--o1);font-weight:800}
+.foot{color:#fff;text-align:center;font-size:13px;opacity:.9}
+.foot a{color:#fff}
+@media (max-width:520px){.modes{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.opt{font-size:16px}}
+
+.sheet{display:grid;gap:14px}
+.pc{border:2px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:560px){.pc{grid-template-columns:1fr}}
+.pc .ph{border-radius:16px;overflow:hidden;background:#fff;border:2px solid var(--line);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.pc .ph img{width:100%;height:100%;object-fit:contain}
+.pc h3{margin:0 0 4px;font:800 21px/1.2 Onest,sans-serif}
+.pc .cl{color:var(--muted,#7a7486);font-weight:600;font-size:14px;margin-bottom:8px}
+.pc dl{margin:0;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:6px 10px;font-size:15px}
+@media(max-width:560px){.pc dl{grid-template-columns:1fr}.pc dt{margin-top:4px}}
+.pc dt{font-weight:700;color:#c94300}
+.pc dd{margin:0}
+.cycbtn{margin-top:10px}
+.photo.noimg{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><svg  aria-label="znohub" viewBox="0 0 155 34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.5057 32.7635H0L9.85114 15.252H0V9.27574H19.5057L9.65455 26.7872H19.5057V32.7635Z" fill="currentColor"/><path d="M28.7889 32.7635H22.8258V9.23179H24.2674L26.2333 11.5169C27.1944 10.638 28.2792 9.96418 29.4879 9.49545C30.7111 9.01207 31.9852 8.77039 33.3104 8.77039C34.7374 8.77039 36.0844 9.04869 37.3513 9.60531C38.6182 10.1473 39.7249 10.9016 40.6714 11.8684C41.618 12.8205 42.3606 13.9411 42.8994 15.2301C43.4528 16.5044 43.7294 17.8667 43.7294 19.3168V32.7635H37.7663V19.3168C37.7663 18.7016 37.6498 18.123 37.4168 17.5811C37.1839 17.0244 36.8635 16.5411 36.4558 16.1309C36.048 15.7208 35.5748 15.3985 35.036 15.1642C34.4972 14.9298 33.922 14.8126 33.3104 14.8126C32.6842 14.8126 32.0945 14.9298 31.5411 15.1642C30.9878 15.3985 30.5072 15.7208 30.0995 16.1309C29.6917 16.5411 29.3714 17.0244 29.1384 17.5811C28.9054 18.123 28.7889 18.7016 28.7889 19.3168V32.7635Z" fill="currentColor"/><path d="M76.7802 32.7147H70.8203V0H76.7802V10.3367C77.4934 9.79767 78.2284 9.41887 78.9852 9.20034C79.742 8.96723 80.5134 8.85068 81.2993 8.85068C82.7401 8.85068 84.0937 9.12749 85.3599 9.68112C86.6261 10.2202 87.7249 10.9705 88.6564 11.932C89.6024 12.879 90.3447 13.9935 90.8832 15.2756C91.4362 16.5431 91.7127 17.898 91.7127 19.3404V32.7147H85.7092V19.3404H85.7528C85.7528 18.7285 85.6364 18.153 85.4035 17.6139C85.1707 17.0603 84.8505 16.5795 84.443 16.1716C84.0354 15.7637 83.5624 15.4432 83.0239 15.2101C82.4854 14.977 81.9105 14.8604 81.2993 14.8604C80.6734 14.8604 80.084 14.977 79.5309 15.2101C78.9779 15.4432 78.4976 15.7637 78.0901 16.1716C77.6826 16.5795 77.3624 17.0603 77.1295 17.6139C76.8967 18.153 76.7802 18.7285 76.7802 19.3404V32.7147Z" fill="currentColor"/><path d="M112.976 29.983C112.496 30.4201 111.979 30.8353 111.426 31.2287C110.888 31.6075 110.32 31.9426 109.723 32.234C109.127 32.5108 108.508 32.7293 107.868 32.8896C107.242 33.0644 106.602 33.1518 105.947 33.1518C104.506 33.1518 103.152 32.8969 101.886 32.3869C100.62 31.877 99.5065 31.1559 98.5459 30.2234C97.5999 29.2765 96.8503 28.1328 96.2973 26.7924C95.7588 25.4375 95.4895 23.9223 95.4895 22.2469V9.30961H101.428V22.2469C101.428 23.0336 101.544 23.7402 101.777 24.3667C102.024 24.9786 102.352 25.4958 102.759 25.9183C103.167 26.3408 103.64 26.6613 104.178 26.8798C104.731 27.0984 105.321 27.2076 105.947 27.2076C106.558 27.2076 107.133 27.0692 107.671 26.7924C108.224 26.5011 108.705 26.1223 109.112 25.656C109.52 25.1898 109.84 24.6654 110.073 24.0826C110.306 23.4853 110.422 22.8734 110.422 22.2469V9.30961H116.382V32.7147H114.941L112.976 29.983Z" fill="currentColor"/><path d="M144.348 20.8046C144.348 22.6403 144.035 24.3157 143.409 25.8309C142.783 27.3461 141.932 28.65 140.855 29.7427C139.778 30.8208 138.511 31.6585 137.056 32.2558C135.615 32.8531 134.065 33.1518 132.406 33.1518C130.761 33.1518 129.211 32.8459 127.756 32.234C126.315 31.6221 125.049 30.7698 123.957 29.6771C122.88 28.5844 122.029 27.2878 121.403 25.7872C120.777 24.272 120.464 22.6111 120.464 20.8046V0H126.446V10.9268C126.766 10.5188 127.152 10.1546 127.603 9.83409C128.069 9.51357 128.564 9.25133 129.088 9.04736C129.626 8.8434 130.179 8.69042 130.747 8.58844C131.314 8.47189 131.868 8.41361 132.406 8.41361C134.065 8.41361 135.615 8.72684 137.056 9.35331C138.511 9.96521 139.778 10.8248 140.855 11.932C141.932 13.0393 142.783 14.3505 143.409 15.8657C144.035 17.3663 144.348 19.0126 144.348 20.8046ZM138.344 20.8046C138.344 19.9013 138.184 19.0636 137.864 18.2914C137.558 17.5047 137.136 16.8272 136.598 16.259C136.059 15.6908 135.426 15.2465 134.698 14.926C133.985 14.6054 133.221 14.4452 132.406 14.4452C131.591 14.4452 130.82 14.6273 130.092 14.9915C129.379 15.3412 128.753 15.8147 128.214 16.412C127.676 16.9948 127.254 17.6722 126.948 18.4444C126.643 19.202 126.49 19.9887 126.49 20.8046C126.49 21.7078 126.643 22.5456 126.948 23.3177C127.254 24.0899 127.676 24.7601 128.214 25.3282C128.753 25.8964 129.379 26.3481 130.092 26.6832C130.82 27.0037 131.591 27.1639 132.406 27.1639C133.221 27.1639 133.985 27.0037 134.698 26.6832C135.426 26.3481 136.059 25.8964 136.598 25.3282C137.136 24.7601 137.558 24.0899 137.864 23.3177C138.184 22.5456 138.344 21.7078 138.344 20.8046Z" fill="currentColor"/><path d="M57.338 32.1192C63.6429 32.1192 68.7541 27.0078 68.7541 20.7031C68.7541 14.3983 63.6429 9.28699 57.338 9.28699C51.033 9.28699 45.9219 14.3983 45.9219 20.7031C45.9219 27.0078 51.033 32.1192 57.338 32.1192ZM56.9054 14.5205C56.2321 13.9369 55.2133 14.0096 54.6298 14.6829C54.0464 15.3561 54.1192 16.375 54.7925 16.9586L58.91 20.5271L54.7368 24.4979C54.0914 25.1121 54.0661 26.1334 54.6803 26.7785C55.2944 27.4242 56.3156 27.4494 56.961 26.8353L62.2228 21.8281C63.0186 21.071 62.9889 19.7928 62.1587 19.073L56.9054 14.5205Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path d="M154.666 28.6362C154.666 30.9159 152.847 32.764 150.602 32.764C148.358 32.764 146.539 30.9159 146.539 28.6362C146.539 26.3564 148.358 24.5083 150.602 24.5083C152.847 24.5083 154.666 26.3564 154.666 28.6362Z" fill="currentColor"/></svg><div class="pill" id="pill">Старт</div></div>
+  <h1>Плоскі черви</h1>
+  <p class="sub">Хазяї, зараження, хвороби й будова — за конспектом</p>
+  <div class="prog" id="progw" hidden><i id="prog"></i></div>
+  <main class="card" id="app"></main>
+  <p class="foot">Малюнки — з конспекту «Плоскі черви» (katya_znohub_bio).</p>
+</div>
+<script>
+const P=[
+ {id:"plan",n:"Планарія молочна",cls:"Війчасті черви",img:"planariia",free:true,
+  habitat:"прісні водойми",
+  fact:"Вільноживучий плоский черв: хижак, рухається завдяки війкам, має очі; дуже висока здатність до регенерації."},
+ {id:"pech",n:"Печінковий сисун",cls:"Сисуни",img:"pechinkovyi",cyc:"pechinkovyi-cykl",
+  dis:"фасціольоз",inter:"малий ставковик",main:"велика рогата худоба, вівці, свині (і людина)",
+  how:"Пиття сирої води з водойм або поїдання трави чи немитої зелені з личинками",
+  loc:"жовчні протоки печінки",
+  fact:"Яйця з фекаліями потрапляють у воду → личинка проникає в малого ставковика → личинки виходять на траву біля води → худоба й людина ковтають їх з водою чи травою."},
+ {id:"kot",n:"Котячий сисун",cls:"Сисуни",img:"kotiachyi",cyc:"kotiachyi-cykl",
+  dis:"опісторхоз",inter:"1-й — молюск бітинія, 2-й — коропові риби",main:"людина й хижі (рибоїдні) ссавці — коти, собаки",
+  how:"Вживання сирої, в’яленої чи погано просмаженої коропової риби",
+  loc:"жовчні протоки печінки й підшлункова залоза",
+  fact:"Два проміжні хазяї: спочатку молюск бітинія, потім коропова риба. Людина заражається, з’ївши недостатньо оброблену рибу."},
+ {id:"byk",n:"Бичачий ціп’як",cls:"Стьожкові черви",img:"bychachyi",cyc:"bychachyi-cykl",
+  dis:"теніаринхоз",inter:"велика рогата худоба",main:"людина",
+  how:"Вживання недостатньо просмаженої чи провареної яловичини з фінами",
+  loc:"тонкий кишечник людини",
+  fact:"Неозброєний: на голівці (сколексі) лише 4 присоски, без гачків. Фіни розвиваються в м’язах корів."},
+ {id:"svyn",n:"Свинячий ціп’як",cls:"Стьожкові черви",img:"svyniachyi",cyc:"svyniachyi-cykl",
+  dis:"теніоз",inter:"свині",main:"людина",
+  how:"Вживання недостатньо просмаженої чи провареної свинини з фінами",
+  loc:"тонкий кишечник людини",
+  fact:"Озброєний: на голівці 4 присоски й два ряди гачків. Фіни розвиваються в м’язах свиней."},
+ {id:"stozh",n:"Стьожак широкий",cls:"Стьожкові черви",img:"stozhak",cyc:"stozhak-cykl",
+  dis:"дифілоботріоз",inter:"1-й — рачок циклоп, 2-й — риба",main:"людина й рибоїдні ссавці",
+  how:"Вживання сирої чи недостатньо обробленої риби (щуки, окуня тощо) з личинками",
+  loc:"тонкий кишечник",
+  fact:"Найдовший паразит людини (до 10 м і більше). Два проміжні хазяї: рачок циклоп, а потім риба."},
+ {id:"ekh",n:"Ехінокок",cls:"Стьожкові черви",img:"ekhinokok",cyc:"ekhinokok-cykl",
+  dis:"ехінококоз",inter:"людина, велика рогата худоба, вівці, свині",main:"хижі ссавці — собаки, вовки",
+  how:"Контакт із хворими собаками (яйця на шерсті), брудні руки, немита зелень чи вода з яйцями",
+  loc:"у людини — ехінококовий міхур у печінці чи легенях; дорослий черв — у кишечнику собаки",
+  fact:"Тут людина — ПРОМІЖНИЙ хазяїн: у її печінці чи легенях утворюється ехінококовий міхур (різновид фіни). Дорослий черв живе в кишечнику собак і вовків."}
+];
+// загальні питання: [тема, питання, правильна, [хибні], пояснення, картинка?]
+const G=[
+ ["Будова","Яка симетрія тіла плоских червів?","двобічна",["радіальна","променева п’ятипроменева","відсутня"],"Плоскі черви — перші тварини з двобічною симетрією тіла."],
+ ["Будова","Що заповнює простір між органами плоских червів?","паренхіма (порожнини тіла немає)",["первинна порожнина тіла","вторинна порожнина (цілом)","гемолімфа"],"Порожнини тіла немає — простір заповнює паренхіма."],
+ ["Будова","Скільки зародкових листків у плоских червів?","три — ектодерма, ентодерма, мезодерма",["два — ектодерма й ентодерма","один","чотири"],"Плоскі черви — тришарові тварини: між екто- та ентодермою з’являється мезодерма."],
+ ["Будова","Яка травна система в плоских червів?","сліпо-замкнена: рештки виходять через рот",["наскрізна з анальним отвором","її немає в жодного представника","замкнена в кільце"],"Кишечник має лише передній і середній відділи, тож неперетравлені рештки видаляються через ротовий отвір. У стьожкових кишечника немає зовсім."],
+ ["Будова","Яких систем органів немає в плоских червів?","кровоносної та дихальної",["нервової та видільної","травної та статевої","м’язової та нервової"],"Речовини переносяться дифузією, а дихають плоскі черви всією поверхнею тіла."],
+ ["Будова","Чим утворена видільна система плоских червів?","протонефридіями",["метанефридіями","мальпігієвими судинами","нирками"],"Протонефридії — система трубочок по всьому тілу, що виводять продукти обміну."],
+ ["Будова","Як побудована нервова система плоских червів?","два головні вузли й нервові стовбури від них",["дифузна нервова сітка","черевний нервовий ланцюжок","головний і спинний мозок"],"Центральна частина — два нервові вузли в голові, від них відходять нервові стовбури."],
+ ["Будова","Як називаються органи рівноваги плоских червів?","статоцисти",["сенсили","параподії","протонефридії"],"Статоцисти — органи рівноваги, а сенсили — чутливі війки."],
+ ["Будова","Які м’язи входять до шкірно-м’язового мішка плоских червів?","кільцеві, поздовжні й косі",["лише кільцеві","лише поздовжні","посмуговані скелетні"],"Під покривними клітинами лежать три шари м’язів: кільцеві, поздовжні та косі (діагональні)."],
+ ["Будова","Більшість плоских червів за способом розмноження —","гермафродити",["роздільностатеві з диморфізмом","розмножуються лише брунькуванням","партеногенетичні"],"Плоскі черви — гермафродити: в одній особині є і чоловіча, і жіноча статева система."],
+ ["Будова","Який із цих плоских червів — вільноживучий?","планарія молочна",["печінковий сисун","бичачий ціп’як","ехінокок"],"Планарія живе в прісних водоймах і полює на дрібних тварин. Сисуни й стьожкові — паразити."],
+ ["Хазяї","Проміжний хазяїн — це організм, у якому паразит","розмножується нестатево (розвиваються личинки)",["розмножується статево","лише живиться, не розмножуючись","утворює яйця"],"У проміжному хазяїні розвиваються личинкові стадії й іде нестатеве розмноження."],
+ ["Хазяї","Основний (остаточний) хазяїн — це організм, у якому паразит","розмножується статево",["розмножується нестатево","перебуває лише у вигляді фіни","ніколи не потрапляє в кишечник"],"В основному хазяїні живе статевозріла форма, яка утворює яйця."],
+ ["Хазяї","Для якого паразита людина є ПРОМІЖНИМ хазяїном?","ехінокок",["бичачий ціп’як","стьожак широкий","котячий сисун"],"У людини розвивається ехінококовий міхур, а основний хазяїн — собака."],
+ ["Хазяї","Який паразит має ДВОХ проміжних хазяїв: рачка циклопа й рибу?","стьожак широкий",["котячий сисун","ехінокок","свинячий ціп’як"],"Стьожак: яйце → личинка в циклопі → личинка в рибі → дорослий черв у людини."],
+ ["Хазяї","Для якого паразита молюск бітинія — перший проміжний хазяїн?","котячий сисун",["печінковий сисун","стьожак широкий","бичачий ціп’як"],"Котячий сисун: бітинія → коропова риба → людина чи кіт."],
+ ["Хазяї","Для якого паразита малий ставковик — проміжний хазяїн?","печінковий сисун",["котячий сисун","ехінокок","свинячий ціп’як"],"Личинки печінкового сисуна розвиваються в малому ставковику."],
+ ["Хазяї","Хто основний хазяїн ехінокока?","собака (вовк, інші хижі ссавці)",["людина","корова","свиня"],"Дорослий ехінокок живе в кишечнику собак і вовків."],
+ ["Будова","Як називається друга личинкова стадія ціп’яків, що розвивається в м’язах проміжного хазяїна?","фіна",["ехінококовий міхур","церкарія","трохофора"],"Фіна — пухирець із голівкою паразита всередині, розташовується в м’язах корови чи свині."],
+ ["Будова","Який ціп’як називають озброєним?","свинячий — має гачки на голівці",["бичачий — має гачки","бичачий — має лише присоски","ехінокок — без присосок"],"Свинячий ціп’як: 4 присоски + 2 ряди гачків. Бичачий — лише 4 присоски (неозброєний)."],
+ ["Будова","Що є на голівці бичачого ціп’яка?","лише 4 присоски, без гачків",["4 присоски й 2 ряди гачків","лише гачки","ротова й черевна присоски"],"Бичачий ціп’як — неозброєний."],
+ ["Будова","Яке тіло мають стьожкові черви?","стрічкоподібне, складене з члеників",["листоподібне, несегментоване","циліндричне з кутикулою","кільчасте з параподіями"],"Тіло стьожкових — стробіла з багатьох члеників (проглотид). Кишечника в них немає: живляться всією поверхнею тіла."],
+ ["Зараження","Де утворюється ехінококовий міхур у людини?","у печінці або легенях",["у тонкому кишечнику","у м’язах ніг","у шлунку"],"Яйця потрапляють у кишечник, личинки з кров’ю заносяться в печінку чи легені, де росте міхур."],
+ ["Зараження","Чому небезпечно їсти сиру чи в’ялену коропову рибу?","можна заразитися котячим сисуном (опісторхоз)",["можна заразитися печінковим сисуном","можна заразитися бичачим ціп’яком","можна заразитися ехінококом"],"Коропові риби — другий проміжний хазяїн котячого сисуна."],
+ ["Зараження","Як найчастіше людина заражається ехінококом?","через контакт із хворими собаками й брудні руки",["з’ївши погано просмажену яловичину","з’ївши сиру рибу","через укус комара"],"Яйця ехінокока прилипають до шерсті собак і потрапляють у рот із брудних рук."]
+];
+
+(function(){
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+const IMG=k=>"img/"+k+".jpg";
+const im=(k,alt)=>`<img src="${IMG(k)}" alt="${esc(alt)}" onerror="this.closest('.photo,.ph').classList.add('noimg');this.remove()">`;
+const PAR=P.filter(p=>!p.free);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function others(p,key){return uniq(PAR.filter(x=>x!==p&&x[key]&&x[key]!==p[key]).map(x=>x[key]));}
+function mk(topic,q,right,wrong,exp,img){return {topic,q,right,opts:shuffle([right,...shuffle(wrong).slice(0,3)]),exp,img};}
+function build(){
+  const Q=[];
+  PAR.forEach(p=>{
+    const nm=p.n.toLowerCase();
+    Q.push(mk("Зараження",`Яке захворювання спричиняє <span>${esc(nm)}</span>?`,p.dis,others(p,"dis"),p.fact));
+    Q.push(mk("Зараження",`Хто є збудником захворювання «<span>${esc(p.dis)}</span>»?`,p.n,PAR.filter(x=>x!==p).map(x=>x.n),p.fact));
+    Q.push(mk("Хазяї",`Хто <span>основний</span> хазяїн — ${esc(nm)}?`,cap(p.main),others(p,"main").map(cap),"Основний хазяїн — той, у кому паразит розмножується статево. "+p.fact));
+    Q.push(mk("Хазяї",`Хто <span>проміжний</span> хазяїн — ${esc(nm)}?`,cap(p.inter),others(p,"inter").map(cap),"Проміжний хазяїн — той, у кому розвиваються личинки. "+p.fact));
+    Q.push(mk("Зараження",`Як людина заражається — <span>${esc(nm)}</span>?`,p.how,others(p,"how"),p.fact));
+    if(p.cyc)Q.push(mk("Малюнки",`Чий <span>цикл розвитку</span> зображено?`,p.n,PAR.filter(x=>x!==p).map(x=>x.n),p.fact,p.cyc));
+  });
+  P.forEach(p=>Q.push(mk("Малюнки",`Хто <span>зображений</span> на малюнку?`,p.n,P.filter(x=>x!==p).map(x=>x.n),p.fact,p.img)));
+  G.forEach(g=>Q.push(mk(g[0],esc(g[1]),g[2],g[3],g[4])));
+  return Q;
+}
+let TOPICS=["Хазяї","Зараження","Малюнки","Будова"];
+let sel=new Set(TOPICS),N=15,round=[],qi=0,score=0,answered=false,mistakes=[];
+const setTop=t=>document.getElementById("pill").textContent=t;
+const pool=()=>build().filter(q=>sel.has(q.topic));
+function home(){
+  document.getElementById("progw").hidden=true;setTop("Старт");const n=pool().length;
+  app.innerHTML=`<div class="hint"><b>Що тут є:</b> планарія, печінковий і котячий сисуни, бичачий і свинячий ціп’яки, стьожак широкий та ехінокок — хазяї, зараження, хвороби, малюнки й будова.</div>
+  <div class="lbl">Теми</div>
+  <div class="chips">${TOPICS.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${sel.has(t)}">${t}</button>`).join("")}</div>
+  <div class="info">Питань у темах: <b>${n}</b> · у раунді ${Math.min(N,n)}</div>
+  <div class="row"><button class="btn" id="go">Почати →</button><button class="btn ghost" id="sh">Шпаргалка</button></div>`;
+  app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(sel.has(t)){if(sel.size>1)sel.delete(t);}else sel.add(t);home();});
+  document.getElementById("go").onclick=start;document.getElementById("sh").onclick=sheet;
+}
+function start(){round=shuffle(pool()).slice(0,N);qi=0;score=0;mistakes=[];document.getElementById("progw").hidden=false;ask();}
+function ask(){
+  answered=false;const q=round[qi];
+  setTop(`${qi+1} / ${round.length}`);document.getElementById("prog").style.width=(qi/round.length*100)+"%";
+  app.innerHTML=`<div class="q">${q.q}</div>${q.img?`<div class="photo">${im(q.img,"Малюнок")}</div>`:""}
+  <div class="opts">${q.opts.map((t,i)=>`<button class="opt" data-i="${i}"><span class="let">${"АБВГ"[i]}</span><span>${esc(t)}</span></button>`).join("")}</div><div id="res"></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function pick(i){
+  if(answered)return;answered=true;const q=round[qi],ok=q.opts[i]===q.right;
+  if(ok)score++;else mistakes.push(q);
+  app.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.right)b.classList.add("ok");else if(j===i)b.classList.add("bad");});
+  document.getElementById("res").innerHTML=`<div class="msg ${ok?"ok":"bad"}">${ok?"Правильно!":"Ні, правильна відповідь — "+esc(q.right)}</div>
+  <div class="fact"><b>Запам'ятай:</b> ${esc(q.exp)}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="nx">${qi===round.length-1?"Результат":"Далі →"}</button></div>`;
+  const nx=document.getElementById("nx");nx.focus({preventScroll:true});
+  nx.onclick=()=>{qi++;if(qi<round.length)ask();else end();window.scrollTo({top:0,behavior:"smooth"});};
+}
+function end(){
+  document.getElementById("prog").style.width="100%";setTop("Результат");
+  const t=round.length,msg=score===t?"Ідеально! Плоских червів ти знаєш 🪱":score>=t*0.7?"Чудово! Переглянь питання з помилками.":"Повтори шпаргалку й спробуй ще раз.";
+  app.innerHTML=`<div class="end"><div class="q">Раунд завершено!</div><div class="big">${score} / ${t}</div><p style="margin:0;font-size:17px">${msg}</p></div>
+  ${mistakes.length?`<div class="lbl">Повтори</div>${mistakes.map(q=>`<div class="fact" style="margin-bottom:8px"><b>${q.q.replace(/<[^>]+>/g,"")}</b><br>${esc(q.right)}</div>`).join("")}`:""}
+  <div class="row"><button class="btn" id="again">Ще раунд</button><button class="btn ghost" id="home">До меню</button></div>`;
+  document.getElementById("again").onclick=start;document.getElementById("home").onclick=home;
+}
+function sheet(){
+  setTop("Шпаргалка");
+  const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
+  app.innerHTML=`<div class="row" style="justify-content:flex-start"><button class="btn ghost" id="home">← Назад</button></div>
+  <div class="sheet">${P.map(p=>`<div class="pc"><div class="ph">${im(p.img,p.n)}</div><div><h3>${esc(p.n)}</h3><div class="cl">${esc(p.cls)}${p.free?" · вільноживучий":""}</div>
+  <dl>${row("Хвороба",p.dis)}${row("Проміжний хазяїн",p.inter&&cap(p.inter))}${row("Основний хазяїн",p.main&&cap(p.main))}${row("Як заражаються",p.how)}${row("Де паразитує",p.loc&&cap(p.loc))}${row("Де живе",p.habitat&&cap(p.habitat))}</dl>
+  <div class="fact" style="margin-top:10px"><b>Запам'ятай:</b> ${esc(p.fact)}</div>
+  ${p.cyc?`<button class="btn ghost cycbtn" data-c="${p.cyc}" data-n="${esc(p.n)}">Цикл розвитку</button>`:""}</div></div>`).join("")}</div>
+  <div class="row"><button class="btn" id="go2">До тренування</button></div>`;
+  app.querySelectorAll(".cycbtn").forEach(b=>b.onclick=()=>{const ov=document.createElement("div");ov.className="ov";ov.innerHTML=`<div class="card" role="dialog" aria-modal="true"><button class="x" aria-label="Закрити">×</button><div class="q">Цикл розвитку: ${esc(b.dataset.n)}</div><div class="photo">${im(b.dataset.c,"Цикл розвитку")}</div></div>`;const close=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)close();};ov.querySelector(".x").onclick=close;document.body.appendChild(ov);ov.querySelector(".x").focus();});
+  document.getElementById("home").onclick=home;document.getElementById("go2").onclick=start;
+}
+home();
+{const pr=new Image();pr.onerror=()=>{TOPICS=TOPICS.filter(x=>x!=="Малюнки");sel.delete("Малюнки");if(!round.length)home();};pr.src=IMG("planariia");}
+})();
+</script>
+</body>
+</html>
