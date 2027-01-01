@@ -20,13 +20,15 @@ h1{font-family:'Oswald';color:#fff;text-transform:uppercase;text-align:center;ma
 .prog{height:10px;background:rgba(255,255,255,.4);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .3s}
 .card{background:#fff;border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 30px rgba(80,20,0,.18)}
 .stage{display:flex;align-items:flex-end;gap:10px}
-.hat{width:130px;flex:none;transform-origin:50% 90%}
+.hat{width:110px;flex:none;transform-origin:50% 90%}
 .hat.talk{animation:t .5s ease-in-out 2}@keyframes t{50%{transform:rotate(-6deg) scale(1.04)}}
 .bub{position:relative;flex:1;background:var(--peach);border:3px solid #6B4226;border-radius:20px;padding:12px 14px;font-family:'Onest';font-weight:800;font-size:17px;line-height:1.35;margin-bottom:40px}
 .bub:after{content:"";position:absolute;left:-14px;bottom:18px;border:10px solid transparent;border-right-color:#6B4226}
 .who{text-align:center;background:var(--soft);border-radius:20px;padding:16px 12px}
 .who small{display:block;font-family:'Onest';font-weight:800;color:var(--muted);font-size:14px;margin-bottom:4px}
 .who b{font-family:'Oswald';font-size:clamp(28px,7.5vw,40px);line-height:1.05;display:block}
+.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;margin:0 0 10px;background:#e9e6ee}
+.cap{font-size:12px;color:#8a8490;margin-top:6px}
 .who b.f{font-family:'Onest';font-weight:800;font-size:clamp(19px,5vw,23px);line-height:1.3}
 .houses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .h{border:0;border-radius:18px 18px 10px 10px;color:#fff;padding:12px 6px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Onest';font-weight:900;font-size:clamp(11.5px,3.2vw,16px);letter-spacing:-.2px;padding-left:3px;padding-right:3px;box-shadow:0 4px 0 rgba(0,0,0,.25);min-height:110px;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%)}
@@ -49,9 +51,10 @@ h1{font-family:'Oswald';color:#fff;text-transform:uppercase;text-align:center;ma
 <h1>Сортувальний капелюх</h1>
 <div class="prog" id="pw" hidden><i id="pr"></i></div>
 <main class="card" id="app" aria-live="polite"></main>
+<div style="text-align:center;color:rgba(255,255,255,.85);font-size:12px">Фото: Wikimedia Commons (CC BY-SA)</div>
 </div>
 <script>
-const D={"H":{"r":"Ракоподібні","p":"Павукоподібні","k":"Комахи"},"WHY":{"r":"дві пари вусиків, головогруди й черевце, дихають зябрами","p":"чотири пари ходильних ніг і жодних вусиків","k":"три пари ніг, одна пара вусиків, тіло з голови, грудей і черевця"},"C":[["Річковий рак","r",""],["Краб","r",""],["Креветка","r",""],["Мокриця","r","Живе на суші, але це ракоподібне — дихає видозміненими зябрами."],["Дафнія","r","Крихітний рачок планктону — «водяна блоха», хоча не комаха."],["Циклоп","r","Рачок планктону і проміжний хазяїн стьожака широкого."],["Павук-хрестовик","p",""],["Іксодовий кліщ","p","Кліщ — не комаха: у дорослого 4 пари ніг."],["Скорпіон","p","Клешні — це педипальпи, а ходильних ніг 4 пари."],["Сінокосець","p","Схожий на павука з дуже довгими ногами — теж 4 пари."],["Коростяний свербун","p","Мікроскопічний кліщ, збудник корости."],["Травневий хрущ","k",""],["Бджола медоносна","k",""],["Капустяний білан","k",""],["Малярійний комар","k","Переносник малярії — комаха з однією парою крил."],["Сарана","k",""],["Бабка","k",""],["Мураха","k","Навіть без крил — це комаха: 3 пари ніг."]],"F":[["Має 4 пари ходильних ніг і не має вусиків","p"],["Має 2 пари вусиків і дихає зябрами","r"],["Тіло з голови, грудей і черевця, 3 пари ніг","k"],["Має крила й одну пару вусиків","k"],["Має павутинні бородавки й отруйні хеліцери","p"],["Головогруди вкриті панцирем з вапном, 5 пар ходильних ніг","r"],["Розвиток з повним перетворенням: яйце — личинка — лялечка — імаго","k"],["Органи дихання — легеневі мішки й трахеї, немає вусиків","p"]]}, HAT=`<svg viewBox="0 0 240 200" class="hat" xmlns="http://www.w3.org/2000/svg"><g stroke="#6B4226" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+const D={"IMG":{"Річковий рак":"rak","Краб":"krab","Креветка":"krev","Мокриця":"mokr","Дафнія":"dafn","Циклоп":"cykl","Павук-хрестовик":"khrest","Іксодовий кліщ":"klisch","Скорпіон":"skorp","Сінокосець":"sinok","Коростяний свербун":"sverb","Травневий хрущ":"khrusch","Бджола медоносна":"bdzh","Капустяний білан":"bilan","Малярійний комар":"komar","Сарана":"saran","Бабка":"babka","Мураха":"murakha"},"H":{"r":"Ракоподібні","p":"Павукоподібні","k":"Комахи"},"WHY":{"r":"дві пари вусиків, головогруди й черевце, дихають зябрами","p":"чотири пари ходильних ніг і жодних вусиків","k":"три пари ніг, одна пара вусиків, тіло з голови, грудей і черевця"},"C":[["Річковий рак","r",""],["Краб","r",""],["Креветка","r",""],["Мокриця","r","Живе на суші, але це ракоподібне — дихає видозміненими зябрами."],["Дафнія","r","Крихітний рачок планктону — «водяна блоха», хоча не комаха."],["Циклоп","r","Рачок планктону і проміжний хазяїн стьожака широкого."],["Павук-хрестовик","p",""],["Іксодовий кліщ","p","Кліщ — не комаха: у дорослого 4 пари ніг."],["Скорпіон","p","Клешні — це педипальпи, а ходильних ніг 4 пари."],["Сінокосець","p","Схожий на павука з дуже довгими ногами — теж 4 пари."],["Коростяний свербун","p","Мікроскопічний кліщ, збудник корости."],["Травневий хрущ","k",""],["Бджола медоносна","k",""],["Капустяний білан","k",""],["Малярійний комар","k","Переносник малярії — комаха з однією парою крил."],["Сарана","k",""],["Бабка","k",""],["Мураха","k","Навіть без крил — це комаха: 3 пари ніг."]],"F":[["Має 4 пари ходильних ніг і не має вусиків","p"],["Має 2 пари вусиків і дихає зябрами","r"],["Тіло з голови, грудей і черевця, 3 пари ніг","k"],["Має крила й одну пару вусиків","k"],["Має павутинні бородавки й отруйні хеліцери","p"],["Головогруди вкриті панцирем з вапном, 5 пар ходильних ніг","r"],["Розвиток з повним перетворенням: яйце — личинка — лялечка — імаго","k"],["Органи дихання — легеневі мішки й трахеї, немає вусиків","p"]]}, HAT=`<svg viewBox="0 0 240 200" class="hat" xmlns="http://www.w3.org/2000/svg"><g stroke="#6B4226" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
 <path d="M20 170 Q120 140 220 170 Q120 196 20 170Z" fill="#8B5A2B"/>
 <path d="M60 160 Q80 100 96 60 Q110 20 150 14 Q128 40 140 70 Q150 110 180 158 Q120 140 60 160Z" fill="#A86B34"/>
 <path d="M66 146 Q120 128 174 146 L178 158 Q120 140 62 158Z" fill="#ff5a0f"/>
@@ -77,14 +80,14 @@ function intro(){
 }
 function start(){
   const c=sh(D.C).slice(0,9).map(x=>({t:x[0],k:x[1],n:x[2],f:0})), f=sh(D.F).slice(0,3).map(x=>({t:x[0],k:x[1],n:"",f:1}));
-  R=sh([...c,...f]); i=0; score=0; miss=[]; by={r:[0,0],p:[0,0],k:[0,0]}; document.getElementById("pw").hidden=false; ask();
+  R=sh([...c,...f]); R.forEach(q=>{if(!q.f&&D.IMG[q.t]){const im=new Image();im.src="img/"+D.IMG[q.t]+".jpg";}}); i=0; score=0; miss=[]; by={r:[0,0],p:[0,0],k:[0,0]}; document.getElementById("pw").hidden=false; ask();
 }
 const lines=["Хм-м… складний випадок.","Ану, подивимось…","Цікаво-цікаво…","Так-так, кого ми маємо?","Ох, цей мене заплутав…"];
 function ask(){
   done=false; const q=R[i];
   document.getElementById("pill").textContent=`${i+1} / ${R.length}`; document.getElementById("pr").style.width=(i/R.length*100)+"%";
   app.innerHTML=`${stage(lines[i%lines.length]+" Куди його відправити?",false)}
-  <div class="who"><small>${q.f?"Ознаки тварини:":"Кого сортуємо:"}</small><b class="${q.f?"f":""}">${esc(q.t)}</b></div>${houses()}<div id="res"></div>`;
+  <div class="who">${!q.f&&D.IMG[q.t]?`<img class="ph" src="img/${D.IMG[q.t]}.jpg" alt="${esc(q.t)}">`:""}<small>${q.f?"Ознаки тварини:":"Кого сортуємо:"}</small><b class="${q.f?"f":""}">${esc(q.t)}</b></div>${houses()}<div id="res"></div>`;
   app.querySelectorAll(".h").forEach(b=>b.onclick=()=>pick(b.dataset.k));
 }
 function pick(k){
