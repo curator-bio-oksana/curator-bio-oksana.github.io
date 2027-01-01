@@ -108,10 +108,17 @@ function pick(k){
   const nx=document.getElementById("nx"); nx.focus({preventScroll:true});
   nx.onclick=()=>{i++; if(i<R.length)ask(); else end(); window.scrollTo({top:0,behavior:"smooth"});};
 }
+function rank(sc,t){
+  if(sc===t) return {n:"Верховний ентомолог Гоґвортсу",e:"🏆",d:"бездоганне знання всіх рядів комах"};
+  if(sc>=t-2) return {n:"Магістр комахознавства",e:"🎓",d:"майже бездоганне сортування"};
+  if(sc>=8) return {n:"Староста гуртожитку комах",e:"⭐",d:"впевнене знання рядів комах"};
+  if(sc>=6) return {n:"Учень-ентомолог",e:"📘",d:"старанність і добрий старт"};
+  return {n:"Першокурсник-дослідник",e:"🔍",d:"сміливість і цікавість до комах"};
+}
 function end(){
   document.getElementById("pr").style.width="100%"; document.getElementById("pill").textContent="Результат";
-  const t=R.length, title=score===t?"Головний ентомолог Гоґвортсу 🏆":score>=9?"Помічник капелюха 🎩":score>=6?"Учень-сортувальник 📘":"Першокурсник — ще потренуйся 🌱";
-  app.innerHTML=`${stage(score>=9?"Чудово! Я й сам би краще не розсортував.":"Непогано! Але деякі комахи потрапили не в той гуртожиток…",true)}
+  const t=R.length, title=rank(score,t).n+" "+rank(score,t).e;
+  app.innerHTML=`${stage(score>=10?"Чудово! Я й сам би краще не розсортував.":"Непогано! Але деякі комахи потрапили не в той гуртожиток…",true)}
   <div class="big">${score} / ${t}</div><div class="title">${title}</div>
   <div class="gram"><div class="gt">🎓 Отримай грамоту від капелюха</div>
   <input id="nm" maxlength="40" placeholder="Твоє ім’я та прізвище" autocomplete="name">
@@ -121,10 +128,10 @@ function end(){
   <div class="row"><button class="btn ghost" id="again">Сортувати ще</button></div>`;
   document.getElementById("again").onclick=start;
   const nm=document.getElementById("nm"); try{nm.value=localStorage.getItem("kap_name")||"";}catch(e){}
-  document.getElementById("gbtn").onclick=()=>{const n=nm.value.trim(); if(!n){nm.focus();nm.classList.add("err");return;} nm.classList.remove("err"); try{localStorage.setItem("kap_name",n);}catch(e){} makeCert(n,score,t,score===t?"Головний ентомолог Гоґвортсу":score>=9?"Помічник капелюха":score>=6?"Учень-сортувальник":"Сміливий першокурсник");};
+  document.getElementById("gbtn").onclick=()=>{const n=nm.value.trim(); if(!n){nm.focus();nm.classList.add("err");return;} nm.classList.remove("err"); try{localStorage.setItem("kap_name",n);}catch(e){} makeCert(n,score,t,rank(score,t));};
 }
 function wrap(c,text,maxW){const w=text.split(" "),lines=[];let l="";for(const x of w){const tt=l?l+" "+x:x;if(c.measureText(tt).width>maxW&&l){lines.push(l);l=x;}else l=tt;}if(l)lines.push(l);return lines;}
-async function makeCert(name,sc,tot,ttl){
+async function makeCert(name,sc,tot,rk){const ttl=rk.n;
   const out=document.getElementById("gout"); out.innerHTML='<div class="cap">Малюю грамоту…</div>';
   try{await Promise.all(['900 60px Onest','800 40px Onest','700 90px Oswald','600 30px "Golos Text"'].map(f=>document.fonts.load(f)));}catch(e){}
   const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
@@ -133,7 +140,7 @@ async function makeCert(name,sc,tot,ttl){
   rr(50,50,W-100,H-100,44);c.fillStyle="#fff";c.fill();
   rr(78,78,W-156,H-156,30);c.strokeStyle="#6B4226";c.lineWidth=5;c.setLineDash([16,12]);c.stroke();c.setLineDash([]);
   const star=(x,y,r,col)=>{c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rad=i%2?r*.38:r;c.lineTo(x+Math.cos(a-Math.PI/2)*rad,y+Math.sin(a-Math.PI/2)*rad);}c.closePath();c.fillStyle=col;c.fill();c.strokeStyle="#6B4226";c.lineWidth=3;c.stroke();};
-  star(170,190,30,"#FFC43D");star(910,200,24,"#FFC43D");star(880,1080,20,"#FFC43D");star(200,1110,26,"#FFC43D");
+  star(170,190,30,"#FFC43D");star(910,200,24,"#FFC43D");star(900,1130,20,"#FFC43D");star(180,1130,24,"#FFC43D");
   const logo=document.querySelector(".top svg");
   const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);});
   const hatS=HAT.replace('<svg ','<svg width="480" height="400" ');
@@ -142,12 +149,14 @@ async function makeCert(name,sc,tot,ttl){
   if(li)c.drawImage(li,W/2-155,120,310,68);
   if(hi)c.drawImage(hi,W/2-150,215,300,250);
   c.textAlign="center";c.fillStyle="#6B4226";c.font='700 118px Oswald';c.fillText("ГРАМОТА",W/2,570);
-  c.fillStyle="#5b5560";c.font='600 34px "Golos Text"';c.fillText("Сортувальний капелюх урочисто вручає",W/2,640);
+  c.fillStyle="#5b5560";c.font='600 34px "Golos Text"';c.fillText("Сортувальний капелюх урочисто засвідчує, що",W/2,640);
   c.fillStyle="#111";let fs=76;c.font='900 '+fs+'px Onest';while(c.measureText(name).width>W-220&&fs>40){fs-=4;c.font='900 '+fs+'px Onest';}
   c.fillText(name,W/2,745);c.strokeStyle="#ff5a0f";c.lineWidth=5;c.beginPath();c.moveTo(200,775);c.lineTo(W-200,775);c.stroke();
-  c.fillStyle="#5b5560";c.font='600 34px "Golos Text"';c.fillText("за розподіл комах між рядами та звання",W/2,845);
-  c.fillStyle="#ff5a0f";c.font='900 56px Onest';const tl=wrap(c,"«"+ttl+"»",W-220);tl.forEach((l,i)=>c.fillText(l,W/2,925+i*64));
-  const by=925+tl.length*64-10;
+  c.fillStyle="#5b5560";c.font='600 34px "Golos Text"';c.fillText("заслужено отримує звання",W/2,840);
+  c.fillStyle="#ff5a0f";c.font='900 56px Onest';const tl=wrap(c,"«"+ttl+"»",W-240);tl.forEach((l,i)=>c.fillText(l,W/2,915+i*64));
+  let yy=915+(tl.length-1)*64+58;
+  c.fillStyle="#5b5560";c.font='600 30px "Golos Text"';c.fillText("за "+rk.d,W/2,yy);
+  const by=yy+28;
   rr(W/2-150,by,300,96,26);c.fillStyle="#fff3e8";c.fill();c.strokeStyle="#6B4226";c.lineWidth=4;c.stroke();
   c.fillStyle="#111";c.font='700 64px Oswald';c.fillText(sc+" / "+tot,W/2,by+72);
   const d=new Date();const ds=d.toLocaleDateString("uk-UA",{day:"numeric",month:"long",year:"numeric"});
