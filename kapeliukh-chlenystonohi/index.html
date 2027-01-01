@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сортувальний капелюх: членистоногі</title>
+<meta name="claude:search" content="Гра-тренажер з біології для підготовки до НМТ: чарівний капелюх просить розсортувати членистоногих між трьома гуртожитками — ракоподібні, павукоподібні та комахи — за назвою або ознаками. 12 карток, пояснення й підсумковий титул. Помаранчевий картковий стиль ZNOHUB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Golos+Text:wght@400;500;600;700&family=Onest:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--o1:#ff5a0f;--o2:#ff7a1a;--ink:#111;--muted:#5b5560;--soft:#f4f2f7;--peach:#fff3e8;--ok:#2E9E4F;--okbg:#E3F6E5;--bad:#D9462B;--badbg:#FDE7E2}
+*{box-sizing:border-box;min-width:0}
+html{background:#ff7a1a}
+body{margin:0;min-height:100vh;font-family:'Golos Text',Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--o1),var(--o2)) fixed;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:20px 14px 30px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff}.top svg{height:28px;width:auto}
+.pill{background:#fff;color:var(--o1);border-radius:40px;padding:6px 14px;font-weight:900;font-size:15px;font-family:'Onest'}
+h1{font-family:'Oswald';color:#fff;text-transform:uppercase;text-align:center;margin:0;font-size:clamp(34px,9vw,54px);line-height:1}
+.prog{height:10px;background:rgba(255,255,255,.4);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .3s}
+.card{background:#fff;border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 30px rgba(80,20,0,.18)}
+.stage{display:flex;align-items:flex-end;gap:10px}
+.hat{width:110px;flex:none;transform-origin:50% 90%}
+.hat.talk{animation:t .5s ease-in-out 2}@keyframes t{50%{transform:rotate(-6deg) scale(1.04)}}
+.bub{position:relative;flex:1;background:var(--peach);border:3px solid #6B4226;border-radius:20px;padding:12px 14px;font-family:'Onest';font-weight:800;font-size:17px;line-height:1.35;margin-bottom:40px}
+.bub:after{content:"";position:absolute;left:-14px;bottom:18px;border:10px solid transparent;border-right-color:#6B4226}
+.who{text-align:center;background:var(--soft);border-radius:20px;padding:16px 12px}
+.who small{display:block;font-family:'Onest';font-weight:800;color:var(--muted);font-size:14px;margin-bottom:4px}
+.who b{font-family:'Oswald';font-size:clamp(28px,7.5vw,40px);line-height:1.05;display:block}
+.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;margin:0 0 10px;background:#e9e6ee}
+.cap{font-size:12px;color:#8a8490;margin-top:6px}
+.who b.f{font-family:'Onest';font-weight:800;font-size:clamp(19px,5vw,23px);line-height:1.3}
+.houses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.h{border:0;border-radius:18px 18px 10px 10px;color:#fff;padding:12px 6px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Onest';font-weight:900;font-size:clamp(11.5px,3.2vw,16px);letter-spacing:-.2px;padding-left:3px;padding-right:3px;box-shadow:0 4px 0 rgba(0,0,0,.25);min-height:110px;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%)}
+.h svg{width:46px;height:46px}.h:active{transform:translateY(2px)}
+.h:focus-visible,.btn:focus-visible{outline:3px solid #111;outline-offset:2px}
+.h.dim{opacity:.35}.h.win{outline:4px solid #FFC43D}
+.msg{border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.45}.msg.ok{background:var(--okbg)}.msg.bad{background:var(--badbg)}.msg b{font-family:'Onest';font-weight:800}
+.btn{font-family:'Onest';font-weight:800;font-size:18px;border:0;cursor:pointer;color:#fff;border-radius:16px;padding:14px 22px;background:linear-gradient(180deg,var(--o1),var(--o2));box-shadow:0 4px 0 #b8330a;min-height:52px}
+.row{display:flex;justify-content:center}
+.hint{font-size:16px;line-height:1.45;color:var(--muted);background:var(--peach);border-left:6px solid var(--o1);border-radius:0 12px 12px 0;padding:10px 14px}.hint b{color:var(--ink)}
+.big{font-family:'Oswald';font-size:64px;color:var(--o1);line-height:1;text-align:center}
+.title{text-align:center;font-family:'Onest';font-weight:900;font-size:22px}
+.list{display:flex;flex-direction:column;gap:8px}.list div{background:var(--soft);border-radius:12px;padding:9px 12px;font-size:15px;line-height:1.4}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><svg  aria-label="znohub" viewBox="0 0 155 34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.5057 32.7635H0L9.85114 15.252H0V9.27574H19.5057L9.65455 26.7872H19.5057V32.7635Z" fill="currentColor"/><path d="M28.7889 32.7635H22.8258V9.23179H24.2674L26.2333 11.5169C27.1944 10.638 28.2792 9.96418 29.4879 9.49545C30.7111 9.01207 31.9852 8.77039 33.3104 8.77039C34.7374 8.77039 36.0844 9.04869 37.3513 9.60531C38.6182 10.1473 39.7249 10.9016 40.6714 11.8684C41.618 12.8205 42.3606 13.9411 42.8994 15.2301C43.4528 16.5044 43.7294 17.8667 43.7294 19.3168V32.7635H37.7663V19.3168C37.7663 18.7016 37.6498 18.123 37.4168 17.5811C37.1839 17.0244 36.8635 16.5411 36.4558 16.1309C36.048 15.7208 35.5748 15.3985 35.036 15.1642C34.4972 14.9298 33.922 14.8126 33.3104 14.8126C32.6842 14.8126 32.0945 14.9298 31.5411 15.1642C30.9878 15.3985 30.5072 15.7208 30.0995 16.1309C29.6917 16.5411 29.3714 17.0244 29.1384 17.5811C28.9054 18.123 28.7889 18.7016 28.7889 19.3168V32.7635Z" fill="currentColor"/><path d="M76.7802 32.7147H70.8203V0H76.7802V10.3367C77.4934 9.79767 78.2284 9.41887 78.9852 9.20034C79.742 8.96723 80.5134 8.85068 81.2993 8.85068C82.7401 8.85068 84.0937 9.12749 85.3599 9.68112C86.6261 10.2202 87.7249 10.9705 88.6564 11.932C89.6024 12.879 90.3447 13.9935 90.8832 15.2756C91.4362 16.5431 91.7127 17.898 91.7127 19.3404V32.7147H85.7092V19.3404H85.7528C85.7528 18.7285 85.6364 18.153 85.4035 17.6139C85.1707 17.0603 84.8505 16.5795 84.443 16.1716C84.0354 15.7637 83.5624 15.4432 83.0239 15.2101C82.4854 14.977 81.9105 14.8604 81.2993 14.8604C80.6734 14.8604 80.084 14.977 79.5309 15.2101C78.9779 15.4432 78.4976 15.7637 78.0901 16.1716C77.6826 16.5795 77.3624 17.0603 77.1295 17.6139C76.8967 18.153 76.7802 18.7285 76.7802 19.3404V32.7147Z" fill="currentColor"/><path d="M112.976 29.983C112.496 30.4201 111.979 30.8353 111.426 31.2287C110.888 31.6075 110.32 31.9426 109.723 32.234C109.127 32.5108 108.508 32.7293 107.868 32.8896C107.242 33.0644 106.602 33.1518 105.947 33.1518C104.506 33.1518 103.152 32.8969 101.886 32.3869C100.62 31.877 99.5065 31.1559 98.5459 30.2234C97.5999 29.2765 96.8503 28.1328 96.2973 26.7924C95.7588 25.4375 95.4895 23.9223 95.4895 22.2469V9.30961H101.428V22.2469C101.428 23.0336 101.544 23.7402 101.777 24.3667C102.024 24.9786 102.352 25.4958 102.759 25.9183C103.167 26.3408 103.64 26.6613 104.178 26.8798C104.731 27.0984 105.321 27.2076 105.947 27.2076C106.558 27.2076 107.133 27.0692 107.671 26.7924C108.224 26.5011 108.705 26.1223 109.112 25.656C109.52 25.1898 109.84 24.6654 110.073 24.0826C110.306 23.4853 110.422 22.8734 110.422 22.2469V9.30961H116.382V32.7147H114.941L112.976 29.983Z" fill="currentColor"/><path d="M144.348 20.8046C144.348 22.6403 144.035 24.3157 143.409 25.8309C142.783 27.3461 141.932 28.65 140.855 29.7427C139.778 30.8208 138.511 31.6585 137.056 32.2558C135.615 32.8531 134.065 33.1518 132.406 33.1518C130.761 33.1518 129.211 32.8459 127.756 32.234C126.315 31.6221 125.049 30.7698 123.957 29.6771C122.88 28.5844 122.029 27.2878 121.403 25.7872C120.777 24.272 120.464 22.6111 120.464 20.8046V0H126.446V10.9268C126.766 10.5188 127.152 10.1546 127.603 9.83409C128.069 9.51357 128.564 9.25133 129.088 9.04736C129.626 8.8434 130.179 8.69042 130.747 8.58844C131.314 8.47189 131.868 8.41361 132.406 8.41361C134.065 8.41361 135.615 8.72684 137.056 9.35331C138.511 9.96521 139.778 10.8248 140.855 11.932C141.932 13.0393 142.783 14.3505 143.409 15.8657C144.035 17.3663 144.348 19.0126 144.348 20.8046ZM138.344 20.8046C138.344 19.9013 138.184 19.0636 137.864 18.2914C137.558 17.5047 137.136 16.8272 136.598 16.259C136.059 15.6908 135.426 15.2465 134.698 14.926C133.985 14.6054 133.221 14.4452 132.406 14.4452C131.591 14.4452 130.82 14.6273 130.092 14.9915C129.379 15.3412 128.753 15.8147 128.214 16.412C127.676 16.9948 127.254 17.6722 126.948 18.4444C126.643 19.202 126.49 19.9887 126.49 20.8046C126.49 21.7078 126.643 22.5456 126.948 23.3177C127.254 24.0899 127.676 24.7601 128.214 25.3282C128.753 25.8964 129.379 26.3481 130.092 26.6832C130.82 27.0037 131.591 27.1639 132.406 27.1639C133.221 27.1639 133.985 27.0037 134.698 26.6832C135.426 26.3481 136.059 25.8964 136.598 25.3282C137.136 24.7601 137.558 24.0899 137.864 23.3177C138.184 22.5456 138.344 21.7078 138.344 20.8046Z" fill="currentColor"/><path d="M57.338 32.1192C63.6429 32.1192 68.7541 27.0078 68.7541 20.7031C68.7541 14.3983 63.6429 9.28699 57.338 9.28699C51.033 9.28699 45.9219 14.3983 45.9219 20.7031C45.9219 27.0078 51.033 32.1192 57.338 32.1192ZM56.9054 14.5205C56.2321 13.9369 55.2133 14.0096 54.6298 14.6829C54.0464 15.3561 54.1192 16.375 54.7925 16.9586L58.91 20.5271L54.7368 24.4979C54.0914 25.1121 54.0661 26.1334 54.6803 26.7785C55.2944 27.4242 56.3156 27.4494 56.961 26.8353L62.2228 21.8281C63.0186 21.071 62.9889 19.7928 62.1587 19.073L56.9054 14.5205Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path d="M154.666 28.6362C154.666 30.9159 152.847 32.764 150.602 32.764C148.358 32.764 146.539 30.9159 146.539 28.6362C146.539 26.3564 148.358 24.5083 150.602 24.5083C152.847 24.5083 154.666 26.3564 154.666 28.6362Z" fill="currentColor"/></svg><div class="pill" id="pill">Старт</div></div>
+<h1>Сортувальний капелюх</h1>
+<div class="prog" id="pw" hidden><i id="pr"></i></div>
+<main class="card" id="app" aria-live="polite"></main>
+<div style="text-align:center;color:rgba(255,255,255,.85);font-size:12px">Фото: Wikimedia Commons (CC BY-SA)</div>
+</div>
+<script>
+const D={"IMG":{"Омар":"omar","Бокоплав":"bokopl","Морський жолудь":"zholud","Щитень":"shchyten","Рак-самітник":"samit","Тарантул":"tarant","Каракурт":"karak","Павук-сріблянка":"sribl","Сольпуга":"solpuga","Сонечко семикрапкове":"sonechko","Колорадський жук":"kolor","Воша":"vosha","Блоха":"blokha","Тарган рудий":"targan","Богомол":"bogomol","Коник зелений":"konyk","Кімнатна муха":"mukha","Шовкопряд тутовий":"shovk","Жук-плавунець":"plavun","Річковий рак":"rak","Краб":"krab","Креветка":"krev","Мокриця":"mokr","Дафнія":"dafn","Циклоп":"cykl","Павук-хрестовик":"khrest","Іксодовий кліщ":"klisch","Скорпіон":"skorp","Сінокосець":"sinok","Коростяний свербун":"sverb","Травневий хрущ":"khrusch","Бджола медоносна":"bdzh","Капустяний білан":"bilan","Малярійний комар":"komar","Сарана":"saran","Бабка":"babka","Мураха":"murakha"},"H":{"r":"Ракоподібні","p":"Павукоподібні","k":"Комахи"},"WHY":{"r":"дві пари вусиків, тіло з головогрудей і черевця, більшість дихає зябрами","p":"тіло з головогрудей і черевця, чотири пари ходильних ніг і жодних вусиків","k":"три пари ніг, одна пара вусиків, тіло з голови, грудей і черевця"},"C":[["Річковий рак","r",""],["Краб","r",""],["Креветка","r",""],["Мокриця","r","Живе на суші, але це ракоподібне — дихає видозміненими зябрами."],["Дафнія","r","Крихітний рачок планктону — «водяна блоха», хоча це зовсім не комаха."],["Циклоп","r","Рачок планктону і проміжний хазяїн стьожака широкого."],["Павук-хрестовик","p",""],["Іксодовий кліщ","p","Кліщ — не комаха: у дорослого 4 пари ніг."],["Скорпіон","p","Клешні — це педипальпи, а ходильних ніг 4 пари."],["Сінокосець","p","Не павук, але теж павукоподібний: дуже довгі ноги, і їх 4 пари."],["Коростяний свербун","p","Мікроскопічний кліщ, збудник корости."],["Травневий хрущ","k",""],["Бджола медоносна","k",""],["Капустяний білан","k",""],["Малярійний комар","k","Переносник малярії — комаха з однією парою крил."],["Сарана","k",""],["Бабка","k",""],["Мураха","k","Навіть без крил це комаха: 3 пари ніг."],["Омар","r","Морський родич річкового рака: 5 пар ходильних ніг, перша пара — клешні."],["Бокоплав","r","Дрібний прісноводний рачок, корм для риб."],["Морський жолудь","r","Схожий на мушлю молюска, але це рачок: дорослий прикріплюється до каменів."],["Щитень","r","«Живе викопне»: його предки жили ще з динозаврами."],["Рак-самітник","r","Ховає м’яке черевце в порожню мушлю молюска."],["Тарантул","p",""],["Каракурт","p","Отруйний павук півдня України: 4 пари ніг, хеліцери з отрутою."],["Павук-сріблянка","p","Живе під водою у «дзвоні» з повітря, але дихає так само, як інші павуки: легеневими мішками й трахеями."],["Сольпуга","p","Велетенські хеліцери й довгі педипальпи, схожі на п’яту пару ніг, але ходильних ніг 4 пари."],["Сонечко семикрапкове","k",""],["Колорадський жук","k","Шкідник картоплі, жук з повним перетворенням."],["Воша","k","Безкрила комаха-паразит: 3 пари ніг."],["Блоха","k","Крил немає, але це комаха: 3 пари ніг, задні — стрибальні."],["Тарган рудий","k","Комаха з неповним перетворенням."],["Богомол","k","Передні ноги хапальні, але їх усе одно 3 пари."],["Коник зелений","k","Комаха з неповним перетворенням, задні ноги стрибальні."],["Кімнатна муха","k","Одна пара крил, друга пара перетворилася на дзижчальця."],["Шовкопряд тутовий","k","Шовк виділяє гусениця (личинка), а не доросла комаха."],["Жук-плавунець","k","Живе у воді, але дихає атмосферним повітрям через трахеї: запас повітря носить під надкрилами."]],"F":[["Має 4 пари ходильних ніг і не має вусиків","p"],["Має 2 пари вусиків і дихає зябрами","r"],["Тіло з голови, грудей і черевця, 3 пари ніг","k"],["Має крила й одну пару вусиків","k"],["Має павутинні бородавки й отруйні хеліцери","p"],["Головогруди вкриті панцирем з вапном, 5 пар ходильних ніг","r"],["Розвиток з повним перетворенням: яйце — личинка — лялечка — імаго","k"],["Органи дихання — легеневі мішки й трахеї, немає вусиків","p"],["Перша пара з п’яти пар ходильних ніг — клешні","r"],["Органи виділення — зелені залози","r"],["Личинка — гусениця, доросла особина має крила","k"],["Розвиток з неповним перетворенням: яйце — личинка — імаго","k"],["Ротові органи — хеліцери й педипальпи, 4 пари ніг","p"],["Травлення частково позакишкове: вводить у жертву травні соки","p"],["Дві пари крил і ротовий апарат гризучий або сисний","k"],["Має панцир, просочений вапном, і дві пари вусиків","r"]]}, HAT=`<svg viewBox="0 0 240 200" class="hat" xmlns="http://www.w3.org/2000/svg"><g stroke="#6B4226" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 170 Q120 140 220 170 Q120 196 20 170Z" fill="#8B5A2B"/>
+<path d="M60 160 Q80 100 96 60 Q110 20 150 14 Q128 40 140 70 Q150 110 180 158 Q120 140 60 160Z" fill="#A86B34"/>
+<path d="M66 146 Q120 128 174 146 L178 158 Q120 140 62 158Z" fill="#ff5a0f"/>
+<path d="M100 96 q10 -8 20 0 M132 92 q10 -8 20 0" fill="none" stroke-width="5"/>
+<path d="M108 116 q20 14 38 -2" fill="none" stroke-width="5"/>
+<path d="M190 40 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4Z" fill="#FFC43D" stroke-width="3"/>
+<path d="M40 70 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3Z" fill="#FFC43D" stroke-width="3"/>
+</g></svg>`, EM={"r":"<svg viewBox=\"0 0 60 60\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M14 44 Q10 24 24 16 M24 16 l-6 -6 M24 16 l4 -8\"/><path d=\"M46 44 Q50 24 36 16 M36 16 l6 -6 M36 16 l-4 -8\"/><ellipse cx=\"30\" cy=\"42\" rx=\"10\" ry=\"8\"/></g></svg>","p":"<svg viewBox=\"0 0 60 60\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"4.5\" stroke-linecap=\"round\"><circle cx=\"30\" cy=\"34\" r=\"9\"/><circle cx=\"30\" cy=\"20\" r=\"5\"/><path d=\"M22 30 l-12 -8 M22 34 l-14 0 M22 38 l-12 8 M22 42 l-8 12 M38 30 l12 -8 M38 34 l14 0 M38 38 l12 8 M38 42 l8 12\"/></g></svg>","k":"<svg viewBox=\"0 0 60 60\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"4.5\" stroke-linecap=\"round\"><ellipse cx=\"30\" cy=\"36\" rx=\"5\" ry=\"14\"/><circle cx=\"30\" cy=\"18\" r=\"4\"/><path d=\"M27 15 l-6 -8 M33 15 l6 -8\"/><path d=\"M26 28 Q8 14 10 32 Q14 40 26 34 M34 28 Q52 14 50 32 Q46 40 34 34\"/></g></svg>"}, COL={"r":"#E0523A","p":"#5B3E96","k":"#2E9E4F"};
+(function(){
+const app=document.getElementById("app"), N=12;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let R=[],i=0,score=0,miss=[],done=false,by={r:[0,0],p:[0,0],k:[0,0]};
+const houses=()=>`<div class="houses">${["r","p","k"].map(k=>`<button class="h" data-k="${k}" style="background:${COL[k]}">${EM[k]}${D.H[k]}</button>`).join("")}</div>`;
+function stage(t,talk){return `<div class="stage">${HAT.replace('class="hat"','class="hat'+(talk?' talk':'')+'"')}<div class="bub">${t}</div></div>`;}
+function intro(){
+  document.getElementById("pw").hidden=true; document.getElementById("pill").textContent="Старт";
+  app.innerHTML=`${stage("Ох, скільки членистоногих! Допоможи мені розподілити їх між гуртожитками.",true)}${houses()}
+  <div class="hint"><b>12 карток, 2 хвилини.</b> Іноді я назву тварину, а іноді лише її ознаки. Обери правильний гуртожиток!</div>
+  <div class="row"><button class="btn" id="go">Почати сортування →</button></div>`;
+  app.querySelectorAll(".h").forEach(b=>b.disabled=true);
+  document.getElementById("go").onclick=start;
+}
+function start(){
+  const c=["r","p","k"].flatMap(h=>sh(D.C.filter(x=>x[1]===h)).slice(0,3)).map(x=>({t:x[0],k:x[1],n:x[2],f:0})), f=sh(D.F).slice(0,3).map(x=>({t:x[0],k:x[1],n:"",f:1}));
+  R=sh([...c,...f]); R.forEach(q=>{if(!q.f&&D.IMG[q.t]){const im=new Image();im.src="img/"+D.IMG[q.t]+".jpg";}}); i=0; score=0; miss=[]; by={r:[0,0],p:[0,0],k:[0,0]}; document.getElementById("pw").hidden=false; ask();
+}
+const lines=["Хм-м… складний випадок.","Ану, подивимось…","Цікаво-цікаво…","Так-так, хто тут у нас?","Ох, цей мене заплутав…"];
+function ask(){
+  done=false; const q=R[i];
+  document.getElementById("pill").textContent=`${i+1} / ${R.length}`; document.getElementById("pr").style.width=(i/R.length*100)+"%";
+  app.innerHTML=`${stage(lines[i%lines.length]+" У який гуртожиток його відправити?",false)}
+  <div class="who">${!q.f&&D.IMG[q.t]?`<img class="ph" src="img/${D.IMG[q.t]}.jpg" alt="${esc(q.t)}">`:""}<small>${q.f?"Ознаки тварини:":"Кого сортуємо:"}</small><b class="${q.f?"f":""}">${esc(q.t)}</b></div>${houses()}<div id="res"></div>`;
+  app.querySelectorAll(".h").forEach(b=>b.onclick=()=>pick(b.dataset.k));
+}
+function pick(k){
+  if(done)return; done=true; const q=R[i], ok=k===q.k; by[q.k][1]++; if(ok){score++;by[q.k][0]++;} else miss.push(q);
+  app.querySelectorAll(".h").forEach(b=>{b.disabled=true; if(b.dataset.k===q.k)b.classList.add("win"); else b.classList.add("dim");});
+  const who=esc(q.t);
+  app.querySelector(".stage").outerHTML=stage(`${ok?"Так!":"Ні-ні-ні!"} ${q.f?"Ці ознаки — це":who+" — це"} гуртожиток <span style="color:${COL[q.k]}">«${D.H[q.k]}»</span>!`,true);
+  document.getElementById("res").innerHTML=`<div class="msg ${ok?"ok":"bad"}"><b>${D.H[q.k]}:</b> ${esc(D.WHY[q.k])}.${q.n?" "+esc(q.n):""}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="nx">${i===R.length-1?"Результат":"Далі →"}</button></div>`;
+  const nx=document.getElementById("nx"); nx.focus({preventScroll:true});
+  nx.onclick=()=>{i++; if(i<R.length)ask(); else end(); window.scrollTo({top:0,behavior:"smooth"});};
+}
+function end(){
+  document.getElementById("pr").style.width="100%"; document.getElementById("pill").textContent="Результат";
+  const t=R.length, title=score===t?"Головний сортувальник зоології 🏆":score>=9?"Помічник капелюха 🎩":score>=6?"Учень-сортувальник 📘":"Першокурсник — ще потренуйся 🌱";
+  app.innerHTML=`${stage(score>=9?"Чудово! Я й сам би краще не розсортував.":"Непогано! Але деякі тварини потрапили не в той гуртожиток…",true)}
+  <div class="big">${score} / ${t}</div><div class="title">${title}</div>
+  ${miss.length?`<div class="list">${miss.map(q=>`<div><b style="color:${COL[q.k]}">${D.H[q.k]}:</b> ${esc(q.t)}${q.n?" — "+esc(q.n.charAt(0).toLowerCase()+q.n.slice(1)):""}</div>`).join("")}</div>`:""}
+  <div class="row"><button class="btn" id="again">Сортувати ще</button></div>`;
+  document.getElementById("again").onclick=start;
+}
+intro();
+})();
+</script>
+</body>
+</html>
