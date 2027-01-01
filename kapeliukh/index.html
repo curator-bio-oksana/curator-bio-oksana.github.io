@@ -43,6 +43,14 @@ h1{font-family:'Oswald';color:#fff;text-transform:uppercase;text-align:center;ma
 .title{text-align:center;font-family:'Onest';font-weight:900;font-size:22px}
 .list{display:flex;flex-direction:column;gap:8px}.list div{background:var(--soft);border-radius:12px;padding:9px 12px;font-size:15px;line-height:1.4}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.gram{background:var(--peach);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.gt{font-family:Onest;font-weight:900;font-size:19px;text-align:center}
+#nm{font:600 17px "Golos Text";padding:13px 14px;border-radius:14px;border:3px solid #6B4226;background:#fff;min-height:50px}
+#nm.err{border-color:var(--bad)}
+.cert{width:100%;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.btn.dl{text-align:center;text-decoration:none;display:block}
+.btn.ghost{background:#fff;color:var(--o1);border:3px solid var(--o1);box-shadow:none}
+.cap{font-size:13px;color:#8a8490;text-align:center}
 </style>
 </head>
 <body>
@@ -105,9 +113,49 @@ function end(){
   const t=R.length, title=score===t?"Головний ентомолог Гоґвортсу 🏆":score>=9?"Помічник капелюха 🎩":score>=6?"Учень-сортувальник 📘":"Першокурсник — ще потренуйся 🌱";
   app.innerHTML=`${stage(score>=9?"Чудово! Я й сам би краще не розсортував.":"Непогано! Але деякі комахи потрапили не в той гуртожиток…",true)}
   <div class="big">${score} / ${t}</div><div class="title">${title}</div>
+  <div class="gram"><div class="gt">🎓 Отримай грамоту від капелюха</div>
+  <input id="nm" maxlength="40" placeholder="Твоє ім’я та прізвище" autocomplete="name">
+  <button class="btn" id="gbtn">Отримати грамоту</button><div id="gout"></div></div>
   ${miss.length?`<div class="list">${miss.map(q=>`<div><b style="color:${COL[q.k]}">${D.H[q.k]}:</b> ${esc(q.t)}${q.n?" — "+esc(q.n.charAt(0).toLowerCase()+q.n.slice(1)):""}</div>`).join("")}</div>`:""}
-  <div class="row"><button class="btn" id="again">Сортувати ще</button></div>`;
+
+  <div class="row"><button class="btn ghost" id="again">Сортувати ще</button></div>`;
   document.getElementById("again").onclick=start;
+  const nm=document.getElementById("nm"); try{nm.value=localStorage.getItem("kap_name")||"";}catch(e){}
+  document.getElementById("gbtn").onclick=()=>{const n=nm.value.trim(); if(!n){nm.focus();nm.classList.add("err");return;} nm.classList.remove("err"); try{localStorage.setItem("kap_name",n);}catch(e){} makeCert(n,score,t,score===t?"Головний ентомолог Гоґвортсу":score>=9?"Помічник капелюха":score>=6?"Учень-сортувальник":"Сміливий першокурсник");};
+}
+function wrap(c,text,maxW){const w=text.split(" "),lines=[];let l="";for(const x of w){const tt=l?l+" "+x:x;if(c.measureText(tt).width>maxW&&l){lines.push(l);l=x;}else l=tt;}if(l)lines.push(l);return lines;}
+async function makeCert(name,sc,tot,ttl){
+  const out=document.getElementById("gout"); out.innerHTML='<div class="cap">Малюю грамоту…</div>';
+  try{await Promise.all(['900 60px Onest','800 40px Onest','700 90px Oswald','600 30px "Golos Text"'].map(f=>document.fonts.load(f)));}catch(e){}
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#ff5a0f");g.addColorStop(1,"#ff7a1a");c.fillStyle=g;c.fillRect(0,0,W,H);
+  const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
+  rr(50,50,W-100,H-100,44);c.fillStyle="#fff";c.fill();
+  rr(78,78,W-156,H-156,30);c.strokeStyle="#6B4226";c.lineWidth=5;c.setLineDash([16,12]);c.stroke();c.setLineDash([]);
+  const star=(x,y,r,col)=>{c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rad=i%2?r*.38:r;c.lineTo(x+Math.cos(a-Math.PI/2)*rad,y+Math.sin(a-Math.PI/2)*rad);}c.closePath();c.fillStyle=col;c.fill();c.strokeStyle="#6B4226";c.lineWidth=3;c.stroke();};
+  star(170,190,30,"#FFC43D");star(910,200,24,"#FFC43D");star(880,1080,20,"#FFC43D");star(200,1110,26,"#FFC43D");
+  const logo=document.querySelector(".top svg");
+  const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);});
+  const hatS=HAT.replace('<svg ','<svg width="480" height="400" ');
+  const lg=logo?logo.outerHTML.replace(/<svg /,'<svg width="310" height="68" ').replace(/currentColor/g,"#ff5a0f").replace(/fill="#fff"|fill="white"/gi,'fill="#ff5a0f"'):"";
+  const [hi,li]=await Promise.all([ld(hatS),lg?ld(lg):null]);
+  if(li)c.drawImage(li,W/2-155,120,310,68);
+  if(hi)c.drawImage(hi,W/2-150,215,300,250);
+  c.textAlign="center";c.fillStyle="#6B4226";c.font='700 118px Oswald';c.fillText("ГРАМОТА",W/2,570);
+  c.fillStyle="#5b5560";c.font='600 34px "Golos Text"';c.fillText("Сортувальний капелюх урочисто вручає",W/2,640);
+  c.fillStyle="#111";let fs=76;c.font='900 '+fs+'px Onest';while(c.measureText(name).width>W-220&&fs>40){fs-=4;c.font='900 '+fs+'px Onest';}
+  c.fillText(name,W/2,745);c.strokeStyle="#ff5a0f";c.lineWidth=5;c.beginPath();c.moveTo(200,775);c.lineTo(W-200,775);c.stroke();
+  c.fillStyle="#5b5560";c.font='600 34px "Golos Text"';c.fillText("за розподіл комах між рядами та звання",W/2,845);
+  c.fillStyle="#ff5a0f";c.font='900 56px Onest';const tl=wrap(c,"«"+ttl+"»",W-220);tl.forEach((l,i)=>c.fillText(l,W/2,925+i*64));
+  const by=925+tl.length*64-10;
+  rr(W/2-150,by,300,96,26);c.fillStyle="#fff3e8";c.fill();c.strokeStyle="#6B4226";c.lineWidth=4;c.stroke();
+  c.fillStyle="#111";c.font='700 64px Oswald';c.fillText(sc+" / "+tot,W/2,by+72);
+  const d=new Date();const ds=d.toLocaleDateString("uk-UA",{day:"numeric",month:"long",year:"numeric"});
+  c.font='600 28px "Golos Text"';c.fillStyle="#5b5560";c.textAlign="left";c.fillText(ds,140,1205);
+  c.textAlign="right";c.fillText("Кураторка з біології ZNOHUB",W-140,1205);
+  c.font='800 30px Onest';c.fillStyle="#6B4226";c.textAlign="center";c.fillText("Ряди комах · підготовка до НМТ",W/2,1255);
+  const url=cv.toDataURL("image/png");
+  out.innerHTML=`<img class="cert" src="${url}" alt="Грамота"><a class="btn dl" download="Грамота — ${esc(name)}.png" href="${url}">Завантажити грамоту</a><div class="cap">Не завантажується? Затисни картинку й обери «Зберегти».</div>`;
 }
 intro();
 })();
