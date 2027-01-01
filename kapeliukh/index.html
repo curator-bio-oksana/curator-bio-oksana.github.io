@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сортувальний капелюх: членистоногі</title>
-<meta name="claude:search" content="Гра-тренажер з біології для підготовки до НМТ: чарівний капелюх просить розсортувати членистоногих по трьох домах — ракоподібні, павукоподібні та комахи — за назвою або ознаками. 12 карток, пояснення й підсумковий титул. Помаранчевий картковий стиль ZNOHUB.">
+<meta name="claude:search" content="Гра-тренажер з біології для підготовки до НМТ: чарівний капелюх просить розсортувати членистоногих між трьома гуртожитками — ракоподібні, павукоподібні та комахи — за назвою або ознаками. 12 карток, пояснення й підсумковий титул. Помаранчевий картковий стиль ZNOHUB.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Golos+Text:wght@400;500;600;700&family=Onest:wght@700;800;900&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@ h1{font-family:'Oswald';color:#fff;text-transform:uppercase;text-align:center;ma
 <div style="text-align:center;color:rgba(255,255,255,.85);font-size:12px">Фото: Wikimedia Commons (CC BY-SA)</div>
 </div>
 <script>
-const D={"IMG":{"Річковий рак":"rak","Краб":"krab","Креветка":"krev","Мокриця":"mokr","Дафнія":"dafn","Циклоп":"cykl","Павук-хрестовик":"khrest","Іксодовий кліщ":"klisch","Скорпіон":"skorp","Сінокосець":"sinok","Коростяний свербун":"sverb","Травневий хрущ":"khrusch","Бджола медоносна":"bdzh","Капустяний білан":"bilan","Малярійний комар":"komar","Сарана":"saran","Бабка":"babka","Мураха":"murakha"},"H":{"r":"Ракоподібні","p":"Павукоподібні","k":"Комахи"},"WHY":{"r":"дві пари вусиків, головогруди й черевце, дихають зябрами","p":"чотири пари ходильних ніг і жодних вусиків","k":"три пари ніг, одна пара вусиків, тіло з голови, грудей і черевця"},"C":[["Річковий рак","r",""],["Краб","r",""],["Креветка","r",""],["Мокриця","r","Живе на суші, але це ракоподібне — дихає видозміненими зябрами."],["Дафнія","r","Крихітний рачок планктону — «водяна блоха», хоча не комаха."],["Циклоп","r","Рачок планктону і проміжний хазяїн стьожака широкого."],["Павук-хрестовик","p",""],["Іксодовий кліщ","p","Кліщ — не комаха: у дорослого 4 пари ніг."],["Скорпіон","p","Клешні — це педипальпи, а ходильних ніг 4 пари."],["Сінокосець","p","Схожий на павука з дуже довгими ногами — теж 4 пари."],["Коростяний свербун","p","Мікроскопічний кліщ, збудник корости."],["Травневий хрущ","k",""],["Бджола медоносна","k",""],["Капустяний білан","k",""],["Малярійний комар","k","Переносник малярії — комаха з однією парою крил."],["Сарана","k",""],["Бабка","k",""],["Мураха","k","Навіть без крил — це комаха: 3 пари ніг."]],"F":[["Має 4 пари ходильних ніг і не має вусиків","p"],["Має 2 пари вусиків і дихає зябрами","r"],["Тіло з голови, грудей і черевця, 3 пари ніг","k"],["Має крила й одну пару вусиків","k"],["Має павутинні бородавки й отруйні хеліцери","p"],["Головогруди вкриті панцирем з вапном, 5 пар ходильних ніг","r"],["Розвиток з повним перетворенням: яйце — личинка — лялечка — імаго","k"],["Органи дихання — легеневі мішки й трахеї, немає вусиків","p"]]}, HAT=`<svg viewBox="0 0 240 200" class="hat" xmlns="http://www.w3.org/2000/svg"><g stroke="#6B4226" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+const D={"IMG":{"Річковий рак":"rak","Краб":"krab","Креветка":"krev","Мокриця":"mokr","Дафнія":"dafn","Циклоп":"cykl","Павук-хрестовик":"khrest","Іксодовий кліщ":"klisch","Скорпіон":"skorp","Сінокосець":"sinok","Коростяний свербун":"sverb","Травневий хрущ":"khrusch","Бджола медоносна":"bdzh","Капустяний білан":"bilan","Малярійний комар":"komar","Сарана":"saran","Бабка":"babka","Мураха":"murakha"},"H":{"r":"Ракоподібні","p":"Павукоподібні","k":"Комахи"},"WHY":{"r":"дві пари вусиків, тіло з головогрудей і черевця, більшість дихає зябрами","p":"тіло з головогрудей і черевця, чотири пари ходильних ніг і жодних вусиків","k":"три пари ніг, одна пара вусиків, тіло з голови, грудей і черевця"},"C":[["Річковий рак","r",""],["Краб","r",""],["Креветка","r",""],["Мокриця","r","Живе на суші, але це ракоподібне — дихає видозміненими зябрами."],["Дафнія","r","Крихітний рачок планктону — «водяна блоха», хоча це зовсім не комаха."],["Циклоп","r","Рачок планктону і проміжний хазяїн стьожака широкого."],["Павук-хрестовик","p",""],["Іксодовий кліщ","p","Кліщ — не комаха: у дорослого 4 пари ніг."],["Скорпіон","p","Клешні — це педипальпи, а ходильних ніг 4 пари."],["Сінокосець","p","Не павук, але теж павукоподібний: дуже довгі ноги, і їх 4 пари."],["Коростяний свербун","p","Мікроскопічний кліщ, збудник корости."],["Травневий хрущ","k",""],["Бджола медоносна","k",""],["Капустяний білан","k",""],["Малярійний комар","k","Переносник малярії — комаха з однією парою крил."],["Сарана","k",""],["Бабка","k",""],["Мураха","k","Навіть без крил це комаха: 3 пари ніг."]],"F":[["Має 4 пари ходильних ніг і не має вусиків","p"],["Має 2 пари вусиків і дихає зябрами","r"],["Тіло з голови, грудей і черевця, 3 пари ніг","k"],["Має крила й одну пару вусиків","k"],["Має павутинні бородавки й отруйні хеліцери","p"],["Головогруди вкриті панцирем з вапном, 5 пар ходильних ніг","r"],["Розвиток з повним перетворенням: яйце — личинка — лялечка — імаго","k"],["Органи дихання — легеневі мішки й трахеї, немає вусиків","p"]]}, HAT=`<svg viewBox="0 0 240 200" class="hat" xmlns="http://www.w3.org/2000/svg"><g stroke="#6B4226" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
 <path d="M20 170 Q120 140 220 170 Q120 196 20 170Z" fill="#8B5A2B"/>
 <path d="M60 160 Q80 100 96 60 Q110 20 150 14 Q128 40 140 70 Q150 110 180 158 Q120 140 60 160Z" fill="#A86B34"/>
 <path d="M66 146 Q120 128 174 146 L178 158 Q120 140 62 158Z" fill="#ff5a0f"/>
@@ -72,8 +72,8 @@ const houses=()=>`<div class="houses">${["r","p","k"].map(k=>`<button class="h" 
 function stage(t,talk){return `<div class="stage">${HAT.replace('class="hat"','class="hat'+(talk?' talk':'')+'"')}<div class="bub">${t}</div></div>`;}
 function intro(){
   document.getElementById("pw").hidden=true; document.getElementById("pill").textContent="Старт";
-  app.innerHTML=`${stage("Ох, скільки членистоногих! Допоможи мені розсортувати їх по домах.",true)}${houses()}
-  <div class="hint"><b>12 карток, 2 хвилини.</b> Іноді я назву тварину, а іноді лише її ознаки. Обери правильний дім!</div>
+  app.innerHTML=`${stage("Ох, скільки членистоногих! Допоможи мені розподілити їх між гуртожитками.",true)}${houses()}
+  <div class="hint"><b>12 карток, 2 хвилини.</b> Іноді я назву тварину, а іноді лише її ознаки. Обери правильний гуртожиток!</div>
   <div class="row"><button class="btn" id="go">Почати сортування →</button></div>`;
   app.querySelectorAll(".h").forEach(b=>b.disabled=true);
   document.getElementById("go").onclick=start;
@@ -82,19 +82,19 @@ function start(){
   const c=sh(D.C).slice(0,9).map(x=>({t:x[0],k:x[1],n:x[2],f:0})), f=sh(D.F).slice(0,3).map(x=>({t:x[0],k:x[1],n:"",f:1}));
   R=sh([...c,...f]); R.forEach(q=>{if(!q.f&&D.IMG[q.t]){const im=new Image();im.src="img/"+D.IMG[q.t]+".jpg";}}); i=0; score=0; miss=[]; by={r:[0,0],p:[0,0],k:[0,0]}; document.getElementById("pw").hidden=false; ask();
 }
-const lines=["Хм-м… складний випадок.","Ану, подивимось…","Цікаво-цікаво…","Так-так, кого ми маємо?","Ох, цей мене заплутав…"];
+const lines=["Хм-м… складний випадок.","Ану, подивимось…","Цікаво-цікаво…","Так-так, хто тут у нас?","Ох, цей мене заплутав…"];
 function ask(){
   done=false; const q=R[i];
   document.getElementById("pill").textContent=`${i+1} / ${R.length}`; document.getElementById("pr").style.width=(i/R.length*100)+"%";
-  app.innerHTML=`${stage(lines[i%lines.length]+" Куди його відправити?",false)}
+  app.innerHTML=`${stage(lines[i%lines.length]+" У який гуртожиток його відправити?",false)}
   <div class="who">${!q.f&&D.IMG[q.t]?`<img class="ph" src="img/${D.IMG[q.t]}.jpg" alt="${esc(q.t)}">`:""}<small>${q.f?"Ознаки тварини:":"Кого сортуємо:"}</small><b class="${q.f?"f":""}">${esc(q.t)}</b></div>${houses()}<div id="res"></div>`;
   app.querySelectorAll(".h").forEach(b=>b.onclick=()=>pick(b.dataset.k));
 }
 function pick(k){
   if(done)return; done=true; const q=R[i], ok=k===q.k; by[q.k][1]++; if(ok){score++;by[q.k][0]++;} else miss.push(q);
   app.querySelectorAll(".h").forEach(b=>{b.disabled=true; if(b.dataset.k===q.k)b.classList.add("win"); else b.classList.add("dim");});
-  const who=q.f?"Ці ознаки":esc(q.t);
-  app.querySelector(".stage").outerHTML=stage(`${ok?"Так!":"Ні-ні-ні!"} ${who} — це <span style="color:${COL[q.k]}">${D.H[q.k].toUpperCase()}</span>!`,true);
+  const who=esc(q.t);
+  app.querySelector(".stage").outerHTML=stage(`${ok?"Так!":"Ні-ні-ні!"} ${q.f?"Ці ознаки — це":who+" — це"} гуртожиток <span style="color:${COL[q.k]}">«${D.H[q.k]}»</span>!`,true);
   document.getElementById("res").innerHTML=`<div class="msg ${ok?"ok":"bad"}"><b>${D.H[q.k]}:</b> ${esc(D.WHY[q.k])}.${q.n?" "+esc(q.n):""}</div>
   <div class="row" style="margin-top:12px"><button class="btn" id="nx">${i===R.length-1?"Результат":"Далі →"}</button></div>`;
   const nx=document.getElementById("nx"); nx.focus({preventScroll:true});
@@ -103,9 +103,9 @@ function pick(k){
 function end(){
   document.getElementById("pr").style.width="100%"; document.getElementById("pill").textContent="Результат";
   const t=R.length, title=score===t?"Головний сортувальник зоології 🏆":score>=9?"Помічник капелюха 🎩":score>=6?"Учень-сортувальник 📘":"Першокурсник — ще потренуйся 🌱";
-  app.innerHTML=`${stage(score>=9?"Чудово! Я й сам би краще не розсортував.":"Непогано! Але деякі тварини потрапили не в той дім…",true)}
+  app.innerHTML=`${stage(score>=9?"Чудово! Я й сам би краще не розсортував.":"Непогано! Але деякі тварини потрапили не в той гуртожиток…",true)}
   <div class="big">${score} / ${t}</div><div class="title">${title}</div>
-  ${miss.length?`<div class="list">${miss.map(q=>`<div><b style="color:${COL[q.k]}">${D.H[q.k]}:</b> ${esc(q.t)}${q.n?" — "+esc(q.n):""}</div>`).join("")}</div>`:""}
+  ${miss.length?`<div class="list">${miss.map(q=>`<div><b style="color:${COL[q.k]}">${D.H[q.k]}:</b> ${esc(q.t)}${q.n?" — "+esc(q.n.charAt(0).toLowerCase()+q.n.slice(1)):""}</div>`).join("")}</div>`:""}
   <div class="row"><button class="btn" id="again">Сортувати ще</button></div>`;
   document.getElementById("again").onclick=start;
 }
