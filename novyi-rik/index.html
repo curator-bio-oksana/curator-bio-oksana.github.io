@@ -71,7 +71,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 </div>
 <script>window.IMG={"sloth":["img/sloth.jpg","50% 50%"],"hamster":["img/hamster.jpg","50% 50%"],"owl":["img/owl.jpg","50% 50%"],"penguin":["img/penguin.jpg","50% 50%"],"cat":["img/cat.jpg","50% 50%"],"dog":["img/dog.jpg","50% 50%"],"hedgehog":["img/hedgehog.jpg","50% 50%"],"squirrel2":["img/squirrel2.jpg","50% 50%"]};</script>
 <script>
-const W=[['sloth','Лінивець','спав до обіду й не шкодую'],['hamster','Хом\'як','щоки досі повні олів\'є'],['owl','Сова','зустріла світанок 1 січня… і заснула'],['penguin','Пінгвін','стрибав від радості на морозі'],['cat','Кіт','в шоці від феєрверків'],['dog','Пес','радів кожному гостю'],['hedgehog','Їжачок','згорнувся з пледом і фільмами'],['squirrel2','Білка','їла мандаринки, як горішки']];
+const W=[['sloth','Лінивець','спав до обіду й не шкодую'],['hamster','Хом\'як','щоки досі повні олів\'є'],['owl','Сова','зустріла світанок 1 січня… і заснула'],['penguin','Пінгвін','стрибав від радості на морозі'],['cat','Кіт','в шоці, що канікули вже минають'],['dog','Пес','радів кожному гостю'],['hedgehog','Їжачок','згорнувся з пледом і фільмами'],['squirrel2','Білка','їла мандаринки, як горішки']];
 let v=W.map(()=>0);try{const s=JSON.parse(localStorage.getItem('nrik:v'));if(Array.isArray(s)&&s.length===W.length)v=s.map(x=>x|0)}catch(e){}
 function save(){try{localStorage.setItem('nrik:v',JSON.stringify(v))}catch(e){}}
 const C=document.getElementById('cards');
